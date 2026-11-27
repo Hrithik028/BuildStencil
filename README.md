@@ -2,7 +2,23 @@
 
 **BuildStencil is a prototype AI software development factory that turns a plain-English business request into a tested code change for human review.** A reviewer agrees on the expected behavior, a coding agent proposes an implementation, and an independent verifier checks the proposed change against that agreement. Each completed run produces a Git diff and a test report.
 
-**Project status:** Design stage. This repository describes the workflow and three planned versions. The first application BuildStencil will change is a small Python router that assigns incoming operations requests to teams.
+**Project status.** v0.1 implements the independent verifier for a Python operations router. v0.2 and v0.3 describe the planned agent workflow and replay.
+
+## Run the v0.1 demo
+
+From the repository root, install the test dependency in a Python virtual environment and run the verifier:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m buildstencil
+```
+
+On macOS or Linux, use `.venv/bin/python` for the last two commands.
+
+Pytest runs the same ten examples against each of the three local router fixtures. The baseline passes six examples, the correct candidate passes all ten, and the deliberately faulty candidate passes eight. Pytest shows the six expected failures. The demo command exits successfully when it observes that exact pattern.
+
+Open `artifacts/v0.1/report.md` for side-by-side comparisons and `artifacts/v0.1/results.json` for the individual results. Use `--output-dir <path>` to write the reports elsewhere. The [approved contract](demo/contract.json) defines the behavior, and the [independent examples](demo/independent_examples.json) exercise the same rules with different inputs.
 
 ## What a run looks like
 
@@ -30,13 +46,13 @@ The router accepts a request object and returns a destination identifier. Its st
 
 The baseline already satisfies R4 and R5. If a candidate adds both requested routes but accidentally sends unknown categories to Finance, its report should show that R1 and R2 improved while R4 regressed. The reviewer can then inspect the fallback branch in the patch.
 
-## Planned versions
+## Versions
 
 ### v0.1 — Prove the verifier
 
-Build the smallest piece that can decide whether a router change satisfies an agreed requirement. Use a hand-authored contract and known implementations so every expected result can be checked by inspection.
+The verifier checks whether a router change satisfies an agreed requirement. The demo uses a hand-authored contract and known implementations so every expected result can be checked by inspection.
 
-- Define the router interface as `route_request(request) -> str`. Keep the starting router and its Git commit as the comparison point.
+- Define the router interface as `route_request(request) -> str`. Use the [baseline fixture](demo/router_baseline.py) as the comparison point.
 - Represent each business rule with a stable ID, a description, and one or more examples containing an input request and an expected destination.
 - Run the baseline, a correct fixture, and a deliberately faulty fixture through the same parameterized pytest suite. Save results per example so a null-input failure can be distinguished from a blank-string failure under R5.
 - Produce a readable comparison showing the rule, input, expected destination, and observed outcome.

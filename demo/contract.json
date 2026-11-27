@@ -1,0 +1,43 @@
+{
+  "request": "Route billing requests to Finance and access requests to IT. Send requests with a missing or unrecognized category to manual review.",
+  "criteria": [
+    {
+      "id": "R1",
+      "rule": "Route billing to Finance",
+      "examples": [
+        {"id": "billing", "input": {"category": "billing"}, "expected": "finance"}
+      ]
+    },
+    {
+      "id": "R2",
+      "rule": "Route access to IT",
+      "examples": [
+        {"id": "access", "input": {"category": "access"}, "expected": "it"}
+      ]
+    },
+    {
+      "id": "R3",
+      "rule": "Ignore case and surrounding spaces",
+      "examples": [
+        {"id": "normalized-billing", "input": {"category": " Billing "}, "expected": "finance"}
+      ]
+    },
+    {
+      "id": "R4",
+      "rule": "Send an unknown category to manual review",
+      "examples": [
+        {"id": "unknown-facilities", "input": {"category": "facilities"}, "expected": "manual_review"}
+      ]
+    },
+    {
+      "id": "R5",
+      "rule": "Send a missing or blank category to manual review",
+      "examples": [
+        {"id": "omitted-category", "input": {}, "expected": "manual_review"},
+        {"id": "null-category", "input": {"category": null}, "expected": "manual_review"},
+        {"id": "empty-category", "input": {"category": ""}, "expected": "manual_review"},
+        {"id": "blank-category", "input": {"category": "   "}, "expected": "manual_review"}
+      ]
+    }
+  ]
+}
