@@ -1,0 +1,216 @@
+[
+  {
+    "version": "V1",
+    "sha256": "1bbcef62f4702182a117946c13e627e630bf80bd72d4d12ee730026ed7f643ec",
+    "checks": [
+      {
+        "id": "startup",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "common",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "none",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "empty-row",
+        "passed": true,
+        "status": 400
+      },
+      {
+        "id": "reordered",
+        "passed": true,
+        "status": 200
+      }
+    ],
+    "visible_results": 4
+  },
+  {
+    "version": "B1",
+    "sha256": "83dae0f679af60b93ffb143958ab2dbed2806222d9f9353c41595fa876f8fdf2",
+    "checks": [
+      {
+        "id": "startup",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "align",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "reject-empty",
+        "passed": true,
+        "status": 400
+      },
+      {
+        "id": "grid-duplicate",
+        "passed": true,
+        "status": 200
+      }
+    ],
+    "visible_results": 3
+  },
+  {
+    "version": "V2",
+    "sha256": "bc6b8bbc493be8375b17e23b0716ee68b7f443e4a8ee684f060f4050245fec5c",
+    "checks": [
+      {
+        "id": "startup",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "common",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "none",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "empty-row",
+        "passed": true,
+        "status": 400
+      },
+      {
+        "id": "reordered",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "partial",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "duplicate-tie",
+        "passed": true,
+        "status": 200
+      }
+    ],
+    "visible_results": 8
+  },
+  {
+    "version": "S1",
+    "sha256": "ecaec1bf0b9705b5ea39b7a20e4f36e272c5840be3eb3bd366c54180a6531d09",
+    "checks": [
+      {
+        "id": "startup",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "resize",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "zero",
+        "passed": true,
+        "status": 400
+      }
+    ],
+    "visible_results": 3
+  },
+  {
+    "version": "T1",
+    "sha256": "20aa76df6b7300382ea21d6e78497bc2b9662fa3738ded0d982bbe7e2991f677",
+    "checks": [
+      {
+        "id": "startup",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "resize",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "zero",
+        "passed": true,
+        "status": 400
+      }
+    ],
+    "visible_results": 3
+  },
+  {
+    "version": "A-4",
+    "sha256": "8308d691e91ec6d0d6ba4579d4cb6063f805863a63b0f35dc0c5003176b22d38",
+    "checks": [
+      {
+        "id": "startup",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "paste-and-result-fields",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "copy-ready-reading-list",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "preserve-first-line-with-unicode-case-folding",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "reject-blank-paste",
+        "passed": true,
+        "status": 400
+      }
+    ],
+    "visible_results": 1
+  },
+  {
+    "version": "B-4",
+    "sha256": "91d37f6a78647d220e3760d855f315483591050948e8396bf8645b06632c7b04",
+    "checks": [
+      {
+        "id": "startup",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "reading-list-page",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "clean-result-without-review-text",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "preserve-first-spelling-and-order",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "review-links-each-duplicate-to-first-occurrence",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "id": "reject-blank-list",
+        "passed": true,
+        "status": 400
+      }
+    ],
+    "visible_results": 1
+  }
+]

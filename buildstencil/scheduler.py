@@ -1,0 +1,330 @@
+"""A durable local scheduler. Handlers run outside SQLite transactions.
+
+Only explicitly scheduled missions run. Call lease.reserve() before each external
+call, lease.check() before side effects, and lease.on_cancel(process.terminate)
+when a subprocess starts. An interrupted side effect requires an owner decision.
+"""
+
+import json
+import logging
+from contextlib import closing, contextmanager
+from threading import Event, Lock, Thread
+from uuid import uuid4
+
+from buildstencil.mission_store import Conflict, MissionStore
+from buildstencil.missions import text_field
+
+
+LOGGER = logging.getLogger(__name__)
+
+
+class Lease:
+    def __init__(self, scheduler, row, token, deadline):
+        self.scheduler = scheduler
+        self.mid = row["id"]
+        self.token = token
+        self.deadline = deadline
+        self.revision = row["revision"]
+        self.brief = json.loads(row["brief"])
+        self.cancelled = Event()
+        self._lock = Lock()
+        self._callbacks = []
+
+    def on_cancel(self, callback):
+        with self._lock:
+            if not self.cancelled.is_set():
+                self._callbacks.append(callback)
+                return
+        callback()
+
+    def _cancel(self):
+        with self._lock:
+            self.cancelled.set()
+            callbacks, self._callbacks = self._callbacks, []
+        for callback in callbacks:
+            try:
+                callback()
+            except Exception:
+                LOGGER.exception("Unable to stop a mission process for %s", self.mid)
+
+    def _current(self, db):
+        mission = self.scheduler.store._mission(db, self.mid)
+        if (self.cancelled.is_set() or mission["status"] != "active"
+                or self.scheduler.store.clock() >= self.deadline
+                or mission["lease_token"] != self.token or mission["revision"] != self.revision):
+            raise Conflict("Mission lease is stale")
+        return mission
+
+    def check(self):
+        with closing(self.scheduler.store.connect()) as db:
+            self._current(db)
+
+    def reserve(self, calls=1, *, review=False, downloads=0, disk_bytes=0):
+        """Commit charges before dispatch. Keep the review allowance untouched by builds."""
+        if any(type(n) is not int or n < 0 for n in (calls, downloads, disk_bytes)):
+            raise ValueError("Invalid reservation")
+        with self.scheduler._write() as db:
+            self._current(db)
+            row = self.scheduler._schedule(db, self.mid)
+            total = self.brief["limits"]["max_agent_calls"]
+            held = 0 if review else row["review_reserve"]
+            if row["calls"] + calls + held > total:
+                raise Conflict("Agent call budget exhausted or reserved for review")
+            if row["downloads"] + downloads > row["max_downloads"]:
+                raise Conflict("Download allowance exhausted")
+            if row["disk_bytes"] + disk_bytes > row["max_disk_bytes"]:
+                raise Conflict("Workspace allowance exhausted")
+            db.execute("""UPDATE mission_schedule SET calls=calls+?, downloads=downloads+?,
+                          disk_bytes=disk_bytes+? WHERE mid=?""", (calls, downloads, disk_bytes, self.mid))
+
+
+class Scheduler:
+    def __init__(self, missions: MissionStore, *, lease_seconds=600, max_attempts=3):
+        if lease_seconds <= 0 or max_attempts <= 0:
+            raise ValueError("Lease and attempt limits must be positive")
+        self.store = missions
+        self.lease_seconds = lease_seconds
+        self.max_attempts = max_attempts
+        self._stop = Event()
+        self._worker = None
+        self._watchdog = None
+        self._active = {}
+        self._lock = Lock()
+        with closing(missions.connect()) as db:
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS mission_schedule (
+                    mid TEXT PRIMARY KEY REFERENCES missions(id),
+                    next_at REAL, next_action TEXT NOT NULL,
+                    last_seen INTEGER NOT NULL DEFAULT 0,
+                    stagnant INTEGER NOT NULL DEFAULT 0,
+                    calls INTEGER NOT NULL DEFAULT 0, downloads INTEGER NOT NULL DEFAULT 0,
+                    disk_bytes INTEGER NOT NULL DEFAULT 0, attempts INTEGER NOT NULL DEFAULT 0,
+                    review_reserve INTEGER NOT NULL DEFAULT 2,
+                    max_downloads INTEGER NOT NULL DEFAULT 32,
+                    max_disk_bytes INTEGER NOT NULL DEFAULT 104857600
+                );
+                CREATE INDEX IF NOT EXISTS mission_due ON mission_schedule(next_at);
+            """)
+
+    @contextmanager
+    def _write(self):
+        with closing(self.store.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            yield db
+
+    @staticmethod
+    def _schedule(db, mid):
+        return db.execute("SELECT * FROM mission_schedule WHERE mid=?", (mid,)).fetchone()
+
+    def action(self, mid, body):
+        kind = body.get("action")
+        if kind not in ("schedule", "pause", "resume", "cancel", "withdraw"):
+            raise ValueError("Unknown mission action")
+        with self._write() as db:
+            prior = self.store._retry(db, mid, "action", body)
+            if prior:
+                return prior
+            mission = self.store._mission(db, mid)
+            if type(body.get("expected_revision")) is not int:
+                raise ValueError("Supply expected_revision")
+            if mission["revision"] != body["expected_revision"]:
+                raise Conflict("Reload mission revision")
+            reason = text_field(body.get("reason", kind), "reason")
+            now = self.store.clock()
+            current = mission["status"]
+            if kind != "withdraw" and (mission["deadline"] <= now or current in ("stopped", "completed")):
+                raise Conflict("Mission has ended")
+            existing = self._schedule(db, mid)
+            if kind == "schedule" and (existing or current != "active"):
+                raise Conflict("Mission already scheduled or inactive")
+            if kind == "resume" and current not in ("paused", "waiting_for_input"):
+                raise Conflict("Only paused or waiting missions can resume")
+            status = {"schedule": "active", "pause": "paused", "cancel": "stopped",
+                      "resume": "active", "withdraw": current}[kind]
+            if kind == "schedule":
+                limits = json.loads(mission["brief"])["limits"]
+                reserve = body.get("review_reserve", min(2, limits["max_agent_calls"]))
+                downloads = body.get("max_downloads", 32)
+                disk = body.get("max_disk_bytes", 104857600)
+                if any(type(n) is not int or not 0 <= n <= 2**40 for n in (reserve, downloads, disk)):
+                    raise ValueError("Invalid schedule allowance")
+                if reserve > limits["max_agent_calls"]:
+                    raise ValueError("Review allowance exceeds call limit")
+                db.execute("""INSERT INTO mission_schedule
+                              (mid,next_at,next_action,review_reserve,max_downloads,max_disk_bytes)
+                              VALUES (?,?,'scheduled',?,?,?)""", (mid, now, reserve, downloads, disk))
+            elif kind in ("resume", "pause", "cancel"):
+                db.execute("""UPDATE mission_schedule SET next_at=?, next_action=?,
+                              stagnant=0, attempts=0 WHERE mid=?""",
+                           (now if kind == "resume" else None, reason, mid))
+            recommendation = None if kind == "withdraw" else mission["recommendation"]
+            db.execute("""UPDATE missions SET status=?, recommendation=?, revision=revision+1,
+                          lease_token=NULL, lease_until=NULL WHERE id=?""", (status, recommendation, mid))
+            response = {"id": mid, "revision": mission["revision"] + 1, "status": status,
+                        "recommendation": recommendation, "action": kind}
+            self.store._append(db, "action", body, response, now)
+        self._stop_lease(mission["lease_token"])
+        return response
+
+    def status(self, mid):
+        with closing(self.store.connect()) as db:
+            db.execute("BEGIN")
+            mission = self.store._mission(db, mid)
+            row = self._schedule(db, mid)
+            limit = json.loads(mission["brief"])["limits"]["max_agent_calls"]
+            now = self.store.clock()
+            ended = now >= mission["deadline"] or mission["status"] == "stopped"
+            return {
+                "status": "stopped" if ended else mission["status"],
+                "scheduled": bool(row), "remaining_calls": limit - (row["calls"] if row else 0),
+                "calls": row["calls"] if row else 0, "downloads": row["downloads"] if row else 0,
+                "disk_bytes": row["disk_bytes"] if row else 0,
+                "next_at": row["next_at"] if row and not ended else None,
+                "active": not ended and (mission["lease_until"] or 0) > now,
+                "next_action": "review_history" if ended else (row["next_action"] if row else "manual"),
+            }
+
+    def _stop_lease(self, token):
+        with self._lock:
+            lease = self._active.get(token)
+        if lease:
+            lease._cancel()
+
+    def _checkpoint(self, db, row, status, action, now, payload):
+        mid, rev = row["id"], row["revision"] + 1
+        response = {"id": mid, "revision": rev, "status": status, "next_action": action, **payload}
+        self.store._append(db, "checkpoint", {"request_id": uuid4().hex}, response, now)
+        db.execute("""UPDATE missions SET status=?, lease_token=NULL, lease_until=NULL,
+                      revision=? WHERE id=?""", (status, rev, mid))
+        db.execute("""UPDATE mission_schedule SET next_action=?, last_seen=?,
+                      next_at=CASE WHEN ?='active' THEN next_at ELSE NULL END WHERE mid=?""",
+                   (action, rev, status, mid))
+        return response
+
+    def recover(self):
+        """Never repeat a timed-out external step without an explicit resume."""
+        now = self.store.clock()
+        revoked = []
+        with self._write() as db:
+            rows = db.execute("""SELECT m.* FROM missions m JOIN mission_schedule s ON s.mid=m.id
+                                 WHERE status NOT IN ('stopped','completed')
+                                 AND (deadline<=? OR (lease_token IS NOT NULL AND lease_until<=?))""",
+                              (now, now)).fetchall()
+            for row in rows:
+                revoked.append(row["lease_token"])
+                expired = row["deadline"] <= now
+                self._checkpoint(db, row, "stopped" if expired else "paused",
+                                 "deadline" if expired else "inspect interrupted work before resume",
+                                 now, {"reason": "deadline" if expired else "lease_expired"})
+        for token in revoked:
+            self._stop_lease(token)
+        return len(rows)
+
+    def claim(self):
+        self.recover()
+        with self._write() as db:
+            now = self.store.clock()
+            row = db.execute("""SELECT m.*, s.last_seen, s.next_at, s.calls, s.attempts,
+                                s.review_reserve FROM missions m JOIN mission_schedule s ON m.id=s.mid
+                                WHERE m.status IN ('active','waiting_for_input')
+                                AND m.deadline>? AND m.lease_token IS NULL
+                                AND (s.next_at<=? OR EXISTS (
+                                    SELECT 1 FROM mission_events e WHERE e.mission_id=m.id
+                                    AND e.revision>s.last_seen AND (e.operation IN ('feedback','advance')
+                                        OR (json_extract(m.brief,'$.profile')='adaptive'
+                                            AND e.operation LIKE 'trial/%'
+                                            AND json_extract(e.response,'$.result.source')='observed'
+                                            AND json_extract(e.response,'$.result.decision')!='unknown'))
+                                )) ORDER BY coalesce(s.next_at,0), m.id LIMIT 1""", (now, now)).fetchone()
+            if not row:
+                return None
+            limits = json.loads(row["brief"])["limits"]
+            if row["iterations"] >= limits["max_iterations"] or row["calls"] >= limits["max_agent_calls"]:
+                self._checkpoint(db, row, "stopped", "budget exhausted", now, {})
+                return None
+            if row["attempts"] >= self.max_attempts:
+                self._checkpoint(db, row, "paused", "attempt limit", now, {})
+                return None
+            deadline = min(row["deadline"], now + self.lease_seconds)
+            token = uuid4().hex
+            db.execute("""UPDATE missions SET status='active', lease_token=?, lease_until=?
+                          WHERE id=?""", (token, deadline, row["id"]))
+            db.execute("UPDATE mission_schedule SET attempts=attempts+1 WHERE mid=?", (row["id"],))
+            return Lease(self, row, token, deadline)
+
+    def finish(self, lease, details):
+        if not isinstance(details, dict) or not isinstance(details.get("next_action"), str):
+            raise ValueError("Scheduled result needs next_action")
+        with self._write() as db:
+            mission = lease._current(db)
+            row = self._schedule(db, lease.mid)
+            limits = lease.brief["limits"]
+            now = self.store.clock()
+            stagnant = 0 if details.get("progress") else row["stagnant"] + 1
+            action = text_field(details["next_action"], "next_action")
+            status = "active"
+            if details.get("completed"):
+                status = "completed"
+            elif details.get("waiting"):
+                status = "waiting_for_input"
+            elif stagnant >= 2:
+                status, action = "paused", "two iterations without benefit, review evidence"
+            elif mission["iterations"] + 1 >= limits["max_iterations"] or row["calls"] >= limits["max_agent_calls"]:
+                status, action = "stopped", "budget exhausted"
+            db.execute("UPDATE missions SET iterations=iterations+1 WHERE id=?", (lease.mid,))
+            db.execute("""UPDATE mission_schedule SET next_at=?, stagnant=?, attempts=0 WHERE mid=?""",
+                       (now + limits["cadence_hours"] * 3600, stagnant, lease.mid))
+            return self._checkpoint(db, mission, status, action, now, {"details": details})
+
+    def tick(self, handler):
+        lease = self.claim()
+        if lease is None:
+            return None
+        with self._lock:
+            self._active[lease.token] = lease
+        try:
+            lease.check()
+            return self.finish(lease, handler(lease))
+        except Exception as exc:
+            lease._cancel()
+            with self._write() as db:
+                mission = self.store._mission(db, lease.mid)
+                if mission["lease_token"] == lease.token:
+                    now = self.store.clock()
+                    expired = now >= mission["deadline"]
+                    return self._checkpoint(
+                        db, mission, "stopped" if expired else "paused",
+                        "deadline" if expired else "review interrupted task before resuming",
+                        now, {"error": type(exc).__name__},
+                    )
+            return None
+        finally:
+            with self._lock:
+                self._active.pop(lease.token, None)
+
+    def start(self, handler, interval=1.0):
+        if self._worker is not None:
+            raise Conflict("Scheduler already started")
+
+        def run(callback):
+            while not self._stop.is_set():
+                try:
+                    callback()
+                except Exception:
+                    LOGGER.exception("Scheduler step failed")
+                self._stop.wait(interval)
+
+        self._worker = Thread(target=run, args=(lambda: self.tick(handler),), daemon=True)
+        self._watchdog = Thread(target=run, args=(self.recover,), daemon=True)
+        self._worker.start()
+        self._watchdog.start()
+
+    def close(self):
+        self._stop.set()
+        with self._lock:
+            active = list(self._active.values())
+        for lease in active:
+            lease._cancel()
+        for thread in (self._worker, self._watchdog):
+            if thread:
+                thread.join(timeout=2)

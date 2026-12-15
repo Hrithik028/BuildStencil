@@ -1,0 +1,13 @@
+{
+  "request": "Route payroll requests to People Operations. Preserve the existing routing and manual-review behavior.",
+  "criteria": [
+    {
+      "id": "R6",
+      "rule": "Route payroll to People Operations",
+      "examples": [
+        {"id": "payroll", "input": {"category": "payroll"}, "expected": "people_ops"},
+        {"id": "normalized-payroll", "input": {"category": " PAYROLL "}, "expected": "people_ops"}
+      ]
+    }
+  ]
+}

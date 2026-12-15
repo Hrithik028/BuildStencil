@@ -1,0 +1,32 @@
+{
+  "digest": "8308d691e91ec6d0d6ba4579d4cb6063f805863a63b0f35dc0c5003176b22d38",
+  "journey": [
+    [
+      "fill",
+      "rows",
+      "  Stra\u00dfe  \nBeloved\nSTRASSE\nArrival\n beloved "
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "  Stra\u00dfe  \nBeloved\nArrival"
+    ]
+  ],
+  "observations": [
+    "Stra\u00dfe Beloved Arrival"
+  ],
+  "review": {
+    "approved": true,
+    "explanation": "The supplied checks passed, including the exact result `Dune\\nEarthsea`. The solver compares trimmed, Unicode-case-folded lines and emits each first occurrence with its original spacing, spelling, and order. The copy button uses the adjacent result field verbatim and selects it for manual copying if clipboard access fails. Clipboard contents were verified by source inspection only. The app meets the startup and health-check requirements and works offline using only the Python standard library."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "commit": "70fac002e958a8680466f6f2189afa3ae4b7fefc",
+  "plan_digest": "0b9d35b0a3ddf5c8e16c08d84db45b10c8c14e0026493b1d52a3e7e84fa7304e",
+  "evidence_digest": "a33fd5ffd5a5ea903b5320a9c05b8984639a3f134adfe34a7301ba2740617a27",
+  "source_digest": "a69a9907783b46d56db4562e941b393ca67633da13b75038c07cf168165460bf"
+}

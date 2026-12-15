@@ -1,0 +1,383 @@
+{
+  "source": "agent_simulation",
+  "at": "2026-12-13T16:29:08.114257+00:00",
+  "limit": "Playwright reads visible results. No evidence about human time or task success.",
+  "methods": {
+    "V1": {
+      "canonical": [
+        {
+          "id": "after_class",
+          "input": "Mon-16:30, tue-17:15\nTUE-17:15 wed-16:30\ntue-17:15",
+          "result": [
+            "tue-17:15"
+          ],
+          "expected": [
+            "tue-17:15"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\ntue-17:15"
+        },
+        {
+          "id": "no_match",
+          "input": "fri-1800 sat-1900\nsat-1900 sun-1200\nfri-1800 sun-1200",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "No common option"
+        },
+        {
+          "id": "several",
+          "input": "sat-am, sat-pm, sun-am\nsat-pm sat-am\nsat-am sat-pm",
+          "result": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "expected": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\nsat-am, sat-pm"
+        },
+        {
+          "id": "duplicates",
+          "input": "wed-eve wed-eve\nthu-eve wed-eve\nthu-eve",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "No common option"
+        },
+        {
+          "id": "long",
+          "input": "w1 w2 w3 w4 w5\nw1 w3 w5\nw3 w4\nw3 w2 w1\nw4 w5 w3\nw3 w2",
+          "result": [
+            "w3"
+          ],
+          "expected": [
+            "w3"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\nw3"
+        }
+      ],
+      "ambiguous": [
+        {
+          "id": "different_times",
+          "input": "Mon 9am\nMon 3pm",
+          "result": [
+            "mon"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\nmon"
+        },
+        {
+          "id": "colon_times",
+          "input": "Tue 11:30\nTue 15:00",
+          "result": [
+            "tue"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\ntue"
+        },
+        {
+          "id": "spaced_period",
+          "input": "Thu 9 AM\nThu 10 AM",
+          "result": [
+            "am",
+            "thu"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\nam, thu"
+        },
+        {
+          "id": "empty_participant",
+          "input": "wed\n\nwed",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again."
+        },
+        {
+          "id": "prose",
+          "input": "Mon or Fri\nTue or Sat",
+          "result": [
+            "or"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\nor"
+        },
+        {
+          "id": "negative",
+          "input": "not wed\nwed",
+          "result": [
+            "wed"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\nwed"
+        }
+      ],
+      "clear": true,
+      "source_sha256": {
+        "app.py": "8ae00e5b8f38fbf2ba4ceffaa997ac887be79aaf60c74b749f8e95033e4ac3af",
+        "logic.py": "1f816cf7333f1cbd1839d818eddd09e72fe3fe6bc0b8086a491d66237481c618",
+        "index.html": "6f1a89198f5c081249ccaabd3233e2c8ba32607fc913d77bdfb0637e860935ff"
+      }
+    },
+    "B1": {
+      "canonical": [
+        {
+          "id": "after_class",
+          "input": "Mon-16:30, tue-17:15\nTUE-17:15 wed-16:30\ntue-17:15",
+          "result": [
+            "tue-17:15"
+          ],
+          "expected": [
+            "tue-17:15"
+          ],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tmon-16:30\ttue-17:15\twed-16:30\n1\tYes\tYes\tNo\n2\tNo\tYes\tYes\n3\tNo\tYes\tNo"
+        },
+        {
+          "id": "no_match",
+          "input": "fri-1800 sat-1900\nsat-1900 sun-1200\nfri-1800 sun-1200",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tfri-1800\tsat-1900\tsun-1200\n1\tYes\tYes\tNo\n2\tNo\tYes\tYes\n3\tYes\tNo\tYes"
+        },
+        {
+          "id": "several",
+          "input": "sat-am, sat-pm, sun-am\nsat-pm sat-am\nsat-am sat-pm",
+          "result": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "expected": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tsat-am\tsat-pm\tsun-am\n1\tYes\tYes\tYes\n2\tYes\tYes\tNo\n3\tYes\tYes\tNo"
+        },
+        {
+          "id": "duplicates",
+          "input": "wed-eve wed-eve\nthu-eve wed-eve\nthu-eve",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tthu-eve\twed-eve\n1\tNo\tYes\n2\tYes\tYes\n3\tYes\tNo"
+        },
+        {
+          "id": "long",
+          "input": "w1 w2 w3 w4 w5\nw1 w3 w5\nw3 w4\nw3 w2 w1\nw4 w5 w3\nw3 w2",
+          "result": [
+            "w3"
+          ],
+          "expected": [
+            "w3"
+          ],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tw1\tw2\tw3\tw4\tw5\n1\tYes\tYes\tYes\tYes\tYes\n2\tYes\tNo\tYes\tNo\tYes\n3\tNo\tNo\tYes\tYes\tNo\n4\tYes\tYes\tYes\tNo\tNo\n5\tNo\tNo\tYes\tYes\tYes\n6\tNo\tYes\tYes\tNo\tNo"
+        }
+      ],
+      "ambiguous": [
+        {
+          "id": "different_times",
+          "input": "Mon 9am\nMon 3pm",
+          "result": [
+            "mon"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Check each column for all Yes answers\nPerson\t3pm\t9am\tmon\n1\tNo\tYes\tYes\n2\tYes\tNo\tYes"
+        },
+        {
+          "id": "colon_times",
+          "input": "Tue 11:30\nTue 15:00",
+          "result": [
+            "tue"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Check each column for all Yes answers\nPerson\t11:30\t15:00\ttue\n1\tYes\tNo\tYes\n2\tNo\tYes\tYes"
+        },
+        {
+          "id": "spaced_period",
+          "input": "Thu 9 AM\nThu 10 AM",
+          "result": [
+            "am",
+            "thu"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Check each column for all Yes answers\nPerson\t10\t9\tam\tthu\n1\tNo\tYes\tYes\tYes\n2\tYes\tNo\tYes\tYes"
+        },
+        {
+          "id": "empty_participant",
+          "input": "wed\n\nwed",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again."
+        },
+        {
+          "id": "prose",
+          "input": "Mon or Fri\nTue or Sat",
+          "result": [
+            "or"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Check each column for all Yes answers\nPerson\tfri\tmon\tor\tsat\ttue\n1\tYes\tYes\tYes\tNo\tNo\n2\tNo\tNo\tYes\tYes\tYes"
+        },
+        {
+          "id": "negative",
+          "input": "not wed\nwed",
+          "result": [
+            "wed"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Check each column for all Yes answers\nPerson\tnot\twed\n1\tYes\tYes\n2\tNo\tYes"
+        }
+      ],
+      "clear": true,
+      "source_sha256": {
+        "app.py": "8ae00e5b8f38fbf2ba4ceffaa997ac887be79aaf60c74b749f8e95033e4ac3af",
+        "logic.py": "f9593e93995a9d862682e4d3f58ffdf5f6260e1e92df94e07e6db75aacb042cd",
+        "index.html": "7a06d2206af0ca682d17b73d4a19d569f1c23d8d1389a0d4acec8119d8b6b5b8"
+      }
+    },
+    "V2": {
+      "canonical": [
+        {
+          "id": "after_class",
+          "input": "Mon-16:30, tue-17:15\nTUE-17:15 wed-16:30\ntue-17:15",
+          "result": [
+            "tue-17:15"
+          ],
+          "expected": [
+            "tue-17:15"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\ntue-17:15"
+        },
+        {
+          "id": "no_match",
+          "input": "fri-1800 sat-1900\nsat-1900 sun-1200\nfri-1800 sun-1200",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "No common option\nPartial attendance only: fri-1800, sat-1900, sun-1200 (2 of 3)"
+        },
+        {
+          "id": "several",
+          "input": "sat-am, sat-pm, sun-am\nsat-pm sat-am\nsat-am sat-pm",
+          "result": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "expected": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\nsat-am, sat-pm"
+        },
+        {
+          "id": "duplicates",
+          "input": "wed-eve wed-eve\nthu-eve wed-eve\nthu-eve",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "No common option\nPartial attendance only: thu-eve, wed-eve (2 of 3)"
+        },
+        {
+          "id": "long",
+          "input": "w1 w2 w3 w4 w5\nw1 w3 w5\nw3 w4\nw3 w2 w1\nw4 w5 w3\nw3 w2",
+          "result": [
+            "w3"
+          ],
+          "expected": [
+            "w3"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\nw3"
+        }
+      ],
+      "ambiguous": [
+        {
+          "id": "different_times",
+          "input": "Mon 9am\nMon 3pm",
+          "result": [
+            "mon"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\nmon"
+        },
+        {
+          "id": "colon_times",
+          "input": "Tue 11:30\nTue 15:00",
+          "result": [
+            "tue"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\ntue"
+        },
+        {
+          "id": "spaced_period",
+          "input": "Thu 9 AM\nThu 10 AM",
+          "result": [
+            "am",
+            "thu"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\nam, thu"
+        },
+        {
+          "id": "empty_participant",
+          "input": "wed\n\nwed",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again."
+        },
+        {
+          "id": "prose",
+          "input": "Mon or Fri\nTue or Sat",
+          "result": [
+            "or"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\nor"
+        },
+        {
+          "id": "negative",
+          "input": "not wed\nwed",
+          "result": [
+            "wed"
+          ],
+          "expected": null,
+          "passed": false,
+          "shown": "Everyone can attend\nwed"
+        }
+      ],
+      "clear": true,
+      "source_sha256": {
+        "app.py": "8ae00e5b8f38fbf2ba4ceffaa997ac887be79aaf60c74b749f8e95033e4ac3af",
+        "logic.py": "03230c34a68499a08e68cba01ceb4ec5f9d88c87a01cba3fa3d77745bb16514c",
+        "index.html": "b02c2cd50909371dd737ff7c1a6542a8fd252b393ba1dabb005c062c71459950"
+      }
+    }
+  },
+  "chrome": "158.0.8127.108"
+}

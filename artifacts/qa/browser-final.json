@@ -1,0 +1,241 @@
+{
+  "source": "synthetic",
+  "browser": "158.0.8127.108",
+  "seed": 41926,
+  "scope": "Scripted practice tasks using desktop and emulated phone viewports. No participant outcomes.",
+  "design": "Same five independent reply sets for every method and viewport, rotating order.",
+  "case_mix": {
+    "distinct_cases": 5,
+    "no_match": 2,
+    "multiple_matches": 1
+  },
+  "methods": {
+    "manual": {
+      "passed": 10,
+      "total": 10
+    },
+    "A": {
+      "passed": 10,
+      "total": 10
+    },
+    "B": {
+      "passed": 10,
+      "total": 10
+    }
+  },
+  "trials": [
+    {
+      "device": "desktop",
+      "method": "manual",
+      "passed": true,
+      "case_index": 0
+    },
+    {
+      "device": "desktop",
+      "method": "A",
+      "passed": true,
+      "case_index": 0
+    },
+    {
+      "device": "desktop",
+      "method": "B",
+      "passed": true,
+      "case_index": 0
+    },
+    {
+      "device": "desktop",
+      "method": "A",
+      "passed": true,
+      "case_index": 1
+    },
+    {
+      "device": "desktop",
+      "method": "B",
+      "passed": true,
+      "case_index": 1
+    },
+    {
+      "device": "desktop",
+      "method": "manual",
+      "passed": true,
+      "case_index": 1
+    },
+    {
+      "device": "desktop",
+      "method": "B",
+      "passed": true,
+      "case_index": 2
+    },
+    {
+      "device": "desktop",
+      "method": "manual",
+      "passed": true,
+      "case_index": 2
+    },
+    {
+      "device": "desktop",
+      "method": "A",
+      "passed": true,
+      "case_index": 2
+    },
+    {
+      "device": "desktop",
+      "method": "manual",
+      "passed": true,
+      "case_index": 3
+    },
+    {
+      "device": "desktop",
+      "method": "A",
+      "passed": true,
+      "case_index": 3
+    },
+    {
+      "device": "desktop",
+      "method": "B",
+      "passed": true,
+      "case_index": 3
+    },
+    {
+      "device": "desktop",
+      "method": "A",
+      "passed": true,
+      "case_index": 4
+    },
+    {
+      "device": "desktop",
+      "method": "B",
+      "passed": true,
+      "case_index": 4
+    },
+    {
+      "device": "desktop",
+      "method": "manual",
+      "passed": true,
+      "case_index": 4
+    },
+    {
+      "device": "phone",
+      "method": "manual",
+      "passed": true,
+      "case_index": 0
+    },
+    {
+      "device": "phone",
+      "method": "A",
+      "passed": true,
+      "case_index": 0
+    },
+    {
+      "device": "phone",
+      "method": "B",
+      "passed": true,
+      "case_index": 0
+    },
+    {
+      "device": "phone",
+      "method": "A",
+      "passed": true,
+      "case_index": 1
+    },
+    {
+      "device": "phone",
+      "method": "B",
+      "passed": true,
+      "case_index": 1
+    },
+    {
+      "device": "phone",
+      "method": "manual",
+      "passed": true,
+      "case_index": 1
+    },
+    {
+      "device": "phone",
+      "method": "B",
+      "passed": true,
+      "case_index": 2
+    },
+    {
+      "device": "phone",
+      "method": "manual",
+      "passed": true,
+      "case_index": 2
+    },
+    {
+      "device": "phone",
+      "method": "A",
+      "passed": true,
+      "case_index": 2
+    },
+    {
+      "device": "phone",
+      "method": "manual",
+      "passed": true,
+      "case_index": 3
+    },
+    {
+      "device": "phone",
+      "method": "A",
+      "passed": true,
+      "case_index": 3
+    },
+    {
+      "device": "phone",
+      "method": "B",
+      "passed": true,
+      "case_index": 3
+    },
+    {
+      "device": "phone",
+      "method": "A",
+      "passed": true,
+      "case_index": 4
+    },
+    {
+      "device": "phone",
+      "method": "B",
+      "passed": true,
+      "case_index": 4
+    },
+    {
+      "device": "phone",
+      "method": "manual",
+      "passed": true,
+      "case_index": 4
+    }
+  ],
+  "withdrawals": [
+    {
+      "device": "desktop",
+      "method": "B",
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "method": "manual",
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "method": "A",
+      "passed": true
+    },
+    {
+      "device": "phone",
+      "method": "B",
+      "passed": true
+    },
+    {
+      "device": "phone",
+      "method": "manual",
+      "passed": true
+    },
+    {
+      "device": "phone",
+      "method": "A",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

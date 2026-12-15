@@ -39,6 +39,10 @@ def load_demo() -> tuple[str, list[Scenario]]:
     independent = json.loads(
         (DEMO_DIR / "independent_examples.json").read_text(encoding="utf-8")
     )
+    return contract["request"], load_scenarios(contract, independent)
+
+
+def load_scenarios(contract: dict, independent: dict) -> list[Scenario]:
     scenarios = []
     for criterion in contract["criteria"]:
         criterion_id = criterion["id"]
@@ -58,7 +62,7 @@ def load_demo() -> tuple[str, list[Scenario]]:
                         expected=example["expected"],
                     )
                 )
-    return contract["request"], scenarios
+    return scenarios
 
 
 class RouterChecks:

@@ -1,0 +1,65 @@
+{
+  "digest": "ecaec1bf0b9705b5ea39b7a20e4f36e272c5840be3eb3bd366c54180a6531d09",
+  "journey": [
+    [
+      "fill",
+      "rows",
+      "3\n1.5"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "For 6 servings",
+      "9/2",
+      "9/4"
+    ],
+    [
+      "fill",
+      "rows",
+      "1/3\n1 1/2"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "1/2",
+      "9/4"
+    ],
+    [
+      "fill",
+      "rows",
+      "-2"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Check each entry"
+    ]
+  ],
+  "observations": [
+    "For 6 servings Item New amount 1 9/2 2 9/4",
+    "For 6 servings Item New amount 1 1/2 2 9/4",
+    "Check each entry and try again."
+  ],
+  "review": {
+    "approved": true,
+    "explanation": "Offline template integrity check against reviewed demo sources."
+  },
+  "parent_digest": null,
+  "check_count": 2,
+  "commit": "688aaca7618ac341b9fad77f5004cf7d1d18f7e8",
+  "plan_digest": "db7085ad726aac7d9790d51aa217c4d0df48b46c3b98edaa47e277d4a1a10502",
+  "evidence_digest": "61f2a62398fd58d156a3850fcf779d5acbfc394db5d78037ee78821b164b7eac",
+  "source_digest": "433302b4f21be6533b242c3e3f0cdc16d7bbdda1a863441c15dc5a9f501caee9"
+}

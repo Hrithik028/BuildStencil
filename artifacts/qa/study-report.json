@@ -1,0 +1,155 @@
+{
+  "id": "cc1e1450ecc54750925a5c6423a9a3fa",
+  "revision": 23,
+  "status": "waiting_for_input",
+  "recommendation": null,
+  "research": {
+    "decision": "build",
+    "digest": "11a84e2ac874d9c98e3ac2f62f2e11847f2845a0b254e11ba4c0cfc5e6819566",
+    "references": [
+      "4a3e572ace66040fe933a578283beb4acc1aaaa5f84e57de63768d13e1cd29f6",
+      "273fec0dd31037d3042b163048f8e8298023be36a36559e89a5ff84946670c08",
+      "9142e446caf429f8ec6ba3eba47b18239e973fce1a176cdf8e3d70934b91ff41",
+      "3c17e1a5fc0fa3ed908e321ea4bbec0d1922db9d14026c80d309e7e5e3ce9c9a",
+      "e38c3260189839959c35b6ae51f53e12f24b2d663508daabd51daf3560dc8bdd"
+    ],
+    "failed_sources": 0,
+    "expired_sources": 0,
+    "contradictions": 0,
+    "deferred": 1,
+    "open_questions": 1,
+    "failed_builds": 0,
+    "task_attempts": 2
+  },
+  "releases": [
+    {
+      "version": "V1",
+      "status": "verified",
+      "url": "/missions/cc1e1450ecc54750925a5c6423a9a3fa/releases/V1/artifact",
+      "checks": 4,
+      "browser_observations": 4,
+      "approved": true,
+      "digest": "1bbcef62f4702182a117946c13e627e630bf80bd72d4d12ee730026ed7f643ec",
+      "commit": "56fc1fb62bfcf9937e160f042952cb03e65d4f0a",
+      "source_digest": "c7def9cd8aa89e229a573927219fede3ca778dd5aacceabbf757908f2a35f43a",
+      "parent_digest": null,
+      "plan_digest": "a1d87ad0444f0d62ecf152910e3f3b330eb72a2cdc3cdb4d0de028a8b28155bb",
+      "evidence_digest": "b397d1c57db0fc71d9b520944577d601923c03f750b97b3a1795f774996e09ee"
+    },
+    {
+      "version": "B1",
+      "status": "verified",
+      "url": "/missions/cc1e1450ecc54750925a5c6423a9a3fa/releases/B1/artifact",
+      "checks": 3,
+      "browser_observations": 3,
+      "approved": true,
+      "digest": "83dae0f679af60b93ffb143958ab2dbed2806222d9f9353c41595fa876f8fdf2",
+      "commit": "5b6f37ad0a657f4834365d3edfc55ca17a5914dc",
+      "source_digest": "6df83f32da96a5241f8d8833f409f834b2492860bfcebd8882fb38b3dda1c22e",
+      "parent_digest": null,
+      "plan_digest": "a1d87ad0444f0d62ecf152910e3f3b330eb72a2cdc3cdb4d0de028a8b28155bb",
+      "evidence_digest": "b397d1c57db0fc71d9b520944577d601923c03f750b97b3a1795f774996e09ee"
+    },
+    {
+      "version": "V2",
+      "status": "verified",
+      "url": "/missions/cc1e1450ecc54750925a5c6423a9a3fa/releases/V2/artifact",
+      "checks": 6,
+      "browser_observations": 8,
+      "approved": true,
+      "digest": "bc6b8bbc493be8375b17e23b0716ee68b7f443e4a8ee684f060f4050245fec5c",
+      "commit": "1a437d2bcd6c99f376aaca76311bb2601aafb33a",
+      "source_digest": "07af27cbe42b0b41f60b48ed20e36f229e4a30206e836f95209415b73b341f75",
+      "parent_digest": "1bbcef62f4702182a117946c13e627e630bf80bd72d4d12ee730026ed7f643ec",
+      "plan_digest": "4966d560890e0ed2c647e80e50a09bc2ab3a6d8c13e4d15439958ea2f2aff516",
+      "evidence_digest": "11a84e2ac874d9c98e3ac2f62f2e11847f2845a0b254e11ba4c0cfc5e6819566"
+    }
+  ],
+  "comparisons": [
+    {
+      "revision": 23,
+      "source": "synthetic",
+      "slots_per_method": 5,
+      "version_digests": {
+        "alternative_1": "1bbcef62f4702182a117946c13e627e630bf80bd72d4d12ee730026ed7f643ec",
+        "alternative_2": "83dae0f679af60b93ffb143958ab2dbed2806222d9f9353c41595fa876f8fdf2",
+        "control": "a103056edfa2cc4e1268c9093bd4d3ee133beecc00d6ea7b320c9188d7556f2b"
+      },
+      "minimum_successes": 4,
+      "seconds": 60,
+      "decision": "select",
+      "reason": "unique_improvement",
+      "winner": "alternative_1",
+      "scores": {
+        "alternative_1": {
+          "successes": 4,
+          "gain": 2,
+          "violations": 0,
+          "errors": 0,
+          "assisted": 0,
+          "timeouts": 0,
+          "crashes": 0,
+          "excluded": 0,
+          "replaced": 0,
+          "outcome": "met",
+          "reasons": [],
+          "missing": 0
+        },
+        "alternative_2": {
+          "successes": 3,
+          "gain": 1,
+          "violations": 0,
+          "errors": 0,
+          "assisted": 0,
+          "timeouts": 0,
+          "crashes": 0,
+          "excluded": 0,
+          "replaced": 0,
+          "outcome": "missed",
+          "reasons": [
+            "below_target"
+          ],
+          "missing": 0
+        },
+        "control": {
+          "successes": 2,
+          "gain": null,
+          "violations": 0,
+          "errors": 0,
+          "assisted": 0,
+          "timeouts": 0,
+          "crashes": 0,
+          "excluded": 0,
+          "replaced": 0,
+          "outcome": "missed",
+          "reasons": [
+            "below_target"
+          ],
+          "missing": 0
+        }
+      },
+      "lock_digest": "55f5b991446b5beb4e5935b63f00f17a63dc3833694fc6f67cfb5cca37cd3f5f"
+    }
+  ],
+  "costs": {
+    "calls": 0,
+    "remaining_calls": 60,
+    "downloads_reserved": 0,
+    "disk_bytes_reserved": 6000000,
+    "iterations": 2,
+    "monetary_cost": null
+  },
+  "next_action": "Review verified previews and freeze an authorized trial against the current method.",
+  "setup": [
+    "Fetch a verified ZIP from its URL with bearer authentication and check its SHA-256.",
+    "With the Python 3.12 slim image loaded in Docker, run python -m buildstencil.replay release.zip.",
+    "Extract the ZIP and run docker build -t stencil-preview . in the extracted folder.",
+    "Run docker run --rm -p 127.0.0.1:8080:8000 stencil-preview and open http://127.0.0.1:8080/."
+  ],
+  "examples": "Enter mon,tue and tue,wed on separate lines. Both people can attend tue.",
+  "limitations": [
+    "Synthetic comparisons cannot establish real user benefit.",
+    "HTTP replay does not recheck browser behavior. Trial results apply only to the sample.",
+    "Private source text, user notes, raw responses and participant records are excluded."
+  ]
+}

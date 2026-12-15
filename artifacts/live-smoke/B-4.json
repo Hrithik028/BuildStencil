@@ -1,0 +1,32 @@
+{
+  "digest": "91d37f6a78647d220e3760d855f315483591050948e8396bf8645b06632c7b04",
+  "journey": [
+    [
+      "fill",
+      "rows",
+      "  Beloved  \n\nGilead\nBELOVED\nKindred\n gilead "
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Beloved\nGilead\nKindred"
+    ]
+  ],
+  "observations": [
+    "Beloved Gilead Kindred"
+  ],
+  "review": {
+    "approved": true,
+    "explanation": "For the Dune example, the optional review panel displays \u201cLine 3 matched line 1\u201d beside the cleaned list and shows both original entries. Copy reads only the cleaned result, \u201cDune\\nEarthsea\u201d. The deduplication logic trims and case-folds arbitrary titles, preserves the first spelling and order, and counts blank lines when reporting original line numbers. The standard-library app binds to 0.0.0.0:8000, serves /healthz, and works offline without credentials or writable project files. All six supplied checks passed. The review rendering and clipboard behavior were verified by source inspection only."
+  },
+  "parent_digest": null,
+  "check_count": 5,
+  "commit": "39f56bada760b30e31126cad43edf91d81781f6d",
+  "plan_digest": "0b9d35b0a3ddf5c8e16c08d84db45b10c8c14e0026493b1d52a3e7e84fa7304e",
+  "evidence_digest": "a33fd5ffd5a5ea903b5320a9c05b8984639a3f134adfe34a7301ba2740617a27",
+  "source_digest": "1b0e89a7ad2851073c51043d5a8b2591fd60f03dd82c89dafaee2dd6c7bc4181"
+}

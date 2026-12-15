@@ -1,0 +1,140 @@
+{
+  "digest": "bc6b8bbc493be8375b17e23b0716ee68b7f443e4a8ee684f060f4050245fec5c",
+  "journey": [
+    [
+      "fill",
+      "rows",
+      "sat fri\nsun fri\nfri"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Everyone can attend",
+      "fri"
+    ],
+    [
+      "fill",
+      "rows",
+      "sun sun\nsat sun\nsat"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "No common option"
+    ],
+    [
+      "fill",
+      "rows",
+      "fri\n\nsat"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Check each entry"
+    ],
+    [
+      "fill",
+      "rows",
+      "Mon 9am\nMon 3pm"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Check each entry"
+    ],
+    [
+      "fill",
+      "rows",
+      "sat fri\nsun fri\nfri"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Everyone can attend",
+      "fri"
+    ],
+    [
+      "fill",
+      "rows",
+      "sun sun\nsat sun\nsat"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "No common option",
+      "Partial attendance only: sat, sun (2 of 3)"
+    ],
+    [
+      "fill",
+      "rows",
+      "fri\n\nsat"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Check each entry"
+    ],
+    [
+      "fill",
+      "rows",
+      "Mon 9am\nMon 3pm"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Check each entry"
+    ]
+  ],
+  "observations": [
+    "Everyone can attend fri",
+    "No common option Partial attendance only: sat, sun (2 of 3)",
+    "Check each entry and try again. Use labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d.",
+    "Check each entry and try again. Use labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d.",
+    "Everyone can attend fri",
+    "No common option Partial attendance only: sat, sun (2 of 3)",
+    "Check each entry and try again. Use labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d.",
+    "Check each entry and try again. Use labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+  ],
+  "review": {
+    "approved": true,
+    "explanation": "Offline template integrity check against reviewed demo sources."
+  },
+  "parent_digest": "1bbcef62f4702182a117946c13e627e630bf80bd72d4d12ee730026ed7f643ec",
+  "check_count": 6,
+  "commit": "1a437d2bcd6c99f376aaca76311bb2601aafb33a",
+  "plan_digest": "4966d560890e0ed2c647e80e50a09bc2ab3a6d8c13e4d15439958ea2f2aff516",
+  "evidence_digest": "11a84e2ac874d9c98e3ac2f62f2e11847f2845a0b254e11ba4c0cfc5e6819566",
+  "source_digest": "07af27cbe42b0b41f60b48ed20e36f229e4a30206e836f95209415b73b341f75"
+}

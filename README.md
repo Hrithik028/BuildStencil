@@ -1,8 +1,151 @@
 # BuildStencil
 
-**BuildStencil is a prototype AI software development factory that turns a plain-English business request into a tested code change for human review.** A reviewer agrees on the expected behavior, a coding agent proposes an implementation, and an independent verifier checks the proposed change against that agreement. Each completed run produces a Git diff and a test report.
+**BuildStencil investigates a problem, builds competing prototypes in independent Git worktrees and compares the results.** A local coordinator stores evidence and decisions in SQLite. Docker and browser checks establish which versions work. A separate trial ledger evaluates whether a version helps people.
 
-**Project status.** v0.1 implements the independent verifier for a Python operations router. v0.2 and v0.3 describe the planned agent workflow and replay.
+**Technical preview.** Start with the [operating guide](docs/operating-guide.md) and [pilot results](docs/pilot-results.md). The service supports scheduled research, offline examples, live Codex text-app experiments, artifact replay and signed observer records. The local scheduler passed its overnight recovery test on 15 December 2026. It resumed once after 13 hours and 35 minutes offline. Continuous uptime and human benefit remain unmeasured. Existing v0.4 project and router jobs remain available.
+
+See the [execution plan](docs/buildstencil-plan.md), [engineering roadmap](docs/implementation-backlog.md) and [pilot protocol](docs/pilot-protocol.md).
+
+The [field kit](fieldkit/README.md) runs the released V1 and B1 apps in Docker alongside the manual control, scores a synthetic browser comparison and checks the saved decision after reopening SQLite. It also provides separate supervised enrollment, observer review and overnight verification commands. Both automated comparisons retained the control. The overnight receipt covers the earlier M6 scheduler.
+
+## Try an adaptive mission
+
+The [adaptive profile](docs/strategy.md) selects an investigation, a printable process or a web experiment. It chooses roles and a runtime within a budget. Web experiments support stateless text apps using Python, Flask or Node.js. Native apps, hardware control, arbitrary integrations and public hosting are outside this preview.
+
+After [setup](docs/operating-guide.md), run the first command to inspect a plan without spending model calls. To build your own versions, copy and edit [workshop.json](docs/examples/workshop.json), prepare your chosen runtime and add `--input path/to/brief.json --live`. Live builds use your signed-in Codex account. Schedule longer experiments through the service.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m docs.examples.adaptive
+.\.venv\Scripts\python.exe -m buildstencil.containers --prepare node
+~~~
+
+Read the [workshop results and replay instructions](docs/adaptive-results.md) and [local deployment guide](docs/deployments.md). Both generated apps solved 42/42 additional cases, with no human winner established. The full local suite passed 230 tests and 23 subtests.
+
+## Try the M1 mission demo
+
+The manual mission preview stores a problem, feedback and competing hypotheses in SQLite. It compares synthetic trial records against the current method and replays the decision after a restart. Run this from the repository root with Python 3.11 or later. No model login, Docker, network or live participants are needed.
+
+~~~powershell
+python -m docs.examples.mission
+~~~
+
+The [demo](docs/examples/mission.py) uses a temporary database and deletes it on exit. It replays A, B and an unknown outcome, with three iterations despite retrying each request. Synthetic winners never become live recommendations. For persistent history use the service below. To build all five offline variants run `python -m docs.examples.pilot` after following the [setup instructions](docs/operating-guide.md).
+
+## Run the local service
+
+From the repository root, install the Python requirements and sign into the [Codex CLI](https://developers.openai.com/codex/cli). The service starts a fresh Codex session for each agent call.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+codex login status
+$env:BUILDSTENCIL_TOKEN = .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
+.\.venv\Scripts\python.exe -m buildstencil.service
+```
+
+Use `.venv/bin/python` on macOS or Linux and export the token in the shell that launches the service. The default listener is `http://127.0.0.1:8000`. Use `--port` to change the port and `--db` to choose the SQLite file. Run one service process per database file. Use the prototype on a trusted local machine.
+
+### Manual mission API
+
+The mission endpoints use the same bearer token as jobs. Codex login is needed for model-backed jobs and the live Codex profile. Send JSON bodies up to 128 KiB. Keep each mutation's `request_id` stable across retries. Use a new ID for a new action. A reused ID with different content or a stale `expected_revision` returns HTTP 409.
+
+| Endpoint | Behavior |
+| --- | --- |
+| `POST /missions` | Send `request_id`, `problem` and optional [limits](docs/buildstencil-plan.md#6-time-resources-and-intervention). Returns the URL, revision and effective limits. |
+| `GET /missions/{id}` | Inspect the problem, version, remaining iterations, candidates and last comparison. |
+| `POST /missions/{id}/feedback` | Send `request_id`, `expected_revision`, `source`, `text` and an optional `candidate`. Records the note for review. |
+| `POST /missions/{id}/advance` | Send `request_id`, `expected_revision` and a complete synthetic `snapshot`. One successful advance consumes one iteration. |
+| `GET /missions/{id}/timeline?after=0` | Read up to 20 events, including inputs and saved results. Use `next_after` for the next page until it is null. |
+
+With the service running, run the following in a shell with the same token and the project root as its working directory.
+
+~~~powershell
+$root = 'http://127.0.0.1:8000'
+$headers = @{ Authorization = "Bearer $env:BUILDSTENCIL_TOKEN" }
+$body = @{ request_id = [guid]::NewGuid().ToString(); problem = 'Compare complete study group replies in chat.' }
+$mission = Invoke-RestMethod "$root/missions" -Method Post -Headers $headers -ContentType 'application/json' -Body ($body | ConvertTo-Json)
+$url = $root + $mission.url
+$snapshot = python -c "import json; from docs.examples.mission import snapshot; print(json.dumps(snapshot('base')))" | ConvertFrom-Json
+$step = @{ request_id = 'first-comparison'; expected_revision = $mission.revision; snapshot = $snapshot }
+$reply = Invoke-RestMethod "$url/advance" -Method Post -Headers $headers -ContentType 'application/json' -Body ($step | ConvertTo-Json -Depth 12)
+$reply.result
+Invoke-RestMethod "$url/timeline" -Headers $headers
+~~~
+
+The first accepted manual snapshot freezes its policy and hypotheses. Give changed rules, answers, predictions or artifact versions a new `protocol_id` in both policy and trials. The manual advance route accepts only synthetic comparisons. Use the [trial ledger](docs/operating-guide.md#verify-and-compare) for signed observations.
+
+### Job API
+
+| Endpoint | Behavior |
+| --- | --- |
+| `GET /healthz` | Returns the local service's worker health. |
+| `POST /jobs` | Accepts a JSON object with a `request` string. Use `"kind": "project"` for a new application. Returns HTTP 202 with an ID and a relative status URL. |
+| `GET /jobs/{id}` | Returns job state and the final evidence when available. |
+| `GET /jobs/{id}/artifact` | Downloads the verified ZIP for a ready job. |
+| `GET /jobs/{id}/verification` | Reruns the checks against a ready job's saved artifact. |
+
+Job endpoints require the same `Authorization: Bearer <token>` header.
+
+### Build a new application
+
+Start the Docker Linux engine and load the verifier's runtime image.
+
+```powershell
+docker pull python:3.12-slim
+```
+
+Submit an application brief as a project job. For example, this brief asks for a chatbot with an offline demo and an optional model provider.
+
+```json
+{
+  "kind": "project",
+  "request": "Build an original Grok-style chatbot API named Orbit. POST /chat accepts a non-empty message and returns a witty reply. Reject missing messages with HTTP 400. Provide an offline demo and an optional chat-completions endpoint configured at deployment."
+}
+```
+
+Project jobs currently target Python 3.12 standard-library HTTP applications. Apps expose `GET /healthz` and run from `app.py`. The builder can generate several source files, including HTML, JavaScript, and CSS. The verifier supports GET and POST probes with status, text, and JSON assertions. The Linux Docker runner tests the built image using a separate probe container. The verification network provides loopback access to the candidate, and projects can use offline modes to demonstrate integrations that need external services after deployment.
+
+A ready ZIP contains the source, a Dockerfile, and the plan, checks, and review in `report.json`. Extract it and start the application on a local port.
+
+```powershell
+docker build -t buildstencil-demo .
+docker run --rm -p 127.0.0.1:8080:8000 buildstencil-demo
+```
+
+Use the `verification_url` or `python -m buildstencil.replay <project.zip>` to rebuild the image and repeat the saved checks without a model call. Configure any provider key on the deployed application.
+
+### Try the operations router
+
+Submit the following request body to run the original router demo:
+
+```json
+{
+  "request": "Route billing requests to Finance and access requests to IT. Send requests with a missing or unrecognized category to manual review."
+}
+```
+
+Poll the returned URL until the job reaches `ready`, `needs_input`, or `failed`. The `ready` state includes a download URL. The ZIP contains the runnable router module, a unified patch against the baseline, the fixed contract, independently authored examples, and per-attempt verification and review results.
+
+### Add payroll routing and replay the result
+
+Submit a second job with the ID of the ready first-routing job in `base_job_id`.
+
+```json
+{
+  "request": "Route payroll requests to People Operations. Preserve the existing routing and manual-review behavior.",
+  "base_job_id": "<ready first-routing job ID>"
+}
+```
+
+The worker rechecks the baseline ZIP, inherits its original ten examples, and adds two payroll examples. The follow-up ZIP also contains `baseline.py`. Its patch applies to `router.py` from the first job.
+
+Use the follow-up job's `verification_url` to rerun the checks through the service, or download its ZIP and verify it with the service stopped.
+
+```powershell
+.\.venv\Scripts\python.exe -m buildstencil.replay .\payroll.zip
+```
+
+Replay checks that the saved module matches the validated proposal and that the patch matches the saved change. It then reruns the archived examples and compares the actual outcomes with the approved report.
 
 ## Run the v0.1 demo
 
@@ -20,17 +163,17 @@ Pytest runs the same ten examples against each of the three local router fixture
 
 Open `artifacts/v0.1/report.md` for side-by-side comparisons and `artifacts/v0.1/results.json` for the individual results. Use `--output-dir <path>` to write the reports elsewhere. The [approved contract](demo/contract.json) defines the behavior, and the [independent examples](demo/independent_examples.json) exercise the same rules with different inputs.
 
-## What a run looks like
+## What a router demo run looks like
 
 Suppose an operations team asks for this change:
 
 > Route billing requests to Finance and access requests to IT. Send requests with a missing or unrecognized category to manual review.
 
-1. **Capture the requirement.** BuildStencil keeps the original wording and drafts concrete input/output examples. The request names the teams, but leaves open how to handle an input such as `" Billing "`.
-2. **Agree on the behavior.** The reviewer can edit the examples and settle open questions. In this demo, the reviewer approves ignoring case and surrounding spaces and treating null or blank categories as missing. BuildStencil saves these decisions in an acceptance contract.
-3. **Generate a scoped change.** The coding agent receives the approved contract, the current router source, and its public interface. It proposes a replacement for the router module. The controller writes that proposal into a disposable checkout and records the diff against the starting commit.
-4. **Verify the change.** A separately maintained pytest harness runs the same checks against the original router and the candidate. Expected destinations come from the approved contract. The verifier can also exercise a rule with fresh inputs, such as `" ACCESS "`, to check that the implementation handles the rule beyond its first example.
-5. **Review the evidence.** The report shows which behaviors changed, which existing checks still pass, and where the candidate failed. A person reads the patch and decides whether to apply it.
+1. **Plan.** The planner checks whether the request is covered by the existing operations router contract. An ambiguous or out-of-scope request returns `needs_input` with an explanation.
+2. **Build.** The builder proposes a routing table. BuildStencil validates the destination identifiers and renders the router from a fixed Python template.
+3. **Verify.** The verifier runs the contract and independent examples against the rendered module. Failed checks become feedback for a fresh builder session.
+4. **Review.** A separate reviewer session receives the proposal and the verifier's actual results. Its approval is required to package the change. Rejected proposals can be rebuilt within the same three-attempt limit.
+5. **Deliver.** A ready job returns the patch, runnable module, and evidence together. Agent errors or exhausted attempts return a failed job with the evidence collected so far.
 
 ### Acceptance criteria for the first demo
 
@@ -48,6 +191,10 @@ The baseline already satisfies R4 and R5. If a candidate adds both requested rou
 
 ## Versions
 
+### v0.4 — Build new projects from open-ended briefs
+
+The planner derives HTTP checks from the brief. The builder proposes a project, Docker builds and starts its deployment image, and an independent harness probes the application. A separate reviewer checks the generated source and verification evidence before BuildStencil releases the ZIP.
+
 ### v0.1 — Prove the verifier
 
 The verifier checks whether a router change satisfies an agreed requirement. The demo uses a hand-authored contract and known implementations so every expected result can be checked by inspection.
@@ -59,46 +206,30 @@ The verifier checks whether a router change satisfies an agreed requirement. The
 
 **Version milestone:** The correct fixture passes the agreed scenarios. The faulty fixture routes known categories correctly but sends `facilities` to Finance, and the verifier identifies R4 as the regression.
 
-### v0.2 — Generate a change from a business request
+### v0.2 — Run independent agents as a service
 
-Connect the verifier to a local CLI and an existing coding agent. This version delivers the first complete request-to-review workflow.
+The local HTTP service accepts jobs, runs the separate sessions in a background worker, and persists their terminal results. The builder works within the operations router template and the verifier owns the success criteria.
 
-- Accept a text request and a target router repository. Record the baseline commit and create a separate folder for the run.
-- Use the Codex CLI to draft structured criteria. Let the reviewer approve, edit, or cancel. An edit refreshes the displayed examples before approval. Cancellation ends the run before code generation.
-- Give the coding agent the approved contract and baseline source. The BuildStencil controller selects the destination file and captures the Git patch.
-- Execute the baseline and candidate checks in disposable containers with a timeout. Report an assertion failure, an invalid agent response, and a test environment that could not start as distinct outcomes.
-- Save the approved contract, patch, per-example results, and review report together.
-
-**Version milestone:** A reviewer can enter the operations request, resolve the normalization question, and inspect a real agent-produced patch alongside independent test results.
+**Version milestone.** Submit the router request over HTTP and download a verified artifact when the independent tests and reviewer agree. A failed job returns evidence for diagnosis.
 
 ### v0.3 — Verify follow-up changes and replay a run
 
-Use an accepted implementation from v0.2 as the starting point for a second request:
+Use the verified router from the first job as the starting point for a second request:
 
 > Route payroll requests to People Operations. Preserve the existing routing and manual-review behavior.
 
-- Carry forward R1–R5 and add R6 for payroll. Check that both `"payroll"` and `" PAYROLL "` resolve to `people_ops`. Show the new examples alongside the inherited regression checks.
-- Exercise a candidate that implements payroll correctly but breaks access routing. Its report should show R6 passing and R2 failing, with the affected request and destination.
-- Add a verification-only command that reconstructs a saved candidate from its baseline and patch, then reruns the recorded checks without invoking the coding agent.
-- Save replay results separately so a reviewer can compare them with the original outcome. Identify the baseline, verifier version, and test image used for the comparison.
+- Carry forward R1–R5 and add R6 for payroll. Both `"payroll"` and `" PAYROLL "` must resolve to `people_ops`.
+- The integration test rejects a candidate that adds payroll while breaking access routing. The retry receives the exact inherited checks that failed.
+- Replay returns fresh results from the saved contract and module without invoking the agents or changing the original job.
 
 **Version milestone:** A reviewer can see whether the payroll change preserves the earlier contract and reproduce a recorded result from the saved change.
 
-## What a reviewer receives
+## How to read the verification evidence
 
-| Run artifact | Purpose |
-| --- | --- |
-| `request.txt` | Preserves the business request as submitted. |
-| `contract.json` | Records approved rules, clarifications, and examples. |
-| `candidate.patch` | Shows the proposed change relative to the recorded baseline. |
-| `results.json` | Records expected, baseline, and candidate outcomes for each example. |
-| `report.md` | Summarizes the verdict and puts failing or regressed behaviors first. |
-| `run.json` | Identifies the baseline commit, tools, execution stage, and final status. |
-
-For example, a review report could contain the following entry:
+The v0.1 [demo report](#run-the-v01-demo) shows the baseline alongside each candidate. A regression entry shows exactly how the result changed:
 
 | Criterion | Input | Expected | Baseline | Candidate | Result |
 | --- | --- | --- | --- | --- | --- |
 | R4 · Unknown category | `{"category":"facilities"}` | `manual_review` | `manual_review` | `finance` | Regression |
 
-This is an illustrative result. In a completed run, the accompanying patch would let the reviewer inspect the code responsible. If a run ends before the agent produces a patch, the report will identify the stage reached and explain why verification could not proceed.
+The job report retains each candidate's inputs, expected and actual outputs, and review decision. If an earlier attempt sent `facilities` to Finance, that failed check stays in the report after a corrected attempt succeeds.

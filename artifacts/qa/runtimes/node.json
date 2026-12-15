@@ -1,0 +1,29 @@
+{
+  "digest": "1b1c66b79791db93c1cb405215ca50007989cd63ba249a556a9b594e9fa348a6",
+  "runtime": "node",
+  "journey": [
+    [
+      "fill",
+      "rows",
+      "seasons"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "snosaes"
+    ]
+  ],
+  "observations": [
+    "snosaes"
+  ],
+  "review": {
+    "approved": true,
+    "explanation": "Approved supplied test fixtures only"
+  },
+  "parent_digest": null,
+  "check_count": 3
+}

@@ -1,0 +1,36 @@
+{
+  "source": "Docker and Chrome failure probes",
+  "rejected": [
+    "browser_stalled_despite_passing_http",
+    "reviewer_veto",
+    "duplicate-tie",
+    "empty-row"
+  ],
+  "broken_submit_http": [
+    {
+      "id": "startup",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "common",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "none",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "empty-row",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "id": "reordered",
+      "passed": true,
+      "status": 200
+    }
+  ]
+}

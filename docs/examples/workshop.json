@@ -1,0 +1,43 @@
+{
+  "problem": "Workshop organizers need a web app to select a conflict-free set of same-day talks in one room with maximum total priority. Each line is ID START END PRIORITY, with unique uppercase letter IDs, integer minutes 0 through 1440 (start < end) and positive integer priorities. Touching intervals are compatible. Return selected IDs in start order separated by a single space. Break ties by lexicographically smallest resulting string. Reject malformed schedules.",
+  "profile": "adaptive",
+  "audience": "Community workshop organizers",
+  "objective": "Find an optimal agenda and make it easy to check which requests fit.",
+  "success_metric": "Exact optimal agenda on unseen schedules with no simultaneous sessions.",
+  "skills": [
+    "JavaScript"
+  ],
+  "constraints": [
+    "Offline browser form. Keep the canonical answer separate from any additional explanations.",
+    "No external packages."
+  ],
+  "evidence": [
+    "Synthetic walkthrough. The organizer picks the longest session first and misses two compatible talks whose combined priority is greater.",
+    "Synthetic walkthrough. Verifying back-to-back times in a long request list is slow. Organizers would like to check why an entry was excluded. Test a concise automatic answer against an inspectable review view."
+  ],
+  "benchmark": [
+    {
+      "input": "A 30 90 7\nB 30 60 4\nC 60 90 5",
+      "result": "B C"
+    },
+    {
+      "input": "D 0 10 1\nC 5 15 7\nB 15 18 3\nA 0 18 9",
+      "result": "C B"
+    },
+    {
+      "input": "Z 0 50 8\nM 10 25 4\nN 25 50 4",
+      "result": "M N"
+    },
+    {
+      "input": "C 0 40 4\nA 40 50 1\nF 50 80 6\nB 10 55 10",
+      "result": "C A F"
+    }
+  ],
+  "budget": {
+    "max_agent_calls": 32,
+    "max_parallel_agents": 3,
+    "timebox_hours": 24,
+    "cadence_hours": 2,
+    "max_iterations": 4
+  }
+}

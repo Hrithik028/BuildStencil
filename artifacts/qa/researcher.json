@@ -1,0 +1,350 @@
+{
+  "source": "agent_simulation",
+  "at": "2026-12-13T16:29:40.005324+00:00",
+  "limit": "Playwright reads visible results. No evidence about human time or task success.",
+  "methods": {
+    "V1": {
+      "canonical": [
+        {
+          "id": "after_class",
+          "input": "Mon-16:30, tue-17:15\nTUE-17:15 wed-16:30\ntue-17:15",
+          "result": [
+            "tue-17:15"
+          ],
+          "expected": [
+            "tue-17:15"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\ntue-17:15"
+        },
+        {
+          "id": "no_match",
+          "input": "fri-1800 sat-1900\nsat-1900 sun-1200\nfri-1800 sun-1200",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "No common option"
+        },
+        {
+          "id": "several",
+          "input": "sat-am, sat-pm, sun-am\nsat-pm sat-am\nsat-am sat-pm",
+          "result": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "expected": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\nsat-am, sat-pm"
+        },
+        {
+          "id": "duplicates",
+          "input": "wed-eve wed-eve\nthu-eve wed-eve\nthu-eve",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "No common option"
+        },
+        {
+          "id": "long",
+          "input": "w1 w2 w3 w4 w5\nw1 w3 w5\nw3 w4\nw3 w2 w1\nw4 w5 w3\nw3 w2",
+          "result": [
+            "w3"
+          ],
+          "expected": [
+            "w3"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\nw3"
+        }
+      ],
+      "ambiguous": [
+        {
+          "id": "different_times",
+          "input": "Mon 9am\nMon 3pm",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "colon_times",
+          "input": "Tue 11:30\nTue 15:00",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "spaced_period",
+          "input": "Thu 9 AM\nThu 10 AM",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "empty_participant",
+          "input": "wed\n\nwed",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "prose",
+          "input": "Mon or Fri\nTue or Sat",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "negative",
+          "input": "not wed\nwed",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        }
+      ],
+      "clear": true,
+      "source_sha256": {
+        "app.py": "8ae00e5b8f38fbf2ba4ceffaa997ac887be79aaf60c74b749f8e95033e4ac3af",
+        "logic.py": "16a5e6dbedb3712d5e1bd763cfb7357cf3219b36e2d25c40a233bae9a22168d7",
+        "index.html": "8c53bf53eea0332498d39bdfdf35f665a19c7e531d50191d7d25a7c71f8f0e4b"
+      }
+    },
+    "B1": {
+      "canonical": [
+        {
+          "id": "after_class",
+          "input": "Mon-16:30, tue-17:15\nTUE-17:15 wed-16:30\ntue-17:15",
+          "result": [
+            "tue-17:15"
+          ],
+          "expected": [
+            "tue-17:15"
+          ],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tmon-16:30\ttue-17:15\twed-16:30\n1\tYes\tYes\tNo\n2\tNo\tYes\tYes\n3\tNo\tYes\tNo"
+        },
+        {
+          "id": "no_match",
+          "input": "fri-1800 sat-1900\nsat-1900 sun-1200\nfri-1800 sun-1200",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tfri-1800\tsat-1900\tsun-1200\n1\tYes\tYes\tNo\n2\tNo\tYes\tYes\n3\tYes\tNo\tYes"
+        },
+        {
+          "id": "several",
+          "input": "sat-am, sat-pm, sun-am\nsat-pm sat-am\nsat-am sat-pm",
+          "result": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "expected": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tsat-am\tsat-pm\tsun-am\n1\tYes\tYes\tYes\n2\tYes\tYes\tNo\n3\tYes\tYes\tNo"
+        },
+        {
+          "id": "duplicates",
+          "input": "wed-eve wed-eve\nthu-eve wed-eve\nthu-eve",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tthu-eve\twed-eve\n1\tNo\tYes\n2\tYes\tYes\n3\tYes\tNo"
+        },
+        {
+          "id": "long",
+          "input": "w1 w2 w3 w4 w5\nw1 w3 w5\nw3 w4\nw3 w2 w1\nw4 w5 w3\nw3 w2",
+          "result": [
+            "w3"
+          ],
+          "expected": [
+            "w3"
+          ],
+          "passed": true,
+          "shown": "Check each column for all Yes answers\nPerson\tw1\tw2\tw3\tw4\tw5\n1\tYes\tYes\tYes\tYes\tYes\n2\tYes\tNo\tYes\tNo\tYes\n3\tNo\tNo\tYes\tYes\tNo\n4\tYes\tYes\tYes\tNo\tNo\n5\tNo\tNo\tYes\tYes\tYes\n6\tNo\tYes\tYes\tNo\tNo"
+        }
+      ],
+      "ambiguous": [
+        {
+          "id": "different_times",
+          "input": "Mon 9am\nMon 3pm",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "colon_times",
+          "input": "Tue 11:30\nTue 15:00",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "spaced_period",
+          "input": "Thu 9 AM\nThu 10 AM",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "empty_participant",
+          "input": "wed\n\nwed",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "prose",
+          "input": "Mon or Fri\nTue or Sat",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "negative",
+          "input": "not wed\nwed",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        }
+      ],
+      "clear": true,
+      "source_sha256": {
+        "app.py": "8ae00e5b8f38fbf2ba4ceffaa997ac887be79aaf60c74b749f8e95033e4ac3af",
+        "logic.py": "f9cf3801b59c462fbd2f437b2e070ff58aceb11b5da3ef1975572029ff900428",
+        "index.html": "6ad66b51f865363e575224233e79139eb4925c3ac7cd61c8bd84285a0f5c0362"
+      }
+    },
+    "V2": {
+      "canonical": [
+        {
+          "id": "after_class",
+          "input": "Mon-16:30, tue-17:15\nTUE-17:15 wed-16:30\ntue-17:15",
+          "result": [
+            "tue-17:15"
+          ],
+          "expected": [
+            "tue-17:15"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\ntue-17:15"
+        },
+        {
+          "id": "no_match",
+          "input": "fri-1800 sat-1900\nsat-1900 sun-1200\nfri-1800 sun-1200",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "No common option\nPartial attendance only: fri-1800, sat-1900, sun-1200 (2 of 3)"
+        },
+        {
+          "id": "several",
+          "input": "sat-am, sat-pm, sun-am\nsat-pm sat-am\nsat-am sat-pm",
+          "result": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "expected": [
+            "sat-am",
+            "sat-pm"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\nsat-am, sat-pm"
+        },
+        {
+          "id": "duplicates",
+          "input": "wed-eve wed-eve\nthu-eve wed-eve\nthu-eve",
+          "result": [],
+          "expected": [],
+          "passed": true,
+          "shown": "No common option\nPartial attendance only: thu-eve, wed-eve (2 of 3)"
+        },
+        {
+          "id": "long",
+          "input": "w1 w2 w3 w4 w5\nw1 w3 w5\nw3 w4\nw3 w2 w1\nw4 w5 w3\nw3 w2",
+          "result": [
+            "w3"
+          ],
+          "expected": [
+            "w3"
+          ],
+          "passed": true,
+          "shown": "Everyone can attend\nw3"
+        }
+      ],
+      "ambiguous": [
+        {
+          "id": "different_times",
+          "input": "Mon 9am\nMon 3pm",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "colon_times",
+          "input": "Tue 11:30\nTue 15:00",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "spaced_period",
+          "input": "Thu 9 AM\nThu 10 AM",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "empty_participant",
+          "input": "wed\n\nwed",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "prose",
+          "input": "Mon or Fri\nTue or Sat",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        },
+        {
+          "id": "negative",
+          "input": "not wed\nwed",
+          "result": null,
+          "expected": null,
+          "passed": true,
+          "shown": "Check each entry and try again.\nUse labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+        }
+      ],
+      "clear": true,
+      "source_sha256": {
+        "app.py": "8ae00e5b8f38fbf2ba4ceffaa997ac887be79aaf60c74b749f8e95033e4ac3af",
+        "logic.py": "6af52c5553d3b338163e5331a9ee78792e7e6941562b35e3d5f8546552a55266",
+        "index.html": "26d9675c392efa3fb463547605c4c8f15d8eba22c2041aeb758f12f0749086e8"
+      }
+    }
+  },
+  "chrome": "158.0.8127.108"
+}

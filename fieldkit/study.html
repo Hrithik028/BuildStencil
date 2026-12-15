@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study group | BuildStencil</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#183b37;margin:0 auto;padding:24px;max-width:1160px;font:17px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #c4d3cd;padding-bottom:18px;font-size:14px}header b{letter-spacing:-.04em;font-size:21px}h1{line-height:1.1;letter-spacing:-.04em;font-size:clamp(30px,4vw,46px);margin:12px 0 20px}h2{font-size:19px;margin-top:0}
+section{max-width:660px;margin:8vh auto 0}small{display:block;color:#47635c;margin-top:12px}
+button,input{font:inherit;border-radius:8px;padding:11px 15px}button{background:#006854;color:white;border:0;cursor:pointer;font-weight:600}
+button:hover{background:#06483f}button:disabled{opacity:.5;cursor:default}label{font-weight:600;display:block;margin-bottom:8px}
+input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#006854}#answer{width:100%;border:1px solid #788f88;margin-bottom:12px}
+#withdraw{background:none;color:#215d54;text-decoration:underline;font-size:15px}article,iframe{min-width:0;border-radius:14px;background:white;border:1px solid #ccd9d4;width:100%}article{padding:20px}
+iframe{height:490px}#work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:15px;margin:0}
+#task>p{max-width:780px}form{max-width:500px;margin-top:16px}
+[hidden]{display:none!important}#error{color:#96391a;font-weight:600}#time{font-variant-numeric:tabular-nums;font-weight:650}
+@media(max-width:860px){#work{grid-template-columns:1fr}article{display:contents}article h2{margin:0}pre,form{background:white;padding:12px;border-radius:12px}form{order:3;margin:0;max-width:none}}
+@media(max-width:550px){body{padding:14px}article{padding:14px}iframe{height:440px}section{margin:4vh auto}header{flex-wrap:wrap}}
+#replies span{display:block;padding:6px 0;border-bottom:1px solid #d2ded9}
+</style>
+<header><b>BuildStencil</b><span>@MODE@</span><span id="time"></span></header>
+<section id="intro">
+<h1>Find a time for the group</h1>
+<p>@INSTRUCTIONS@</p>
+<p>You have two minutes. Enter a label exactly as shown, or type <b>none</b>. Please leave out names and personal details.</p>
+<p>The observer can see your answer, duration and session status. Participation is voluntary. You can withdraw during the task. Ask your observer about removing your record afterwards.</p>
+<label><input type="checkbox" id="consent"> I understand and agree to take part.</label>
+<button id="start" disabled>Start task</button>
+<small>The timer starts when you open the replies.</small></section>
+<main id="task" hidden>
+<p>@INSTRUCTIONS@</p>
+<div id="work"><article><h2>Group replies</h2><pre id="replies"></pre>
+<form><label for="answer">Your final answer</label>
+<input id="answer" autocomplete="off" autocapitalize="off" placeholder="One option or none" required maxlength="12">
+<button id="finish">Submit answer</button><button type="button" id="withdraw">Withdraw</button></form></article>
+<iframe hidden title="Availability tool" id="toolframe" sandbox="allow-scripts allow-forms"></iframe></div>
+</main>
+<section hidden id="done" role="status"></section><p id="error" role="alert"></p>
+<script>
+const $=id=>document.getElementById(id)
+let timer,busy=false
+async function send(path,data={}){
+  if(busy)return
+  busy=true
+  $('error').textContent=''
+  try{
+    const resp=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+    if(!resp.ok)throw Error('Please check the answer format or ask the observer for help.')
+    return await resp.json()
+  }catch(e){$('error').textContent=e.message}
+  finally{busy=false}
+}
+$('consent').onchange=()=>$('start').disabled=!$('consent').checked
+$('start').onclick=async()=>{
+  if(!$('consent').checked)return
+  const data=await send('start',{consent:true})
+  if(!data)return
+  for(const text of data.replies.split('\n')){
+    const line=document.createElement('span')
+    line.textContent=text
+    $('replies').append(line)
+  }
+  if(data.preview){
+    const frame=$('toolframe')
+    // A separate loopback origin needs its own origin for the app's JSON requests.
+    if(new URL(data.preview,location.href).origin!==location.origin)
+      frame.sandbox.add('allow-same-origin')
+    frame.src=data.preview
+    frame.hidden=false
+  }
+  $('intro').hidden=true;$('task').hidden=false
+  const end=performance.now()+120000
+  timer=setInterval(()=>{
+    const left=Math.max(0,Math.ceil((end-performance.now())/1000))
+    $('time').textContent=left+'s left'
+    if(!left&&!busy)finish('timeout')
+  },250)
+}
+async function finish(action){
+  const result=await send(action,action==='finish'?{answer:$('answer').value}:{})
+  if(!result)return
+  clearInterval(timer)
+  $('task').remove()
+  $('time').textContent=''
+  $('done').hidden=false
+  $('done').textContent=result.status==='withdrawn'?'You have withdrawn. No answer or duration was saved.':result.status==='timeout'?'Time is up. Thank you for taking part.':'Answer recorded. Thank you for taking part.'
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();finish('finish')}
+$('withdraw').onclick=()=>finish('withdraw')
+</script></html>

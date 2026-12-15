@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice | Overlap</title>
+<style>
+*{box-sizing:border-box}body{margin:16px;color:#163b35;font:16px/1.45 system-ui}textarea{display:block;width:100%;padding:10px;border:1px solid #788f88;border-radius:8px;resize:vertical;margin:10px 0;font:15px monospace}button{padding:10px;font:inherit;border-radius:8px;background:#006854;color:white;border:0;cursor:pointer}button[type=reset]{background:none;color:#006854}h2{letter-spacing:-.03em;margin:0}p{margin:8px 0}
+#result{overflow:auto;margin:10px 0}th,td{padding:6px;text-align:left;white-space:nowrap;border-bottom:1px solid #ddd}table{border-collapse:collapse;font-size:14px}
+</style>
+<h2>Find a time together</h2>
+<p>One line per person. Separate options with commas or spaces.</p>
+<form><label for="rows">Available times</label><textarea id="rows" rows="4"></textarea><button id="submit"></button><button type="reset">Clear</button></form>
+<div id="result" aria-live="polite"></div>
+<script>
+const method='@METHOD@',out=document.querySelector('#result'),input=document.querySelector('#rows')
+document.querySelector('#submit').textContent=method==='A'?'Find common times':'Show availability'
+input.oninput=document.querySelector('form').onreset=()=>out.replaceChildren()
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  const people=input.value.toLowerCase().trim().split(/\r?\n/).map(r=>r.trim().split(/[,\s]+/))
+  if(people.flat().some(t=>! /^(mon|tue|wed|thu|fri|sat|sun)-[0-2]\d:[0-5]\d$/.test(t))){
+    out.textContent='Check each entry and try again.';return
+  }
+  const options=Array.from(new Set(people.flat())).sort()
+  if(method==='A'){
+    const common=options.filter(v=>people.every(r=>r.includes(v)))
+    out.textContent=common.length?common.join(', '):'No common option'
+  }else{
+    const table=document.createElement('table')
+    const header=table.createTHead().insertRow()
+    for(const v of ['Person',...options]){const th=document.createElement('th');th.textContent=v;header.append(th)}
+    const body=table.createTBody()
+    people.forEach((p,i)=>{
+      const row=body.insertRow()
+      for(const value of [i+1,...options.map(v=>p.includes(v)?'Yes':'No')])row.insertCell().textContent=value
+    })
+    out.replaceChildren(table)
+  }
+}
+</script></html>

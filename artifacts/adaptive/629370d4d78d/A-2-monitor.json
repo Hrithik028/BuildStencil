@@ -1,0 +1,53 @@
+{
+  "version": "A-2",
+  "digest": "369775afb355977594c182974ef946cc59b746adeab030ce5d533ef7ea48186c",
+  "viewports": [
+    1320,
+    390
+  ],
+  "source": "synthetic",
+  "duplicate_status": 400,
+  "answer": "B C D",
+  "events": [
+    {
+      "state": "starting",
+      "reason": "eligibility",
+      "latency_ms": null,
+      "observed": {
+        "outcome": "unknown"
+      }
+    },
+    {
+      "state": "checking",
+      "reason": "replay",
+      "latency_ms": null,
+      "observed": {
+        "outcome": "unknown"
+      }
+    },
+    {
+      "state": "running",
+      "reason": "health_passed",
+      "latency_ms": 334.22,
+      "observed": {
+        "outcome": "unknown"
+      }
+    },
+    {
+      "state": "running",
+      "reason": "health_passed",
+      "latency_ms": 615.99,
+      "observed": {
+        "outcome": "unknown"
+      }
+    },
+    {
+      "state": "stopped",
+      "reason": "stop_requested",
+      "latency_ms": null,
+      "observed": {
+        "outcome": "unknown"
+      }
+    }
+  ]
+}

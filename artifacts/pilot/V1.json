@@ -1,0 +1,78 @@
+{
+  "digest": "1bbcef62f4702182a117946c13e627e630bf80bd72d4d12ee730026ed7f643ec",
+  "journey": [
+    [
+      "fill",
+      "rows",
+      "sat fri\nsun fri\nfri"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Everyone can attend",
+      "fri"
+    ],
+    [
+      "fill",
+      "rows",
+      "sun sun\nsat sun\nsat"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "No common option"
+    ],
+    [
+      "fill",
+      "rows",
+      "fri\n\nsat"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Check each entry"
+    ],
+    [
+      "fill",
+      "rows",
+      "Mon 9am\nMon 3pm"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "Check each entry"
+    ]
+  ],
+  "observations": [
+    "Everyone can attend fri",
+    "No common option",
+    "Check each entry and try again. Use labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d.",
+    "Check each entry and try again. Use labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like \u201cor\u201d or \u201cnot\u201d."
+  ],
+  "review": {
+    "approved": true,
+    "explanation": "Offline template integrity check against reviewed demo sources."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "commit": "56fc1fb62bfcf9937e160f042952cb03e65d4f0a",
+  "plan_digest": "a1d87ad0444f0d62ecf152910e3f3b330eb72a2cdc3cdb4d0de028a8b28155bb",
+  "evidence_digest": "b397d1c57db0fc71d9b520944577d601923c03f750b97b3a1795f774996e09ee",
+  "source_digest": "c7def9cd8aa89e229a573927219fede3ca778dd5aacceabbf757908f2a35f43a"
+}

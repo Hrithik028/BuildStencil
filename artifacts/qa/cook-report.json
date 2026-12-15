@@ -1,0 +1,72 @@
+{
+  "id": "150d3477fca141029bb5bb00b6202c75",
+  "revision": 3,
+  "status": "waiting_for_input",
+  "recommendation": null,
+  "research": {
+    "decision": "build",
+    "digest": "61f2a62398fd58d156a3850fcf779d5acbfc394db5d78037ee78821b164b7eac",
+    "references": [
+      "b0ab78e180c8a15a74b802e24c8892ed5c1c9dbef6a0761f179f04d198d886e3"
+    ],
+    "failed_sources": 0,
+    "expired_sources": 0,
+    "contradictions": 0,
+    "deferred": 0,
+    "open_questions": 0,
+    "failed_builds": 0,
+    "task_attempts": 6
+  },
+  "releases": [
+    {
+      "version": "S1",
+      "status": "verified",
+      "url": "/missions/150d3477fca141029bb5bb00b6202c75/releases/S1/artifact",
+      "checks": 2,
+      "browser_observations": 3,
+      "approved": true,
+      "digest": "ecaec1bf0b9705b5ea39b7a20e4f36e272c5840be3eb3bd366c54180a6531d09",
+      "commit": "688aaca7618ac341b9fad77f5004cf7d1d18f7e8",
+      "source_digest": "433302b4f21be6533b242c3e3f0cdc16d7bbdda1a863441c15dc5a9f501caee9",
+      "parent_digest": null,
+      "plan_digest": "db7085ad726aac7d9790d51aa217c4d0df48b46c3b98edaa47e277d4a1a10502",
+      "evidence_digest": "61f2a62398fd58d156a3850fcf779d5acbfc394db5d78037ee78821b164b7eac"
+    },
+    {
+      "version": "T1",
+      "status": "verified",
+      "url": "/missions/150d3477fca141029bb5bb00b6202c75/releases/T1/artifact",
+      "checks": 2,
+      "browser_observations": 3,
+      "approved": true,
+      "digest": "20aa76df6b7300382ea21d6e78497bc2b9662fa3738ded0d982bbe7e2991f677",
+      "commit": "b6c205fdbe218ca95fac0ac04d339cf3f0453c4e",
+      "source_digest": "92f004758bf403e3d455581f8bab103e5066eb57d5039b068ee7f47dfff58be9",
+      "parent_digest": null,
+      "plan_digest": "db7085ad726aac7d9790d51aa217c4d0df48b46c3b98edaa47e277d4a1a10502",
+      "evidence_digest": "61f2a62398fd58d156a3850fcf779d5acbfc394db5d78037ee78821b164b7eac"
+    }
+  ],
+  "comparisons": [],
+  "costs": {
+    "calls": 0,
+    "remaining_calls": 60,
+    "downloads_reserved": 0,
+    "disk_bytes_reserved": 4000000,
+    "iterations": 1,
+    "monetary_cost": null
+  },
+  "next_action": "Review verified previews and freeze an authorized trial against the current method.",
+  "setup": [
+    "Fetch a verified ZIP from its URL with bearer authentication and check its SHA-256.",
+    "With the Python 3.12 slim image loaded in Docker, run python -m buildstencil.replay release.zip.",
+    "Extract the ZIP and run docker build -t stencil-preview . in the extracted folder.",
+    "Run docker run --rm -p 127.0.0.1:8080:8000 stencil-preview and open http://127.0.0.1:8080/."
+  ],
+  "examples": "Scale 2 from four to six servings. The expected new quantity is 3.",
+  "limitations": [
+    "Synthetic comparisons cannot establish real user benefit.",
+    "HTTP replay does not recheck browser behavior. Trial results apply only to the sample.",
+    "Private source text, user notes, raw responses and participant records are excluded."
+  ]
+}

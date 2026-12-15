@@ -1,0 +1,1645 @@
+{
+  "source": "automated_browser",
+  "participant_count": 0,
+  "note": "Agent checks only. Click latency includes Playwright synchronization. No inference about human speed, comprehension or adoption.",
+  "seed": 71390289,
+  "generated_at": "2026-12-13T16:30:45.821093+00:00",
+  "rows": [
+    {
+      "case": "6250c2ea6c5e",
+      "group": "duplicate_tie",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0844,
+      "correct": true,
+      "expected": [],
+      "input": "  sat-08:00,sat-08:00,sat-08:00  \n  thu-19:00 , SAT-08:00  \n  thu-19:00  "
+    },
+    {
+      "case": "6250c2ea6c5e",
+      "group": "duplicate_tie",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 112.52,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "6250c2ea6c5e",
+      "group": "duplicate_tie",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 31.84,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "13b30b550a99",
+      "group": "long_mixed_case",
+      "method": "chat_scan",
+      "answer": [
+        "thu-08:00"
+      ],
+      "elapsed_ms": 0.0452,
+      "correct": true,
+      "expected": [
+        "thu-08:00"
+      ],
+      "input": "  tue-17:45 , TUE-08:00 , THU-08:00 , TUE-19:00 , sun-19:00  \n  THU-08:00, sun-19:00, sat-17:45, tue-17:45, tue-19:00  \n  fri-17:45  TUE-19:00  thu-19:00  TUE-08:00  THU-08:00  \n  THU-08:00, tue-19:00, SAT-17:45, thu-19:00, tue-17:45  \n  TUE-17:45, thu-08:00, tue-19:00, FRI-17:45, tue-08:00  \n  thu-19:00, sun-19:00, tue-19:00, FRI-17:45, THU-08:00  \n  sun-19:00,TUE-17:45,sat-17:45,thu-08:00,thu-19:00  \n  THU-19:00,TUE-19:00,sat-17:45,thu-08:00,FRI-17:45  "
+    },
+    {
+      "case": "13b30b550a99",
+      "group": "long_mixed_case",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "thu-08:00"
+      ],
+      "elapsed_ms": 28.64,
+      "answer": [
+        "thu-08:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "13b30b550a99",
+      "group": "long_mixed_case",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "thu-08:00"
+      ],
+      "elapsed_ms": 23.84,
+      "answer": [
+        "thu-08:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "e261e01631ee",
+      "group": "blank_person",
+      "method": "chat_scan",
+      "answer": null,
+      "elapsed_ms": 0.0094,
+      "correct": true,
+      "expected": null,
+      "input": "  mon-08:00 , wed-19:00  \n    \n  wed-19:00, MON-08:00  "
+    },
+    {
+      "case": "e261e01631ee",
+      "group": "blank_person",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 30.61,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "e261e01631ee",
+      "group": "blank_person",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 27.05,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "6dd57c73bf76",
+      "group": "long_mixed_case",
+      "method": "chat_scan",
+      "answer": [
+        "fri-17:45"
+      ],
+      "elapsed_ms": 0.0256,
+      "correct": true,
+      "expected": [
+        "fri-17:45"
+      ],
+      "input": "  MON-08:00, mon-10:30, fri-17:45, sun-17:45, thu-10:30  \n  fri-17:45 , sun-17:45 , MON-08:00 , tue-17:45 , wed-17:45  \n  FRI-17:45 , TUE-17:45 , mon-10:30 , sat-17:45 , THU-10:30  \n  thu-10:30,wed-17:45,sat-17:45,sun-17:45,fri-17:45  \n  sun-17:45  sat-17:45  mon-10:30  FRI-17:45  mon-08:00  \n  tue-17:45, WED-17:45, fri-17:45, MON-10:30, THU-10:30  \n  tue-17:45,wed-17:45,thu-10:30,FRI-17:45,mon-08:00  \n  mon-10:30  SAT-17:45  mon-08:00  wed-17:45  FRI-17:45  "
+    },
+    {
+      "case": "6dd57c73bf76",
+      "group": "long_mixed_case",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-17:45"
+      ],
+      "elapsed_ms": 32.13,
+      "answer": [
+        "fri-17:45"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "6dd57c73bf76",
+      "group": "long_mixed_case",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-17:45"
+      ],
+      "elapsed_ms": 29.89,
+      "answer": [
+        "fri-17:45"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "3448bb79b7ab",
+      "group": "blank_person",
+      "method": "chat_scan",
+      "answer": null,
+      "elapsed_ms": 0.0093,
+      "correct": true,
+      "expected": null,
+      "input": "  TUE-08:00,fri-17:45  \n    \n  tue-08:00,fri-17:45  "
+    },
+    {
+      "case": "3448bb79b7ab",
+      "group": "blank_person",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 23.56,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "3448bb79b7ab",
+      "group": "blank_person",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 45.63,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "34f18456146e",
+      "group": "one",
+      "method": "chat_scan",
+      "answer": [
+        "sat"
+      ],
+      "elapsed_ms": 0.0152,
+      "correct": true,
+      "expected": [
+        "sat"
+      ],
+      "input": "  sat  tue  \n  sun  SAT  \n  SAT  "
+    },
+    {
+      "case": "34f18456146e",
+      "group": "one",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "sat"
+      ],
+      "elapsed_ms": 20.83,
+      "answer": [
+        "sat"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "34f18456146e",
+      "group": "one",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "sat"
+      ],
+      "elapsed_ms": 41.67,
+      "answer": [
+        "sat"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "a70d4b843c5d",
+      "group": "last_veto",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0223,
+      "correct": true,
+      "expected": [],
+      "input": "  fri-17:45 , SAT-17:45 , WED-17:45  \n  FRI-17:45, WED-17:45, SAT-17:45  \n  wed-17:45 , FRI-17:45 , SAT-17:45  \n  WED-17:45 , sat-17:45 , FRI-17:45  \n  WED-17:45  SAT-17:45  FRI-17:45  \n  fri-17:45,SAT-17:45,wed-17:45  \n  wed-17:45 , SAT-17:45 , fri-17:45  \n  FRI-17:45 , wed-17:45 , sat-17:45  \n  SAT-17:45, wed-17:45, FRI-17:45  \n  SUN-17:45,thu-10:30  "
+    },
+    {
+      "case": "a70d4b843c5d",
+      "group": "last_veto",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 45.32,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "a70d4b843c5d",
+      "group": "last_veto",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 52.84,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "7531111c98af",
+      "group": "multiple",
+      "method": "chat_scan",
+      "answer": [
+        "fri-08:00",
+        "tue-19:00"
+      ],
+      "elapsed_ms": 0.0196,
+      "correct": true,
+      "expected": [
+        "fri-08:00",
+        "tue-19:00"
+      ],
+      "input": "  tue-19:00 , thu-17:45 , FRI-08:00  \n  fri-19:00, fri-08:00, tue-19:00  \n  sun-17:45,tue-19:00,FRI-08:00  "
+    },
+    {
+      "case": "7531111c98af",
+      "group": "multiple",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-08:00",
+        "tue-19:00"
+      ],
+      "elapsed_ms": 43.42,
+      "answer": [
+        "fri-08:00",
+        "tue-19:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "7531111c98af",
+      "group": "multiple",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-08:00",
+        "tue-19:00"
+      ],
+      "elapsed_ms": 24.41,
+      "answer": [
+        "fri-08:00",
+        "tue-19:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "ecb53155b486",
+      "group": "pairwise_only",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0153,
+      "correct": true,
+      "expected": [],
+      "input": "  sun, sat  \n  thu, sat  \n  SUN , thu  "
+    },
+    {
+      "case": "ecb53155b486",
+      "group": "pairwise_only",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 23.34,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "ecb53155b486",
+      "group": "pairwise_only",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 25.46,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "dfe25e097236",
+      "group": "long_mixed_case",
+      "method": "chat_scan",
+      "answer": [
+        "mon-17:45"
+      ],
+      "elapsed_ms": 0.0261,
+      "correct": true,
+      "expected": [
+        "mon-17:45"
+      ],
+      "input": "  MON-08:00,sat-08:00,SAT-17:45,SAT-19:00,mon-17:45  \n  TUE-10:30 , FRI-08:00 , mon-17:45 , mon-08:00 , sat-08:00  \n  SAT-08:00, mon-17:45, SAT-19:00, MON-08:00, TUE-10:30  \n  SAT-08:00,mon-17:45,fri-08:00,SAT-17:45,TUE-10:30  \n  sat-08:00  tue-10:30  SAT-19:00  fri-08:00  mon-17:45  \n  mon-17:45  mon-08:00  SAT-19:00  sat-17:45  fri-08:00  \n  sat-19:00,tue-10:30,MON-17:45,sat-08:00,sat-17:45  \n  mon-17:45 , sat-08:00 , SAT-17:45 , MON-08:00 , SAT-19:00  "
+    },
+    {
+      "case": "dfe25e097236",
+      "group": "long_mixed_case",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon-17:45"
+      ],
+      "elapsed_ms": 22.42,
+      "answer": [
+        "mon-17:45"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "dfe25e097236",
+      "group": "long_mixed_case",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon-17:45"
+      ],
+      "elapsed_ms": 48.4,
+      "answer": [
+        "mon-17:45"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "74741fb38a17",
+      "group": "pairwise_only",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0146,
+      "correct": true,
+      "expected": [],
+      "input": "  mon  sun  \n  MON,fri  \n  fri  SUN  "
+    },
+    {
+      "case": "74741fb38a17",
+      "group": "pairwise_only",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 52.73,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "74741fb38a17",
+      "group": "pairwise_only",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 57.45,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "6fe8b005feb0",
+      "group": "multiple",
+      "method": "chat_scan",
+      "answer": [
+        "fri-08:00",
+        "fri-17:45"
+      ],
+      "elapsed_ms": 0.0387,
+      "correct": true,
+      "expected": [
+        "fri-08:00",
+        "fri-17:45"
+      ],
+      "input": "  fri-17:45 , FRI-08:00 , thu-08:00  \n  fri-17:45,fri-10:30,fri-08:00  \n  tue-08:00, FRI-08:00, fri-17:45  "
+    },
+    {
+      "case": "6fe8b005feb0",
+      "group": "multiple",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-08:00",
+        "fri-17:45"
+      ],
+      "elapsed_ms": 24.64,
+      "answer": [
+        "fri-08:00",
+        "fri-17:45"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "6fe8b005feb0",
+      "group": "multiple",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-08:00",
+        "fri-17:45"
+      ],
+      "elapsed_ms": 28.1,
+      "answer": [
+        "fri-08:00",
+        "fri-17:45"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "773cd331a9bf",
+      "group": "last_veto",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.035,
+      "correct": true,
+      "expected": [],
+      "input": "  tue-19:00 , fri-08:00 , thu-17:45  \n  tue-19:00, fri-08:00, thu-17:45  \n  THU-17:45 , tue-19:00 , fri-08:00  \n  FRI-08:00, thu-17:45, tue-19:00  \n  fri-08:00, thu-17:45, tue-19:00  \n  tue-19:00,FRI-08:00,thu-17:45  \n  TUE-19:00,FRI-08:00,thu-17:45  \n  TUE-19:00  FRI-08:00  thu-17:45  \n  fri-19:00  mon-19:00  "
+    },
+    {
+      "case": "773cd331a9bf",
+      "group": "last_veto",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 47.01,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "773cd331a9bf",
+      "group": "last_veto",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 29.44,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "73a19115767b",
+      "group": "multiple",
+      "method": "chat_scan",
+      "answer": [
+        "mon-08:00",
+        "mon-10:30"
+      ],
+      "elapsed_ms": 0.0255,
+      "correct": true,
+      "expected": [
+        "mon-08:00",
+        "mon-10:30"
+      ],
+      "input": "  WED-17:45, mon-08:00, mon-10:30  \n  MON-08:00 , mon-10:30 , thu-19:00  \n  SAT-08:00,mon-10:30,mon-08:00  "
+    },
+    {
+      "case": "73a19115767b",
+      "group": "multiple",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon-08:00",
+        "mon-10:30"
+      ],
+      "elapsed_ms": 26.63,
+      "answer": [
+        "mon-08:00",
+        "mon-10:30"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "73a19115767b",
+      "group": "multiple",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon-08:00",
+        "mon-10:30"
+      ],
+      "elapsed_ms": 26.47,
+      "answer": [
+        "mon-08:00",
+        "mon-10:30"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "4bfe27d8540d",
+      "group": "multiple",
+      "method": "chat_scan",
+      "answer": [
+        "thu-08:00",
+        "tue-19:00"
+      ],
+      "elapsed_ms": 0.0339,
+      "correct": true,
+      "expected": [
+        "thu-08:00",
+        "tue-19:00"
+      ],
+      "input": "  tue-19:00 , SUN-19:00 , THU-08:00  \n  TUE-19:00 , THU-08:00 , thu-19:00  \n  tue-19:00  sat-17:45  thu-08:00  "
+    },
+    {
+      "case": "4bfe27d8540d",
+      "group": "multiple",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "thu-08:00",
+        "tue-19:00"
+      ],
+      "elapsed_ms": 28.78,
+      "answer": [
+        "thu-08:00",
+        "tue-19:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "4bfe27d8540d",
+      "group": "multiple",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "thu-08:00",
+        "tue-19:00"
+      ],
+      "elapsed_ms": 29.21,
+      "answer": [
+        "thu-08:00",
+        "tue-19:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "98bdabc2872c",
+      "group": "one",
+      "method": "chat_scan",
+      "answer": [
+        "sun"
+      ],
+      "elapsed_ms": 0.0373,
+      "correct": true,
+      "expected": [
+        "sun"
+      ],
+      "input": "  SUN  mon  \n  SUN , SAT  \n  SUN  "
+    },
+    {
+      "case": "98bdabc2872c",
+      "group": "one",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "sun"
+      ],
+      "elapsed_ms": 27.4,
+      "answer": [
+        "sun"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "98bdabc2872c",
+      "group": "one",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "sun"
+      ],
+      "elapsed_ms": 25.7,
+      "answer": [
+        "sun"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "baa42ae99872",
+      "group": "blank_person",
+      "method": "chat_scan",
+      "answer": null,
+      "elapsed_ms": 0.0139,
+      "correct": true,
+      "expected": null,
+      "input": "  TUE-17:45  MON-08:00  \n    \n  MON-08:00,tue-17:45  "
+    },
+    {
+      "case": "baa42ae99872",
+      "group": "blank_person",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 60.74,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "baa42ae99872",
+      "group": "blank_person",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 21.18,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "3cefafeeba4e",
+      "group": "duplicate_tie",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0228,
+      "correct": true,
+      "expected": [],
+      "input": "  sat-17:45 , sat-17:45 , sat-17:45  \n  thu-19:00  sat-17:45  \n  thu-19:00  "
+    },
+    {
+      "case": "3cefafeeba4e",
+      "group": "duplicate_tie",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 25.37,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "3cefafeeba4e",
+      "group": "duplicate_tie",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 33.12,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "486e0dc9ef41",
+      "group": "duplicate_tie",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0196,
+      "correct": true,
+      "expected": [],
+      "input": "  sun-17:45,sun-17:45,SUN-17:45  \n  sun-17:45  fri-19:00  \n  fri-19:00  "
+    },
+    {
+      "case": "486e0dc9ef41",
+      "group": "duplicate_tie",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 58.56,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "486e0dc9ef41",
+      "group": "duplicate_tie",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 53.23,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "b899636c6a6e",
+      "group": "last_veto",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0683,
+      "correct": true,
+      "expected": [],
+      "input": "  fri-17:45 , fri-08:00 , thu-08:00  \n  thu-08:00,fri-08:00,fri-17:45  \n  fri-08:00 , FRI-17:45 , thu-08:00  \n  fri-17:45  THU-08:00  FRI-08:00  \n  WED-10:30, FRI-10:30  "
+    },
+    {
+      "case": "b899636c6a6e",
+      "group": "last_veto",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 47.78,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "b899636c6a6e",
+      "group": "last_veto",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 55.51,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "502b2aa97450",
+      "group": "pairwise_only",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0141,
+      "correct": true,
+      "expected": [],
+      "input": "  sat,TUE  \n  SUN  tue  \n  sat,sun  "
+    },
+    {
+      "case": "502b2aa97450",
+      "group": "pairwise_only",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 25.28,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "502b2aa97450",
+      "group": "pairwise_only",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 50.53,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "3fe493f42394",
+      "group": "duplicate_tie",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0344,
+      "correct": true,
+      "expected": [],
+      "input": "  fri-08:00  fri-08:00  fri-08:00  \n  MON-08:00  fri-08:00  \n  mon-08:00  "
+    },
+    {
+      "case": "3fe493f42394",
+      "group": "duplicate_tie",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 24.93,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "3fe493f42394",
+      "group": "duplicate_tie",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 23.63,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "f6bbff4ee4b2",
+      "group": "one",
+      "method": "chat_scan",
+      "answer": [
+        "wed"
+      ],
+      "elapsed_ms": 0.0248,
+      "correct": true,
+      "expected": [
+        "wed"
+      ],
+      "input": "  mon , WED  \n  SUN, wed  \n  wed  "
+    },
+    {
+      "case": "f6bbff4ee4b2",
+      "group": "one",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "wed"
+      ],
+      "elapsed_ms": 46.24,
+      "answer": [
+        "wed"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "f6bbff4ee4b2",
+      "group": "one",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "wed"
+      ],
+      "elapsed_ms": 24.96,
+      "answer": [
+        "wed"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "bc79b9193ce6",
+      "group": "duplicate_tie",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0237,
+      "correct": true,
+      "expected": [],
+      "input": "  TUE-08:00 , tue-08:00 , tue-08:00  \n  TUE-08:00 , fri-10:30  \n  fri-10:30  "
+    },
+    {
+      "case": "bc79b9193ce6",
+      "group": "duplicate_tie",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 30.2,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "bc79b9193ce6",
+      "group": "duplicate_tie",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 34.47,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "3ff1d4f50ba9",
+      "group": "one",
+      "method": "chat_scan",
+      "answer": [
+        "mon"
+      ],
+      "elapsed_ms": 0.0242,
+      "correct": true,
+      "expected": [
+        "mon"
+      ],
+      "input": "  fri , MON  \n  MON, tue  \n  mon  "
+    },
+    {
+      "case": "3ff1d4f50ba9",
+      "group": "one",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon"
+      ],
+      "elapsed_ms": 48.44,
+      "answer": [
+        "mon"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "3ff1d4f50ba9",
+      "group": "one",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon"
+      ],
+      "elapsed_ms": 26.93,
+      "answer": [
+        "mon"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "691fb12a4f10",
+      "group": "one",
+      "method": "chat_scan",
+      "answer": [
+        "sun"
+      ],
+      "elapsed_ms": 0.0241,
+      "correct": true,
+      "expected": [
+        "sun"
+      ],
+      "input": "  sun , mon  \n  FRI, sun  \n  sun  "
+    },
+    {
+      "case": "691fb12a4f10",
+      "group": "one",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "sun"
+      ],
+      "elapsed_ms": 54.61,
+      "answer": [
+        "sun"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "691fb12a4f10",
+      "group": "one",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "sun"
+      ],
+      "elapsed_ms": 54.17,
+      "answer": [
+        "sun"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "2cc643659a9b",
+      "group": "long_mixed_case",
+      "method": "chat_scan",
+      "answer": [
+        "fri-08:00"
+      ],
+      "elapsed_ms": 0.0262,
+      "correct": true,
+      "expected": [
+        "fri-08:00"
+      ],
+      "input": "  MON-08:00, tue-08:00, WED-10:30, FRI-08:00, wed-19:00  \n  tue-08:00,fri-10:30,fri-17:45,WED-10:30,FRI-08:00  \n  WED-19:00  FRI-10:30  thu-08:00  FRI-08:00  fri-17:45  \n  mon-08:00, FRI-08:00, THU-08:00, FRI-10:30, tue-08:00  \n  tue-08:00 , fri-17:45 , wed-19:00 , wed-10:30 , fri-08:00  \n  FRI-10:30,fri-08:00,TUE-08:00,FRI-17:45,mon-08:00  \n  WED-19:00 , fri-10:30 , fri-08:00 , mon-08:00 , WED-10:30  \n  tue-08:00  fri-08:00  wed-19:00  fri-10:30  thu-08:00  "
+    },
+    {
+      "case": "2cc643659a9b",
+      "group": "long_mixed_case",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-08:00"
+      ],
+      "elapsed_ms": 43.9,
+      "answer": [
+        "fri-08:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "2cc643659a9b",
+      "group": "long_mixed_case",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-08:00"
+      ],
+      "elapsed_ms": 22.79,
+      "answer": [
+        "fri-08:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "3dbcbb43a984",
+      "group": "one",
+      "method": "chat_scan",
+      "answer": [
+        "sun"
+      ],
+      "elapsed_ms": 0.0247,
+      "correct": true,
+      "expected": [
+        "sun"
+      ],
+      "input": "  sat,sun  \n  SUN , thu  \n  sun  "
+    },
+    {
+      "case": "3dbcbb43a984",
+      "group": "one",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "sun"
+      ],
+      "elapsed_ms": 44.48,
+      "answer": [
+        "sun"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "3dbcbb43a984",
+      "group": "one",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "sun"
+      ],
+      "elapsed_ms": 46.51,
+      "answer": [
+        "sun"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "70b94b68daca",
+      "group": "duplicate_tie",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0143,
+      "correct": true,
+      "expected": [],
+      "input": "  mon-10:30  MON-10:30  mon-10:30  \n  mon-10:30, thu-10:30  \n  thu-10:30  "
+    },
+    {
+      "case": "70b94b68daca",
+      "group": "duplicate_tie",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 46.89,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "70b94b68daca",
+      "group": "duplicate_tie",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 49.84,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "8eaaafc90157",
+      "group": "last_veto",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0199,
+      "correct": true,
+      "expected": [],
+      "input": "  tue-19:00, thu-08:00, SUN-19:00  \n  thu-08:00,TUE-19:00,SUN-19:00  \n  thu-08:00  sun-19:00  TUE-19:00  \n  tue-19:00  sun-19:00  thu-08:00  \n  SUN-19:00  tue-19:00  THU-08:00  \n  thu-19:00,TUE-17:45  "
+    },
+    {
+      "case": "8eaaafc90157",
+      "group": "last_veto",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 20.51,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "8eaaafc90157",
+      "group": "last_veto",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 48.79,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "5d323ea3a4d7",
+      "group": "last_veto",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0324,
+      "correct": true,
+      "expected": [],
+      "input": "  wed-17:45 , mon-10:30 , mon-08:00  \n  mon-08:00 , mon-10:30 , wed-17:45  \n  mon-08:00 , mon-10:30 , WED-17:45  \n  wed-17:45, mon-10:30, mon-08:00  \n  MON-10:30,MON-08:00,wed-17:45  \n  WED-17:45,mon-10:30,mon-08:00  \n  wed-17:45  mon-10:30  mon-08:00  \n  thu-19:00 , TUE-19:00  "
+    },
+    {
+      "case": "5d323ea3a4d7",
+      "group": "last_veto",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 20.11,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "5d323ea3a4d7",
+      "group": "last_veto",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 57.4,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "af407503f057",
+      "group": "pairwise_only",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0136,
+      "correct": true,
+      "expected": [],
+      "input": "  MON,sun  \n  sat  MON  \n  SUN  sat  "
+    },
+    {
+      "case": "af407503f057",
+      "group": "pairwise_only",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 52.0,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "af407503f057",
+      "group": "pairwise_only",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 49.2,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "ad1b4c3f7399",
+      "group": "blank_person",
+      "method": "chat_scan",
+      "answer": null,
+      "elapsed_ms": 0.0086,
+      "correct": true,
+      "expected": null,
+      "input": "  tue-10:30,wed-08:00  \n    \n  tue-10:30,wed-08:00  "
+    },
+    {
+      "case": "ad1b4c3f7399",
+      "group": "blank_person",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 26.49,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "ad1b4c3f7399",
+      "group": "blank_person",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 56.99,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "d5dc42fe9d1f",
+      "group": "pairwise_only",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0161,
+      "correct": true,
+      "expected": [],
+      "input": "  FRI,MON  \n  FRI  TUE  \n  tue  MON  "
+    },
+    {
+      "case": "d5dc42fe9d1f",
+      "group": "pairwise_only",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 38.8,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "d5dc42fe9d1f",
+      "group": "pairwise_only",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 52.55,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "21697f682ed7",
+      "group": "last_veto",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0206,
+      "correct": true,
+      "expected": [],
+      "input": "  sat-08:00,MON-17:45,tue-17:45  \n  TUE-17:45, mon-17:45, sat-08:00  \n  SAT-08:00 , tue-17:45 , mon-17:45  \n  tue-17:45, mon-17:45, SAT-08:00  \n  mon-17:45,SAT-08:00,TUE-17:45  \n  mon-17:45  sat-08:00  TUE-17:45  \n  SAT-19:00,mon-08:00  "
+    },
+    {
+      "case": "21697f682ed7",
+      "group": "last_veto",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 45.99,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "21697f682ed7",
+      "group": "last_veto",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 46.02,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "e03c6ac4bec9",
+      "group": "pairwise_only",
+      "method": "chat_scan",
+      "answer": [],
+      "elapsed_ms": 0.0177,
+      "correct": true,
+      "expected": [],
+      "input": "  wed  MON  \n  sun,MON  \n  wed, SUN  "
+    },
+    {
+      "case": "e03c6ac4bec9",
+      "group": "pairwise_only",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 50.44,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "e03c6ac4bec9",
+      "group": "pairwise_only",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [],
+      "elapsed_ms": 58.23,
+      "answer": [],
+      "page_overflow": false
+    },
+    {
+      "case": "81e28720e04d",
+      "group": "blank_person",
+      "method": "chat_scan",
+      "answer": null,
+      "elapsed_ms": 0.0084,
+      "correct": true,
+      "expected": null,
+      "input": "  sat-19:00 , THU-19:00  \n    \n  SAT-19:00, thu-19:00  "
+    },
+    {
+      "case": "81e28720e04d",
+      "group": "blank_person",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 46.89,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "81e28720e04d",
+      "group": "blank_person",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 55.21,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "3d22dc9770d4",
+      "group": "blank_person",
+      "method": "chat_scan",
+      "answer": null,
+      "elapsed_ms": 0.009,
+      "correct": true,
+      "expected": null,
+      "input": "  SAT-17:45,tue-10:30  \n    \n  TUE-10:30 , SAT-17:45  "
+    },
+    {
+      "case": "3d22dc9770d4",
+      "group": "blank_person",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 50.17,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "3d22dc9770d4",
+      "group": "blank_person",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": null,
+      "elapsed_ms": 24.37,
+      "answer": null,
+      "page_overflow": false
+    },
+    {
+      "case": "d7b132ab2131",
+      "group": "long_mixed_case",
+      "method": "chat_scan",
+      "answer": [
+        "tue-19:00"
+      ],
+      "elapsed_ms": 0.0356,
+      "correct": true,
+      "expected": [
+        "tue-19:00"
+      ],
+      "input": "  sun-17:45, TUE-19:00, sat-19:00, MON-19:00, THU-17:45  \n  tue-19:00  sat-19:00  fri-19:00  sun-17:45  thu-17:45  \n  sat-19:00,tue-19:00,thu-17:45,MON-19:00,fri-08:00  \n  thu-17:45 , tue-19:00 , fri-19:00 , mon-19:00 , fri-08:00  \n  TUE-19:00,mon-19:00,sat-19:00,thu-17:45,thu-19:00  \n  TUE-19:00 , FRI-08:00 , SUN-17:45 , MON-19:00 , sat-19:00  \n  sat-19:00,thu-17:45,mon-19:00,tue-19:00,fri-19:00  \n  thu-19:00  tue-19:00  fri-08:00  fri-19:00  mon-19:00  "
+    },
+    {
+      "case": "d7b132ab2131",
+      "group": "long_mixed_case",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "tue-19:00"
+      ],
+      "elapsed_ms": 55.55,
+      "answer": [
+        "tue-19:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "d7b132ab2131",
+      "group": "long_mixed_case",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "tue-19:00"
+      ],
+      "elapsed_ms": 46.72,
+      "answer": [
+        "tue-19:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "9df18001a44c",
+      "group": "multiple",
+      "method": "chat_scan",
+      "answer": [
+        "fri-17:45",
+        "wed-17:45"
+      ],
+      "elapsed_ms": 0.0472,
+      "correct": true,
+      "expected": [
+        "fri-17:45",
+        "wed-17:45"
+      ],
+      "input": "  wed-17:45 , sat-17:45 , fri-17:45  \n  wed-17:45 , fri-17:45 , THU-10:30  \n  fri-17:45 , wed-17:45 , MON-10:30  "
+    },
+    {
+      "case": "9df18001a44c",
+      "group": "multiple",
+      "method": "Show availability",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-17:45",
+        "wed-17:45"
+      ],
+      "elapsed_ms": 56.96,
+      "answer": [
+        "fri-17:45",
+        "wed-17:45"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "9df18001a44c",
+      "group": "multiple",
+      "method": "Find common times",
+      "width": 1366,
+      "correct": true,
+      "expected": [
+        "fri-17:45",
+        "wed-17:45"
+      ],
+      "elapsed_ms": 46.1,
+      "answer": [
+        "fri-17:45",
+        "wed-17:45"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "3ea38d68d5cc",
+      "group": "long_mixed_case",
+      "method": "chat_scan",
+      "answer": [
+        "mon-08:00"
+      ],
+      "elapsed_ms": 0.0264,
+      "correct": true,
+      "expected": [
+        "mon-08:00"
+      ],
+      "input": "  TUE-10:30  wed-08:00  mon-10:30  WED-17:45  mon-08:00  \n  tue-10:30 , WED-08:00 , mon-08:00 , sat-08:00 , tue-19:00  \n  TUE-10:30, TUE-19:00, mon-08:00, THU-19:00, wed-17:45  \n  thu-19:00 , MON-08:00 , MON-10:30 , TUE-19:00 , wed-17:45  \n  tue-10:30  TUE-19:00  WED-08:00  MON-08:00  mon-10:30  \n  sat-08:00  mon-08:00  wed-08:00  tue-19:00  mon-10:30  \n  wed-17:45, mon-10:30, TUE-19:00, MON-08:00, THU-19:00  \n  MON-10:30  tue-10:30  TUE-19:00  sat-08:00  mon-08:00  "
+    },
+    {
+      "case": "3ea38d68d5cc",
+      "group": "long_mixed_case",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon-08:00"
+      ],
+      "elapsed_ms": 38.62,
+      "answer": [
+        "mon-08:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "3ea38d68d5cc",
+      "group": "long_mixed_case",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon-08:00"
+      ],
+      "elapsed_ms": 45.75,
+      "answer": [
+        "mon-08:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "a8a5eba621c3",
+      "group": "multiple",
+      "method": "chat_scan",
+      "answer": [
+        "mon-17:45",
+        "sat-08:00"
+      ],
+      "elapsed_ms": 0.0249,
+      "correct": true,
+      "expected": [
+        "mon-17:45",
+        "sat-08:00"
+      ],
+      "input": "  sat-08:00,mon-17:45,tue-17:45  \n  mon-08:00, MON-17:45, SAT-08:00  \n  mon-17:45, fri-08:00, sat-08:00  "
+    },
+    {
+      "case": "a8a5eba621c3",
+      "group": "multiple",
+      "method": "Show availability",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon-17:45",
+        "sat-08:00"
+      ],
+      "elapsed_ms": 47.61,
+      "answer": [
+        "mon-17:45",
+        "sat-08:00"
+      ],
+      "page_overflow": false
+    },
+    {
+      "case": "a8a5eba621c3",
+      "group": "multiple",
+      "method": "Find common times",
+      "width": 390,
+      "correct": true,
+      "expected": [
+        "mon-17:45",
+        "sat-08:00"
+      ],
+      "elapsed_ms": 49.08,
+      "answer": [
+        "mon-17:45",
+        "sat-08:00"
+      ],
+      "page_overflow": false
+    }
+  ],
+  "case_types": {
+    "duplicate_tie": 6,
+    "long_mixed_case": 6,
+    "blank_person": 6,
+    "one": 6,
+    "last_veto": 6,
+    "multiple": 6,
+    "pairwise_only": 6
+  },
+  "source_digests": {
+    "V1": "c7def9cd8aa89e229a573927219fede3ca778dd5aacceabbf757908f2a35f43a",
+    "B1": "6df83f32da96a5241f8d8833f409f834b2492860bfcebd8882fb38b3dda1c22e"
+  },
+  "chrome": "158.0.8127.108",
+  "summary": {
+    "Find common times": {
+      "n": 42,
+      "passed": 42,
+      "median_ms": 45.655,
+      "p95_ms": 58.56,
+      "false_unanimity": 0,
+      "wide_page_count": 0
+    },
+    "Show availability": {
+      "n": 42,
+      "passed": 42,
+      "median_ms": 41.11,
+      "p95_ms": 56.99,
+      "false_unanimity": 0,
+      "wide_page_count": 0
+    },
+    "chat_scan": {
+      "n": 42,
+      "passed": 42,
+      "median_ms": 0.0239,
+      "p95_ms": 0.0472,
+      "false_unanimity": 0,
+      "wide_page_count": 0
+    }
+  }
+}

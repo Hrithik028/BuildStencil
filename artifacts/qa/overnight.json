@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "scope": "local SQLite scheduler downtime and coalesced restart",
+  "prepared_at": "2026-12-14T10:30:05.566032+11:00",
+  "verified_at": "2026-12-15T00:05:44.509877+11:00",
+  "elapsed_seconds": 48938.943845,
+  "iterations": 2,
+  "calls": 0,
+  "checkpoint_times": [
+    1797204605.4477196,
+    1797253544.6665654
+  ],
+  "signature": {
+    "mission_store.py": "7984e90e7ec00e40e94e4630277bfe3999be1c42d8ce2c7ea1b449342afbd133",
+    "missions.py": "f4d73ad4011badf9ef04cd55b271d64de23b8c84f331f44a08bc65b36a82a978",
+    "outcomes.py": "e5582c001bee82f21a7acf82f3a0abc85db0beb9b99e33889429c164f3348366",
+    "scheduler.py": "e5006484045a7958e274767d82f47e9fb60d280538446dd745987169caf37c12"
+  }
+}

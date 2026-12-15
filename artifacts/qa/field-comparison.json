@@ -1,0 +1,165 @@
+{
+  "source": "synthetic",
+  "participants": 0,
+  "seed": 872318,
+  "note": "Browser automation timings include input and transport. Human benefit is unknown.",
+  "artifacts": {
+    "V1": "1bbcef62f4702182a117946c13e627e630bf80bd72d4d12ee730026ed7f643ec",
+    "B1": "83dae0f679af60b93ffb143958ab2dbed2806222d9f9353c41595fa876f8fdf2"
+  },
+  "devices": {
+    "desktop": {
+      "decision": "retain",
+      "reason": "no_qualifying_improvement",
+      "scores": {
+        "A": {
+          "assisted": 0,
+          "crashes": 0,
+          "durations": [
+            0.1903072998393327,
+            0.5086811000946909,
+            0.15497560007497668,
+            0.1252091999631375,
+            0.32498140004463494
+          ],
+          "errors": 0,
+          "excluded": 0,
+          "gain": 0,
+          "missing": [],
+          "outcome": "met",
+          "reasons": [
+            "insufficient_gain"
+          ],
+          "replaced": 0,
+          "successes": 5,
+          "timeouts": 0,
+          "violations": 0
+        },
+        "B": {
+          "assisted": 0,
+          "crashes": 0,
+          "durations": [
+            0.1534520999994129,
+            0.5198937000241131,
+            0.46824499987997115,
+            0.2662327999714762,
+            0.20639060018584132
+          ],
+          "errors": 0,
+          "excluded": 0,
+          "gain": 0,
+          "missing": [],
+          "outcome": "met",
+          "reasons": [
+            "insufficient_gain"
+          ],
+          "replaced": 0,
+          "successes": 5,
+          "timeouts": 0,
+          "violations": 0
+        },
+        "manual": {
+          "assisted": 0,
+          "crashes": 0,
+          "durations": [
+            0.057026700116693974,
+            0.4220540998503566,
+            0.05568709992803633,
+            0.05411419994197786,
+            0.050939699867740273
+          ],
+          "errors": 0,
+          "excluded": 0,
+          "gain": null,
+          "missing": [],
+          "outcome": "met",
+          "reasons": [],
+          "replaced": 0,
+          "successes": 5,
+          "timeouts": 0,
+          "violations": 0
+        }
+      },
+      "replayed": true,
+      "withdrawals_checked": 3,
+      "promotion": null
+    },
+    "phone": {
+      "decision": "retain",
+      "reason": "no_qualifying_improvement",
+      "scores": {
+        "A": {
+          "assisted": 0,
+          "crashes": 0,
+          "durations": [
+            0.20600860007107258,
+            0.5571542999241501,
+            0.20092500001192093,
+            0.16896339994855225,
+            0.2189557000529021
+          ],
+          "errors": 0,
+          "excluded": 0,
+          "gain": 0,
+          "missing": [],
+          "outcome": "met",
+          "reasons": [
+            "insufficient_gain"
+          ],
+          "replaced": 0,
+          "successes": 5,
+          "timeouts": 0,
+          "violations": 0
+        },
+        "B": {
+          "assisted": 0,
+          "crashes": 0,
+          "durations": [
+            0.181772300042212,
+            0.5809664998669177,
+            0.24113150010816753,
+            0.1960770001169294,
+            0.291717000072822
+          ],
+          "errors": 0,
+          "excluded": 0,
+          "gain": 0,
+          "missing": [],
+          "outcome": "met",
+          "reasons": [
+            "insufficient_gain"
+          ],
+          "replaced": 0,
+          "successes": 5,
+          "timeouts": 0,
+          "violations": 0
+        },
+        "manual": {
+          "assisted": 0,
+          "crashes": 0,
+          "durations": [
+            0.060439900029450655,
+            0.45859970012679696,
+            0.058547900058329105,
+            0.07239660015329719,
+            0.07246259995736182
+          ],
+          "errors": 0,
+          "excluded": 0,
+          "gain": null,
+          "missing": [],
+          "outcome": "met",
+          "reasons": [],
+          "replaced": 0,
+          "successes": 5,
+          "timeouts": 0,
+          "violations": 0
+        }
+      },
+      "replayed": true,
+      "withdrawals_checked": 3,
+      "promotion": null
+    }
+  },
+  "browser": "158.0.8127.108"
+}

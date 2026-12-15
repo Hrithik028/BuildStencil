@@ -1,0 +1,63 @@
+{
+  "files": 146,
+  "releases": 9,
+  "sha256": "b446e49d13106f465eb7c90d48337dab9c3d83d5efbd9e5f04e00210c45bd9c9",
+  "runtime_fixtures": 2,
+  "clean_replay": {
+    "artifacts/adaptive/629370d4d78d/A-2.zip": {
+      "sha256": "369775afb355977594c182974ef946cc59b746adeab030ce5d533ef7ea48186c",
+      "checks": 6,
+      "browser": true
+    },
+    "artifacts/adaptive/629370d4d78d/B-2.zip": {
+      "sha256": "b4becef71b21b2ebc6f81c6477a4bba2804fa97369b9162299afdb9a306296d9",
+      "checks": 6,
+      "browser": true
+    },
+    "artifacts/live-smoke/A-4.zip": {
+      "sha256": "8308d691e91ec6d0d6ba4579d4cb6063f805863a63b0f35dc0c5003176b22d38",
+      "checks": 5,
+      "browser": true
+    },
+    "artifacts/live-smoke/B-4.zip": {
+      "sha256": "91d37f6a78647d220e3760d855f315483591050948e8396bf8645b06632c7b04",
+      "checks": 6,
+      "browser": true
+    },
+    "artifacts/pilot/B1.zip": {
+      "sha256": "83dae0f679af60b93ffb143958ab2dbed2806222d9f9353c41595fa876f8fdf2",
+      "checks": 4,
+      "browser": true
+    },
+    "artifacts/pilot/S1.zip": {
+      "sha256": "ecaec1bf0b9705b5ea39b7a20e4f36e272c5840be3eb3bd366c54180a6531d09",
+      "checks": 3,
+      "browser": true
+    },
+    "artifacts/pilot/T1.zip": {
+      "sha256": "20aa76df6b7300382ea21d6e78497bc2b9662fa3738ded0d982bbe7e2991f677",
+      "checks": 3,
+      "browser": true
+    },
+    "artifacts/pilot/V1.zip": {
+      "sha256": "1bbcef62f4702182a117946c13e627e630bf80bd72d4d12ee730026ed7f643ec",
+      "checks": 5,
+      "browser": true
+    },
+    "artifacts/pilot/V2.zip": {
+      "sha256": "bc6b8bbc493be8375b17e23b0716ee68b7f443e4a8ee684f060f4050245fec5c",
+      "checks": 7,
+      "browser": true
+    },
+    "artifacts/qa/runtimes/flask.zip": {
+      "sha256": "6fe9c2a8ae3decca548ed49db475f19eb96bbd07d50c877cd0e02c711d6af4a9",
+      "checks": 4,
+      "browser": true
+    },
+    "artifacts/qa/runtimes/node.zip": {
+      "sha256": "1b1c66b79791db93c1cb405215ca50007989cd63ba249a556a9b594e9fa348a6",
+      "checks": 4,
+      "browser": true
+    }
+  }
+}

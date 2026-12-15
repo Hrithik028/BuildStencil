@@ -1,0 +1,962 @@
+{
+  "source": "simulated",
+  "time": "2026-12-13T16:29:33.679638+00:00",
+  "limits": "Functional browser checks only. No participant benefit, speed or preference is inferred.",
+  "versions": {
+    "S1": {
+      "digest": "f7da7b3bce7c2a8c57ab16d7650abf8509ef1190c3d23f9e71ee2d9825b8f5bf",
+      "passed": 26,
+      "total": 26,
+      "checks": [
+        {
+          "name": "pancakes for guests",
+          "passed": true,
+          "actual": [
+            [
+              "For 7 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "21/8"
+              ],
+              [
+                "7/2"
+              ],
+              [
+                "7/16"
+              ],
+              [
+                "21/16"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 7 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "21/8"
+              ],
+              [
+                "7/2"
+              ],
+              [
+                "7/16"
+              ],
+              [
+                "21/16"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "mobile body fits",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "reduce soup batch",
+          "passed": true,
+          "actual": [
+            [
+              "For 3 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "15/32"
+              ],
+              [
+                "180"
+              ],
+              [
+                "1/8"
+              ],
+              [
+                "9/16"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 3 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "15/32"
+              ],
+              [
+                "180"
+              ],
+              [
+                "1/8"
+              ],
+              [
+                "9/16"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "bread with recurring thirds",
+          "passed": true,
+          "actual": [
+            [
+              "For 8 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "16/9"
+              ],
+              [
+                "2480/3"
+              ],
+              [
+                "1/3"
+              ],
+              [
+                "1/3"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 8 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "16/9"
+              ],
+              [
+                "2480/3"
+              ],
+              [
+                "1/3"
+              ],
+              [
+                "1/3"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "halve spice blend",
+          "passed": true,
+          "actual": [
+            [
+              "For 6 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "1/20"
+              ],
+              [
+                "2/3"
+              ],
+              [
+                "1/4"
+              ],
+              [
+                "3/20"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 6 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "1/20"
+              ],
+              [
+                "2/3"
+              ],
+              [
+                "1/4"
+              ],
+              [
+                "3/20"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "maximum guests",
+          "passed": true,
+          "actual": [
+            [
+              "For 48 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "8"
+              ],
+              [
+                "108"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 48 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "8"
+              ],
+              [
+                "108"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "metric reduction",
+          "passed": true,
+          "actual": [
+            [
+              "For 2 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "60"
+              ],
+              [
+                "30"
+              ],
+              [
+                "1/4"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 2 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "60"
+              ],
+              [
+                "30"
+              ],
+              [
+                "1/4"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "unchanged portions",
+          "passed": true,
+          "actual": [
+            [
+              "For 4 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "5/8"
+              ],
+              [
+                "4"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 4 servings"
+            ],
+            [
+              "Item",
+              "New amount"
+            ],
+            [
+              [
+                "5/8"
+              ],
+              [
+                "4"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "reject ''",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1/0'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '-2'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '0'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1\\n\\n2'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1 cup'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '0x10'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1 3/2'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1e9'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1,5'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1\\n1\\n1\\n1\\n1\\n1\\n1\\n'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "invalid serving count 0",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "invalid serving count 49",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "invalid serving count 2.5",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "recover after invalid input",
+          "passed": true,
+          "actual": "15/4",
+          "expected": "15/4"
+        },
+        {
+          "name": "editing clears stale answer",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "example makes three rows",
+          "passed": true,
+          "actual": 4,
+          "expected": 4
+        },
+        {
+          "name": "reset removes old results",
+          "passed": true,
+          "actual": [
+            true,
+            ""
+          ],
+          "expected": [
+            true,
+            ""
+          ]
+        }
+      ]
+    },
+    "T1": {
+      "digest": "1843815f4d6c552844b9cbf6f803faa87cb5325e0eb7fe2d25f5e61d7fa183d7",
+      "passed": 26,
+      "total": 26,
+      "checks": [
+        {
+          "name": "pancakes for guests",
+          "passed": true,
+          "actual": [
+            [
+              "For 7 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "3/8",
+                "21/8"
+              ],
+              [
+                "1/2",
+                "7/2"
+              ],
+              [
+                "1/16",
+                "7/16"
+              ],
+              [
+                "3/16",
+                "21/16"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 7 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "3/8",
+                "21/8"
+              ],
+              [
+                "1/2",
+                "7/2"
+              ],
+              [
+                "1/16",
+                "7/16"
+              ],
+              [
+                "3/16",
+                "21/16"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "mobile body fits",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "reduce soup batch",
+          "passed": true,
+          "actual": [
+            [
+              "For 3 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "5/32",
+                "15/32"
+              ],
+              [
+                "60",
+                "180"
+              ],
+              [
+                "1/24",
+                "1/8"
+              ],
+              [
+                "3/16",
+                "9/16"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 3 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "5/32",
+                "15/32"
+              ],
+              [
+                "60",
+                "180"
+              ],
+              [
+                "1/24",
+                "1/8"
+              ],
+              [
+                "3/16",
+                "9/16"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "bread with recurring thirds",
+          "passed": true,
+          "actual": [
+            [
+              "For 8 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "2/9",
+                "16/9"
+              ],
+              [
+                "310/3",
+                "2480/3"
+              ],
+              [
+                "1/24",
+                "1/3"
+              ],
+              [
+                "1/24",
+                "1/3"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 8 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "2/9",
+                "16/9"
+              ],
+              [
+                "310/3",
+                "2480/3"
+              ],
+              [
+                "1/24",
+                "1/3"
+              ],
+              [
+                "1/24",
+                "1/3"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "halve spice blend",
+          "passed": true,
+          "actual": [
+            [
+              "For 6 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "1/120",
+                "1/20"
+              ],
+              [
+                "1/9",
+                "2/3"
+              ],
+              [
+                "1/24",
+                "1/4"
+              ],
+              [
+                "1/40",
+                "3/20"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 6 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "1/120",
+                "1/20"
+              ],
+              [
+                "1/9",
+                "2/3"
+              ],
+              [
+                "1/24",
+                "1/4"
+              ],
+              [
+                "1/40",
+                "3/20"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "maximum guests",
+          "passed": true,
+          "actual": [
+            [
+              "For 48 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "1/6",
+                "8"
+              ],
+              [
+                "9/4",
+                "108"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 48 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "1/6",
+                "8"
+              ],
+              [
+                "9/4",
+                "108"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "metric reduction",
+          "passed": true,
+          "actual": [
+            [
+              "For 2 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "30",
+                "60"
+              ],
+              [
+                "15",
+                "30"
+              ],
+              [
+                "1/8",
+                "1/4"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 2 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "30",
+                "60"
+              ],
+              [
+                "15",
+                "30"
+              ],
+              [
+                "1/8",
+                "1/4"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "unchanged portions",
+          "passed": true,
+          "actual": [
+            [
+              "For 4 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "5/32",
+                "5/8"
+              ],
+              [
+                "1",
+                "4"
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              "For 4 servings"
+            ],
+            [
+              "Item",
+              "Per serving",
+              "New amount"
+            ],
+            [
+              [
+                "5/32",
+                "5/8"
+              ],
+              [
+                "1",
+                "4"
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "reject ''",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1/0'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '-2'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '0'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1\\n\\n2'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1 cup'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '0x10'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1 3/2'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1e9'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1,5'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "reject '1\\n1\\n1\\n1\\n1\\n1\\n1\\n'",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "invalid serving count 0",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "invalid serving count 49",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "invalid serving count 2.5",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "recover after invalid input",
+          "passed": true,
+          "actual": "15/4",
+          "expected": "15/4"
+        },
+        {
+          "name": "editing clears stale answer",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "example makes three rows",
+          "passed": true,
+          "actual": 4,
+          "expected": 4
+        },
+        {
+          "name": "reset removes old results",
+          "passed": true,
+          "actual": [
+            true,
+            ""
+          ],
+          "expected": [
+            true,
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  "browser": "158.0.8127.108"
+}

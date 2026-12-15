@@ -1,0 +1,18 @@
+{
+  "source": "synthetic",
+  "seed": 639202,
+  "valid": 36,
+  "invalid": 6,
+  "releases": {
+    "A-2": {
+      "passed": 42,
+      "failed": [],
+      "digest": "369775afb355977594c182974ef946cc59b746adeab030ce5d533ef7ea48186c"
+    },
+    "B-2": {
+      "passed": 42,
+      "failed": [],
+      "digest": "b4becef71b21b2ebc6f81c6477a4bba2804fa97369b9162299afdb9a306296d9"
+    }
+  }
+}

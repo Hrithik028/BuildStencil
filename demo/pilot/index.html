@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#123833;font:16px/1.55 system-ui,sans-serif}
+main{width:min(820px,92%);margin:5vh auto}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{font-weight:800;font-size:21px;letter-spacing:-1px}small,footer{font:600 12px/1.5 system-ui;letter-spacing:1px;color:#4c665e}
+i{display:inline-block;width:23px;height:23px;border-radius:50%;border:3px solid #10725d;box-shadow:8px 0 #a9d885;margin:0 16px 0 0;vertical-align:-4px}
+h1{font:normal clamp(34px,6vw,59px)/1.06 Georgia,serif;letter-spacing:-1.6px;margin:45px 0 12px}p{margin:0 0 22px;color:#4c665e}
+form,section{border-radius:18px;padding:clamp(18px,4vw,32px);background:white;border:1px solid #dcded7}
+label{font-weight:650}textarea,input{display:block;background:#f9faf7;color:inherit;border:1px solid #acbfb5;border-radius:9px;width:100%;font:16px/1.5 monospace;padding:12px;margin:8px 0 14px}
+button{cursor:pointer;border:0;font:inherit;font-weight:650;color:white;background:#116951;padding:12px 22px;border-radius:10px}
+button:hover{background:#084d3b}button.link{color:#116951;background:transparent;padding:4px;font-size:14px;text-decoration:underline}
+section{margin-top:14px;background:#e4f1db;overflow:auto}section.error{background:#fee6d9;color:#802501}
+h2{margin:0 0 6px;font-size:22px}footer{margin-top:22px}table{width:100%;border-collapse:collapse;background:white;text-align:center}
+td,th{padding:8px;border:1px solid #c7dbbf}td.yes{background:#c5e8aa;font-weight:750}#servings label{flex:1}#servings[hidden]{display:none}
+</style></head>
+<body><main><header><span><i></i>__TITLE__</span><small>PRIVATE · LOCAL</small></header>
+<h1>__HEADING__</h1><p>__HELP__</p>
+<form id="tool">
+<div class="line" id="servings" hidden><label>Original servings<input id="start" type="number" value="4" min="1" max="48" required></label>
+<label>New servings<input id="target" type="number" value="6" min="1" max="48" required></label></div>
+<div class="line"><label for="rows">__LABEL__</label><button class="link" type="button" id="example">Use example</button></div>
+<textarea id="rows" rows="4" placeholder="__SAMPLE__" spellcheck="false"></textarea>
+<div class="line"><button id="submit" type="submit">__BUTTON__</button><button class="link" type="reset">Clear</button></div>
+</form>
+<section hidden aria-live="polite" id="result"></section>
+<footer>__FOOT__</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), mode='__MODE__', cook=['table','scale'].includes(mode);
+const form=$('tool'), rows=$('rows'), out=$('result');
+$('servings').hidden=!cook;
+let revision=0;
+function clear(){revision++;out.replaceChildren();out.hidden=true}
+form.oninput=form.onreset=clear;
+$('example').onclick=()=>{clear();rows.value=rows.placeholder;rows.focus()};
+function add(tag,text,parent=out){const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el}
+function table(headers,values){
+ const t=add('table',''),head=add('tr','',t);
+ headers.forEach(v=>add('th',v,head));
+ values.forEach((row,i)=>{const tr=add('tr','',t);add('th',i+1,tr);
+ row.forEach(value=>{const cell=add('td',value,tr);if(value==='Yes')cell.className='yes'})})
+}
+form.onsubmit=async event=>{
+ event.preventDefault();clear();const run=revision;
+ const lines=rows.value.trim().split(/\r?\n/);
+ const body=cook?{amounts:lines.map(v=>v.trim()),from:Number($('start').value),to:Number($('target').value)}:
+ {rows:lines.map(v=>v.trim().toLowerCase().split(/[,\s]+/).filter(Boolean))};
+ try{
+ const response=await fetch('__ENDPOINT__',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const data=await response.json();if(run!==revision)return;
+ if(!response.ok)throw Error();
+ out.className='';
+ if(cook){add('h2','For '+body.to+' servings');table(mode==='table'?['Item','Per serving','New amount']:['Item','New amount'],data.portions||data.scaled.map(n=>[n]))}
+ else if(mode==='grid'){add('h2','Check each column for all Yes answers');table(['Person',...data.labels],data.matrix.map(row=>row.map(n=>n?'Yes':'No')))}
+ else{add('h2',data.common.length?'Everyone can attend':'No common option');
+ if(data.common.length)add('div',data.common.join(', '));
+ if(data.alternatives)add('div','Partial attendance only: '+data.alternatives.join(', ')+' ('+data.attending+' of '+data.total+')')}
+ }catch{if(run!==revision)return;out.className='error';add('strong','Check each entry and try again.');
+ if(!cook)add('div','Use labels like mon-09:00 or tue-15:00. Remove blank lines, names and words like “or” or “not”.')}
+ out.hidden=false;out.scrollIntoView({block:'nearest'});
+};
+</script></body></html>

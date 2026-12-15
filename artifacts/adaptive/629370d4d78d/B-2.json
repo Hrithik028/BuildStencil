@@ -1,0 +1,34 @@
+{
+  "digest": "b4becef71b21b2ebc6f81c6477a4bba2804fa97369b9162299afdb9a306296d9",
+  "runtime": "node",
+  "journey": [
+    [
+      "fill",
+      "rows",
+      "C 0 40 4\nA 40 50 1\nF 50 80 6\nB 10 55 10"
+    ],
+    [
+      "click",
+      "submit"
+    ],
+    [
+      "expect",
+      "result",
+      "C A F"
+    ]
+  ],
+  "observations": [
+    "C A F"
+  ],
+  "review": {
+    "approved": true,
+    "explanation": "The source implements general weighted interval scheduling, lexicographic tie-breaking, input validation, and chronological reviews with correct required-talk totals. The canonical answer remains separate. The offline app meets the Node.js runtime constraints, and all supplied verification checks passed. The comparison balances presentation order and applies the requested rejection criteria. However, each example remains assigned to the same format across runs, which may confound the comparison. No completed participant results were supplied, so the predicted improvement remains unverified."
+  },
+  "parent_digest": null,
+  "check_count": 5,
+  "commit": "50568c9e010c0494d6653825887dccb0e93cbe97",
+  "plan_digest": "043d694159674546ba1bf3f6d0aae198214e23a207475bb3621f3a52fab9833c",
+  "generation": 4,
+  "evidence_digest": "39b1b9b3e56e4f9df3ea43638cbb2d416f813753330cc5527c9617a5b403dd5b",
+  "source_digest": "611069951e2ee6ddcf119996c30c6164fe0f89d1ee9a2b52553cb62271275f9a"
+}

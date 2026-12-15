@@ -1,0 +1,156 @@
+{
+  "purpose": "Synthetic mission fixture for development. Only the HTTP checks use the current project schema. Do not submit this file to /jobs.",
+  "mission": {
+    "problem": "Our study group loses time finding a shared meeting slot in chat.",
+    "constraints": ["No accounts", "No calendar access"],
+    "timebox_hours": 168,
+    "cadence_hours": 24,
+    "max_iterations": 5,
+    "max_candidates_per_experiment": 2,
+    "max_agent_calls": 60,
+    "max_parallel_agents": 2,
+    "research_mode": "provided_only"
+  },
+  "outcome": {
+    "participant": "First-time organizer",
+    "task": "Identify a correct common option or correctly say there is none, without help.",
+    "trials": 5,
+    "required_successes": 4,
+    "seconds_per_success": 60,
+    "max_false_unanimity": 0,
+    "missing_trials": "unknown"
+  },
+  "evidence": [
+    {"id": "E1", "type": "synthetic_note", "text": "All three replied quickly. I kept scrolling up to compare their lists."},
+    {"id": "E2", "type": "synthetic_sample", "rows": [["mon", "tue"], ["tue", "wed"], ["tue"]]},
+    {"id": "E3", "type": "synthetic_counterexample", "text": "Last week we spent a day waiting for one missing reply."}
+  ],
+  "comparison": {
+    "id": "I1",
+    "protocol": "complete-replies-v1",
+    "scope": "Time to compare complete replies. Keep collection delay as a separate research question.",
+    "base": "S0",
+    "control": "manual",
+    "minimum_gain_in_successes": 1,
+    "hypotheses": [
+      {"id": "H0", "arm": "manual", "prediction": "The existing chat method is good enough."},
+      {"id": "HA", "arm": "A", "candidate": "V1", "prediction": "Automating overlap calculation reduces mistakes and time.", "supports": ["E2"], "limits": ["E1", "E3"]},
+      {"id": "HB", "arm": "B", "candidate": "B1", "prediction": "Aligning replies removes scrolling and makes comparison easier.", "supports": ["E1"], "limits": ["E3"]},
+      {"id": "HC", "arm": null, "prediction": "Waiting for replies dominates.", "supports": ["E3"], "limits": ["E1"], "next": "Measure request-to-last-reply separately."}
+    ],
+    "cases": [
+      {"id": "single", "rows": [["mon","tue"],["tue","wed"],["tue"]], "common": ["tue"]},
+      {"id": "none", "rows": [["mon"],["wed"],["mon","wed"]], "common": []},
+      {"id": "multiple", "rows": [["thu","mon"],["mon","thu","fri"],["thu","mon"]], "common": ["mon","thu"]},
+      {"id": "duplicate", "rows": [["wed","wed"],["wed","mon"],["mon"]], "common": []},
+      {"id": "late", "rows": [["mon","fri"],["wed","fri"],["fri","thu"],["fri"]], "common": ["fri"]}
+    ],
+    "grid_candidate": {
+      "release": "B1",
+      "contract": "POST /grid accepts the same rows. Return sorted unique labels and one binary row per person. Preserve input order. Do not calculate the final answer.",
+      "checks": [
+        {
+          "id": "align", "method": "POST", "path": "/grid",
+          "body_json": "{\"rows\":[[\"mon\",\"tue\"],[\"tue\",\"wed\"],[\"tue\"]]}",
+          "status": 200, "body_contains": [], "json_equals": "{\"labels\":[\"mon\",\"tue\",\"wed\"],\"matrix\":[[1,1,0],[0,1,1],[0,1,0]]}", "json_nonempty": []
+        },
+        {
+          "id": "reject-empty", "method": "POST", "path": "/grid",
+          "body_json": "{\"rows\":[[]]}",
+          "status": 400, "body_contains": [], "json_equals": "", "json_nonempty": ["error"]
+        },
+        {
+          "id": "grid-duplicate", "method": "POST", "path": "/grid",
+          "body_json": "{\"rows\":[[\"wed\",\"wed\"],[\"wed\",\"mon\"],[\"mon\"]]}",
+          "status": 200, "body_contains": [], "json_equals": "{\"labels\":[\"mon\",\"wed\"],\"matrix\":[[0,1],[1,1],[1,0]]}", "json_nonempty": []
+        }
+      ],
+      "holdout_ids": ["grid-duplicate"],
+      "journey": "Paste three replies. Verify one row per person, aligned labelled columns, no invented votes and a visible error on an empty row."
+    },
+    "synthetic_scores_in_case_order": {
+      "manual": [54, 65, 74, 78, 60],
+      "A": [45, 50, 59, 60, 72],
+      "B": [43, 50, 65, 75, 55]
+    },
+    "rehearsals": [
+      {"case": "base", "expect": "A"},
+      {"case": "reverse", "replace_seconds": {"B": [40,45,50,52,55]}, "expect": "B"},
+      {"case": "tie", "replace_seconds": {"B": [40,45,50,52,75]}, "expect": "tie"},
+      {"case": "control holds", "replace_seconds": {"manual": [30,40,50,60,80]}, "expect": "retain"},
+      {"case": "missing", "replace_seconds": {"B": [45,50]}, "expect": "unknown"},
+      {"case": "guardrail", "replace_seconds": {"A": [40,45,50,52,55]}, "false_unanimity": {"A": 1}, "expect": "retain"},
+      {"case": "unverified", "unverified": ["B"], "expect": "blocked"}
+    ]
+  },
+  "contract": {
+    "input": "POST /compare receives rows, a nonempty array of nonempty arrays of lower-case slot labels. One row represents one person. Duplicate labels within a row count once.",
+    "v1": "Return common as a sorted array. Reject missing or empty rows with HTTP 400 and a nonempty error. GET / serves a usable form.",
+    "v2": "Keep v1. If common is empty, also return alternatives as all top-scoring labels in sorted order, attending as the best distinct-person count and total as the number of people. Label these as partial in the UI."
+  },
+  "iterations": [
+    {
+      "id": "I1",
+      "hypothesis": "HA",
+      "parent": null,
+      "release": "V1",
+      "new_checks": [
+        {
+          "id": "common", "method": "POST", "path": "/compare",
+          "body_json": "{\"rows\":[[\"mon\",\"tue\"],[\"tue\",\"wed\"],[\"tue\"]]}",
+          "status": 200, "body_contains": [], "json_equals": "{\"common\":[\"tue\"]}", "json_nonempty": []
+        },
+        {
+          "id": "none", "method": "POST", "path": "/compare",
+          "body_json": "{\"rows\":[[\"mon\"],[\"wed\"]]}",
+          "status": 200, "body_contains": [], "json_equals": "{\"common\":[]}", "json_nonempty": []
+        },
+        {
+          "id": "empty-row", "method": "POST", "path": "/compare",
+          "body_json": "{\"rows\":[[\"mon\"],[]]}",
+          "status": 400, "body_contains": [], "json_equals": "", "json_nonempty": ["error"]
+        },
+        {
+          "id": "reordered", "method": "POST", "path": "/compare",
+          "body_json": "{\"rows\":[[\"wed\",\"mon\",\"mon\"],[\"mon\",\"wed\"]]}",
+          "status": 200, "body_contains": [], "json_equals": "{\"common\":[\"mon\",\"wed\"]}", "json_nonempty": []
+        }
+      ],
+      "holdout_ids": ["reordered"],
+      "journey": "Paste the E2 rows, submit, see tue, then replace the last row with fri and see a clear no-match message."
+    },
+    {
+      "id": "I2",
+      "hypothesis": "HA",
+      "parent": "V1",
+      "release": "V2",
+      "feedback": [
+        {"id": "F1", "type": "synthetic_trial", "text": "When nobody can agree I still count the next best options by hand."},
+        {"id": "F2", "type": "synthetic_owner_decision", "text": "Show partial attendance only when everyone cannot attend. Never call it a match."}
+      ],
+      "new_checks": [
+        {
+          "id": "partial", "method": "POST", "path": "/compare",
+          "body_json": "{\"rows\":[[\"mon\"],[\"mon\"],[\"wed\"]]}",
+          "status": 200, "body_contains": [],
+          "json_equals": "{\"common\":[],\"alternatives\":[\"mon\"],\"attending\":2,\"total\":3}", "json_nonempty": []
+        },
+        {
+          "id": "duplicate-tie", "method": "POST", "path": "/compare",
+          "body_json": "{\"rows\":[[\"wed\",\"wed\"],[\"wed\",\"mon\"],[\"mon\"]]}",
+          "status": 200, "body_contains": [],
+          "json_equals": "{\"common\":[],\"alternatives\":[\"mon\",\"wed\"],\"attending\":2,\"total\":3}", "json_nonempty": []
+        }
+      ],
+      "holdout_ids": ["duplicate-tie"],
+      "journey": "Submit the partial case. Verify that no common option is reported, mon is explicitly partial and the count is 2 of 3.",
+      "inject_failure": "Count every occurrence of wed instead of unique voters. Reject this candidate and keep V1 downloadable.",
+      "after_repair": "Pass all six checks plus startup, both journeys and independent review. Replay V2 after restarting the service."
+    }
+  ],
+  "outcome_cases": [
+    {"seconds": [45, 50, 59, 60, 72], "correct_unaided": [true, true, true, true, true], "false_unanimity": 0, "expect": "met"},
+    {"seconds": [25, 30, 35, 40, 45], "correct_unaided": [true, true, true, true, false], "false_unanimity": 1, "expect": "missed"},
+    {"seconds": [], "correct_unaided": [], "false_unanimity": 0, "expect": "unknown"}
+  ]
+}
