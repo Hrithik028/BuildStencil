@@ -179,6 +179,9 @@ def _verify(owner, lease, agent, work, plan, results, parents, runtime, generati
             return review_result
         lease.check()
         try:
+            if lease.brief.get("kind") in ("cli", "library"):
+                if files.get("app.py") != lease.brief["seed"]["app.py"] or "tool.py" not in files:
+                    raise ValueError("Tool adapter changed")
             if detect_runtime(files)!=runtime:
                 raise ValueError("Runtime did not match the selected stack")
             for retry in range(2):
@@ -255,7 +258,10 @@ def _repair(owner, lease, agent, work, plan, results, snapshots, parents, runtim
             instructions = (hint or "Review the application against all requirements.")
             if attempt:
                 instructions += " Reconsider the previous approach and change the failing design."
-            repairs[arm] = [dict(id="repair", owns=sorted(files), depends_on=[],
+            owned = set(files)
+            if lease.brief.get("kind") in ("cli", "library"):
+                owned.discard("app.py")
+            repairs[arm] = [dict(id="repair", owns=sorted(owned), depends_on=[],
                                  brief=json.dumps(public) + " " + runtime_prompt(runtime) +
                                  " " + instructions + " Return only changed files.")]
         available = lease.scheduler.status(lease.mid)["remaining_calls"]
@@ -334,7 +340,7 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
         benchmark = {k:previous_plan["candidates"][old][k]
                      for k in ("checks","holdout_ids","interface","journey")}
         if dynamic:
-            benchmark["kind"] = brief["kind"]
+            benchmark["kind"] = "web" if brief["kind"] == "web" else "api"
     elif dynamic:
         benchmark = studio.design(brief, runtime, agent)
         if not benchmark:
@@ -350,6 +356,10 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
     requirements = {"objective":brief["objective"],"audience":brief["audience"],
                     "metric":brief["success_metric"],"constraints":brief["constraints"],
                     "change_requests":[n["text"] for n in notes[-4:]],"field_evaluation":outcome}
+    if dynamic and brief.get("learn_from"):
+        from buildstencil.operations import experience
+        history = experience(store, brief["learn_from"])
+        requirements["prior_runtime_counts"] = strategy["prior_runtime_counts"] = history
     candidates = {}
     if dynamic:
         remaining = lease.scheduler.status(mid)["remaining_calls"]

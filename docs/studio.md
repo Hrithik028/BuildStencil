@@ -56,7 +56,7 @@ The last two commands preview the plan. Append `--live` to run a single schedule
 
 | Studio option | Effect |
 | --- | --- |
-| `kind` | Choose `web` for a browser journey or `api` for HTTP-only validation. Both require a health endpoint. |
+| `kind` | Choose `web` for a browser journey or `api` for HTTP-only validation. Both require a health endpoint. Python `cli` and `library` use [exact text examples](operations.md) and a supplied test adapter. |
 | `contract` | Omit to let an independent planner specify the interface and checks. The [desk brief](examples/queue.json) supplies six ordered checks. Builders see the first and the public interface. Keep synthetic data in checks because the final ZIP includes them. |
 | `seed` | Supply a reviewed file mapping as in the [inventory example](examples/stock-api.json). No repository credentials or host paths. The complete project must fit 16 files and 150 KB, with a 32 KiB limit per file. |
 | `runtime` | Choose auto, python, node or flask. Imported code fixes the runtime. The app uses an isolated read-only container. In-memory data ends with that process. |

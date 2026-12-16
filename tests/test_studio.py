@@ -157,3 +157,26 @@ app.run(host='0.0.0.0',port=8000)
     assert len(replay_release(archive, proof)) == 3 and proof["observations"] == []
     with pytest.raises(ReplayError):
         replay_release(archive, proof | {"kind": "web"})
+
+
+def test_tools_require_distinct_inputs_and_reserved_adapter():
+    example = dict(input="a", output="A")
+    body = dict(profile="studio", problem="Uppercase", kind="cli")
+    with pytest.raises(ValueError, match="distinct"):
+        intake(dict(body, examples=[example, example]))
+    with pytest.raises(ValueError, match="reserved"):
+        intake(dict(body, examples=[example, dict(input="", output="")], seed={"app.py": "pass"}))
+
+
+@pytest.mark.skipif(os.getenv("BUILDSTENCIL_LIVE_SMOKE") != "1", reason="opt-in Docker")
+@pytest.mark.parametrize("kind", ["cli", "library"])
+def test_tool_release(kind):
+    brief = intake(dict(profile="studio", kind=kind, problem="Uppercase", examples=[
+        dict(input="hello", output="HELLO"), dict(input="hi\n", output="HI\n")]))
+    tool = ("import sys\nsys.stdout.write(sys.stdin.read().upper())" if kind == "cli"
+            else "def transform(text): return text.upper()")
+    files = brief["seed"] | {"tool.py": tool}
+    archive, proof = verify_candidate(files, brief["contract"],
+                                      lambda *_: dict(approved=True, explanation="Reviewed fixture"))
+    assert load_project(archive)[0] == files
+    assert len(replay_release(archive, proof)) == 3

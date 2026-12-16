@@ -1,0 +1,18 @@
+{
+  "digest": "87db168cb986ee37f7a56945f4dcb10ab8477c757f54803e353f869f5f752ccb",
+  "runtime": "python",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "The implementation validates every nonblank line with a full regex match and returns INVALID immediately on malformed input, including after valid entries. It correctly handles empty input, carries, large minute values, exact output formatting, and zero exit status. The supplied verification passed all five checks. The standard-library implementation works offline without configuration or dependencies."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "kind": "api",
+  "commit": "6a0816929b61e645886ebaa75393f7ce6df31700",
+  "plan_digest": "bb67a992297c85d9d7fb32f7ca733c137330addb017cfe8e32199637f449df24",
+  "generation": 1,
+  "evidence_digest": "1236d5cdbe34ae9371043cfa628c9712b11aba8506f02246a48eb13066374150",
+  "source_digest": "9ad6988afedad663ee88a2ebca6ed8b4e2d064484dbeba67127f95f85fa03e49"
+}

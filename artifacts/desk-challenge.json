@@ -1,0 +1,110 @@
+{
+  "source": "synthetic",
+  "checks_digest": "59fb9e8ec08612e58e6f03c269df0e4f0aeaed98073cc248f18180d85976a9f3",
+  "versions": [
+    {
+      "version": "A-2",
+      "digest": "7ce704dbb05f477695fbf0ca9d10cd3ff3d587a6ee02e2a03360f3c5ed5569b6",
+      "passed": true,
+      "results": [
+        {
+          "id": "startup",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "case-0",
+          "passed": true,
+          "status": 201
+        },
+        {
+          "id": "case-1",
+          "passed": true,
+          "status": 201
+        },
+        {
+          "id": "case-2",
+          "passed": true,
+          "status": 201
+        },
+        {
+          "id": "case-3",
+          "passed": true,
+          "status": 409
+        },
+        {
+          "id": "case-4",
+          "passed": true,
+          "status": 400
+        },
+        {
+          "id": "case-5",
+          "passed": true,
+          "status": 201
+        },
+        {
+          "id": "case-6",
+          "passed": true,
+          "status": 400
+        },
+        {
+          "id": "case-7",
+          "passed": true,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "version": "B-2",
+      "digest": "c3afd14ba910ab1577d2ceb34b997f318db75c34ae57a2160e494c4e7a6ca841",
+      "passed": true,
+      "results": [
+        {
+          "id": "startup",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "case-0",
+          "passed": true,
+          "status": 201
+        },
+        {
+          "id": "case-1",
+          "passed": true,
+          "status": 201
+        },
+        {
+          "id": "case-2",
+          "passed": true,
+          "status": 201
+        },
+        {
+          "id": "case-3",
+          "passed": true,
+          "status": 409
+        },
+        {
+          "id": "case-4",
+          "passed": true,
+          "status": 400
+        },
+        {
+          "id": "case-5",
+          "passed": true,
+          "status": 201
+        },
+        {
+          "id": "case-6",
+          "passed": true,
+          "status": 400
+        },
+        {
+          "id": "case-7",
+          "passed": true,
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

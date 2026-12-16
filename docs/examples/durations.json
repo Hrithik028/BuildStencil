@@ -1,0 +1,16 @@
+{
+  "profile": "studio",
+  "kind": "cli",
+  "problem": "Create a Python command-line program tool.py. Sum durations entered one per line as minutes:seconds. Ignore blank lines. Seconds are two digits 00-59. Minutes are nonnegative decimal integers. Print the total as hours:MM:SS with a single final newline. Empty input is zero. Print INVALID and a newline if any line is malformed. The HTTP test adapter already exists.",
+  "evidence": [
+    "Synthetic rehearsal. A producer loses track of the hour carry when adding recording lengths by hand.",
+    "Synthetic rehearsal. A producer sometimes misses a malformed entry. Compare validating all lines first with accumulating seconds in one pass."
+  ],
+  "examples": [
+    {"input":"30:15\n42:50\n","output":"1:13:05\n"},
+    {"input":"59:59\n0:01","output":"1:00:00\n"},
+    {"input":"2:60","output":"INVALID\n"},
+    {"input":"","output":"0:00:00\n"}
+  ],
+  "budget":{"max_candidates_per_experiment":1,"max_agent_calls":14,"max_iterations":3}
+}

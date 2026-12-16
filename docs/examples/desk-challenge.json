@@ -1,0 +1,10 @@
+[
+  {"id":"case-0","method":"POST","path":"/join","body_json":"{\"code\":\" alex \"}","status":201,"json_equals":"{\"code\":\"ALEX\",\"status\":\"seated\"}","body_contains":[],"json_nonempty":[]},
+  {"id":"case-1","method":"POST","path":"/join","body_json":"{\"code\":\"Boa\"}","status":201,"json_equals":"{\"code\":\"BOA\",\"status\":\"seated\"}","body_contains":[],"json_nonempty":[]},
+  {"id":"case-2","method":"POST","path":"/join","body_json":"{\"code\":\"Rune\"}","status":201,"json_equals":"{\"code\":\"RUNE\",\"status\":\"waiting\"}","body_contains":[],"json_nonempty":[]},
+  {"id":"case-3","method":"POST","path":"/join","body_json":"{\"code\":\"rUNE\"}","status":409,"json_equals":"","body_contains":[],"json_nonempty":[]},
+  {"id":"case-4","method":"POST","path":"/join","body_json":"{\"code\":\"Ninechars\"}","status":400,"json_equals":"","body_contains":[],"json_nonempty":[]},
+  {"id":"case-5","method":"POST","path":"/join","body_json":"{\"code\":\"s\"}","status":201,"json_equals":"{\"code\":\"S\",\"status\":\"waiting\"}","body_contains":[],"json_nonempty":[]},
+  {"id":"case-6","method":"POST","path":"/join","body_json":"{\"code\":\"7\"}","status":400,"json_equals":"","body_contains":[],"json_nonempty":[]},
+  {"id":"case-7","method":"GET","path":"/queue","body_json":"","status":200,"json_equals":"{\"seated\":[\"ALEX\",\"BOA\"],\"waiting\":[\"RUNE\",\"S\"]}","body_contains":[],"json_nonempty":[]}
+]

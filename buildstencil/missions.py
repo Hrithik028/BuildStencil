@@ -31,7 +31,7 @@ def intake(body: dict) -> dict:
         allowed.update(("objective", "success_metric", "audience", "evidence", "budget", "audit"))
     if profile == "studio":
         allowed.update(("objective", "success_metric", "audience", "evidence", "budget", "skills",
-                        "runtime", "kind", "contract", "seed", "repair_limit"))
+                        "runtime", "kind", "contract", "seed", "repair_limit", "learn_from", "examples"))
     if profile == "adaptive":
         allowed.update(("objective", "success_metric", "audience", "deliverable", "runtime",
                         "skills", "evidence", "budget", "benchmark"))

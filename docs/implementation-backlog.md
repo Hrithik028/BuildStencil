@@ -19,11 +19,15 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M13 | Implemented discovery. In the first independent 20-domain exercise all 20 decisions matched, 14 plans met the detailed criterion and six partially met it. Repeat with fresh problems before generalizing. |
 | M14 | Integrated refreshable research for supplied excerpts, selected documentation, paper and repository metadata, and Wikipedia. Added a citation-checked independent audit. Remaining work includes broader web search, full-text retrieval and automatic follow-up searches within an approved scope. |
 | M15 | Live organizers design team roles, file assignments and dependencies for each alternative. Conflict correction is bounded. Worker-initiated staffing changes during a running build remain open. |
-| M16 | Multi-route web apps and standalone HTTP APIs passed live builds. CLI, library, mobile, desktop and background worker contracts remain open. |
+| M16 | Web apps, standalone APIs and a Python CLI passed live builds. A Python library fixture passed isolated verification and replay. Mobile, desktop and background workers remain open. |
 | M17 | Runtime selection accounts for constraints, imported code and skills. The available choices are standard Python, Node.js and Flask. Additional dependency and infrastructure adapters remain open. |
 | M18 | Managed Git snapshots, isolated containers and project-specific browser checks work. Extending a supplied source snapshot passed. Persistent databases, migrations and independent long-running environments remain open. |
 | M19 | Bounded work retries, targeted repairs, repeat detection and verification retry passed fault injection. Machine-loss recovery and autonomous reconciliation of abandoned or modified worktrees remain open. |
-| M20–M24 | Broader product evaluation, a seven-day unattended trial, authorized external operations, real outcomes and cross-project learning still need separate validation. |
+| M20 | [Fresh challenge runner](operations.md) verified both workshop releases on eight additional cases each. Expand the benchmark to more independent problems and score end-to-end completion. |
+| M21 | Accelerated scheduler tests passed including detection of a missing sample. The real seven-day synthetic run started December 17. Check coverage on December 24. Long-running live engineering remains unproven. |
+| M22 | Verified offline staging with digest checks, replay, resource limits and a health probe. External deployment, monitoring and rollback remain open. |
+| M23 | Assessment checks observed outcomes against release identity and guardrails. Complete the field protocol before claiming participant benefit. |
+| M24 | Opt-in aggregate history is available to planners. Compare aided and unaided builds on unseen tasks before claiming improvement. |
 
 ## Reproduce the latest work
 

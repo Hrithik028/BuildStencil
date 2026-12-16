@@ -6,6 +6,8 @@
 
 See the [execution plan](docs/buildstencil-plan.md), [engineering roadmap](docs/implementation-backlog.md) and [pilot protocol](docs/pilot-protocol.md).
 
+Use [Studio operations](docs/operations.md) to build a Python tool, compare releases on fresh cases, assess evidence, stage an offline preview or run the week-long scheduler trial.
+
 The [field kit](fieldkit/README.md) runs the released V1 and B1 apps in Docker alongside the manual control, scores a synthetic browser comparison and checks the saved decision after reopening SQLite. It also provides separate supervised enrollment, observer review and overnight verification commands. Both automated comparisons retained the control. The overnight receipt covers the earlier M6 scheduler.
 
 ## Start with a problem
