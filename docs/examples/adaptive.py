@@ -14,7 +14,9 @@ from buildstencil.strategy import select_strategy
 
 def run(path, live):
     request = json.loads(path.read_text(encoding="utf8"))
-    print(json.dumps(select_strategy(intake(request)),indent=2),flush=True)
+    from buildstencil.studio import strategy_for
+    select = strategy_for if request.get("profile") == "studio" else select_strategy
+    print(json.dumps(select(intake(request)),indent=2),flush=True)
     if not live:
         return
     folder = Path("artifacts/adaptive") / uuid4().hex[:12]
@@ -22,7 +24,7 @@ def run(path, live):
     mission = store.create(dict(request,request_id="create"))
     mid = mission["id"]
     print("Mission",mid,"in",folder,flush=True)
-    scheduler = Scheduler(store)
+    scheduler = Scheduler(store, lease_seconds=1200 if request.get("profile") == "studio" else 600)
     scheduler.action(mid,{"action":"schedule","request_id":"go","expected_revision":1})
     try:
         result = scheduler.tick(Coordinator(store))

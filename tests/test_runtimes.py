@@ -205,7 +205,8 @@ def test_real_runtime_archive_and_browser(tmp_path, name, files):
     assert len(replay_release(archive, evidence)) == 4
     with pytest.raises(ReplayError, match="runtime"):
         replay_release(archive, evidence | {"runtime": "python"})
-    destination = Path("artifacts/qa/runtimes")
+    # Replays include fresh ZIP timestamps. Keep the signed-off demo fixtures immutable.
+    destination = tmp_path / "exports"
     destination.mkdir(parents=True, exist_ok=True)
     (destination / f"{name}.zip").write_bytes(archive)
     (destination / f"{name}.json").write_text(json.dumps(evidence, indent=2), encoding="utf8")

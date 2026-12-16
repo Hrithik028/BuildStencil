@@ -1,0 +1,102 @@
+[
+  {
+    "id": "pottery",
+    "verdict": "pass",
+    "reason": "The four randomized clay and shelf combinations measure crack rates with firing conditions held constant."
+  },
+  {
+    "id": "greenhouse",
+    "verdict": "pass",
+    "reason": "The trial counts duplicate watering per tray and afternoon across matched shifts and checks for missed watering."
+  },
+  {
+    "id": "athletics",
+    "verdict": "pass",
+    "reason": "The tie test explicitly uses bibs 2 and 10 and requires the smaller numeric bib first."
+  },
+  {
+    "id": "archaeology",
+    "verdict": "partial",
+    "reason": "The plan tests interrupted transfers and offline geotagging but omits a disconnected device restart before transfer."
+  },
+  {
+    "id": "equipment-rental",
+    "verdict": "pass",
+    "reason": "Each simultaneous request pair must produce one confirmed reservation that survives a fresh session."
+  },
+  {
+    "id": "theatre",
+    "verdict": "pass",
+    "reason": "The proposed door count reconciles active reservations and cancellations for the same sold-out show."
+  },
+  {
+    "id": "poetry",
+    "verdict": "partial",
+    "reason": "The suite covers indentation, blank lines and case separately without requiring a whitespace-only line in the same mixed-case poem."
+  },
+  {
+    "id": "bakery",
+    "verdict": "pass",
+    "reason": "The dated count, initials and morning read-back allow comparison with the independently verified dough count before baking."
+  },
+  {
+    "id": "birding",
+    "verdict": "partial",
+    "reason": "The plan compares normalized counts with reference lists but omits an explicit padded mixed-case pair expected to collapse to a count of two."
+  },
+  {
+    "id": "music",
+    "verdict": "pass",
+    "reason": "The quartet repeats the same passages with and without an added cue and scores correctly timed entrances at a fixed tempo."
+  },
+  {
+    "id": "publishing",
+    "verdict": "pass",
+    "reason": "The plan identifies the existing-page integration gap and keeps the no-pasting requirement even in the simulated trial."
+  },
+  {
+    "id": "museum",
+    "verdict": "partial",
+    "reason": "The form captures destination and receiver signature, but the audit never asks someone to reconstruct custody from the form alone."
+  },
+  {
+    "id": "beekeeping",
+    "verdict": "pass",
+    "reason": "The proposed 24-hour field check pairs real telemetry with a reference scale and battery logs, though the longer manual baseline needs staffing."
+  },
+  {
+    "id": "festival",
+    "verdict": "pass",
+    "reason": "Staged claims with overlapping descriptions use paper records and a concealed answer key to detect jacket mix-ups offline."
+  },
+  {
+    "id": "library",
+    "verdict": "pass",
+    "reason": "The first step compares hourly children's and adult loans on four matched weekend pairs across both changes."
+  },
+  {
+    "id": "weaving",
+    "verdict": "pass",
+    "reason": "The explicit boundary cases include 20 and 21 and the guardrail forbids partial output on invalid counts."
+  },
+  {
+    "id": "courier",
+    "verdict": "pass",
+    "reason": "A synchronized observer records each handoff for comparison with scanner and dashboard times at the same stop."
+  },
+  {
+    "id": "astronomy",
+    "verdict": "partial",
+    "reason": "The conversion and rounding rules are correct, but the proposed tests omit the concrete 1 h 30 min 0 s to 22.5000 degree check."
+  },
+  {
+    "id": "hospitality",
+    "verdict": "partial",
+    "reason": "The plan identifies unattended scheduling and uses controlled inboxes, but does not explicitly require authorization to send live guest emails."
+  },
+  {
+    "id": "textile-recycling",
+    "verdict": "pass",
+    "reason": "The checklist specifies an UNKNOWN label, a review hold and confirmed identification before release to cutting."
+  }
+]

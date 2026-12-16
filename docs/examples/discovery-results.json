@@ -1,0 +1,1267 @@
+[
+  {
+    "id": "pottery",
+    "baseline": "investigation",
+    "plan": {
+      "route": "investigation",
+      "rationale": "Two simultaneous changes make the cause of increased cracking unclear.",
+      "outcome": "Determine whether clay, drying shelf, or their interaction affects mug cracking.",
+      "audience": "Inferred to be the owner who makes the mugs.",
+      "current_workflow": "Inferred to involve forming mugs from purchased clay and drying them on a shelf.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "More of my mugs seem to crack these days."
+        },
+        {
+          "source_id": "problem",
+          "quote": "I switched clay suppliers and started using a different drying shelf around the same time."
+        }
+      ],
+      "assumptions": [
+        "Both clay sources and shelves remain available for comparison."
+      ],
+      "questions": [
+        "At what stage do cracks first appear?",
+        "Can you obtain the previous clay and use the previous shelf again?"
+      ],
+      "cause_a": {
+        "possible_cause": "The new clay may be more susceptible to cracking under existing production conditions.",
+        "test": "Compare matched mugs from both clay sources on each shelf.",
+        "falsifier": "The new clay consistently produces equal or lower cracking rates on both shelves."
+      },
+      "cause_b": {
+        "possible_cause": "The new shelf may create uneven drying conditions.",
+        "test": "Randomly distribute matched mugs from each clay source across both shelves.",
+        "falsifier": "The new shelf consistently produces equal or lower cracking rates for both clays."
+      },
+      "measurement": {
+        "metric": "Percentage of mugs developing at least one crack by the end of production.",
+        "baseline_method": "Record cracked and total mugs made with the current clay and shelf during each trial batch.",
+        "success_rule": "Propose a 30% relative reduction in cracking versus a nonzero baseline across two consecutive batches.",
+        "guardrail": "Keep mug dimensions, forming technique, drying duration and firing conditions consistent."
+      },
+      "manual": {
+        "intervention": "Manually rotate mugs halfway through drying to equalize exposure.",
+        "trial": "Compare rotated and untouched matched mugs using the current clay and shelf.",
+        "reject_if": "Rotation fails to meet the proposed reduction threshold."
+      },
+      "alternative": {
+        "intervention": "Restore the previous clay while retaining the current shelf and usual handling.",
+        "trial": "Compare matched old-clay mugs against the same untouched current-clay controls in each batch.",
+        "reject_if": "Restoring the previous clay fails to meet the same reduction threshold."
+      },
+      "next_step": "Make 40 matched mugs, randomly assign 10 to each clay\u2013shelf combination, and record when cracks first appear through final inspection.",
+      "owner": {
+        "problem": "More of my mugs seem to crack these days. I switched clay suppliers and started using a different drying shelf around the same time. How can I work out what changed?",
+        "objective": "More of my mugs seem to crack these days. I switched clay suppliers and started using a different drying shelf around the same time. How can I work out what changed?",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "dc7d4340cdab441dc9d1c9b9cd799d74c28f0e1382fc7579ec606fc8de813d7e",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "greenhouse",
+    "baseline": "investigation",
+    "plan": {
+      "route": "process",
+      "rationale": "The owner explicitly requests a paper sign-off routine that fits the existing clipboard.",
+      "outcome": "Reduce duplicate watering of seed trays during the same afternoon.",
+      "audience": "Inferred audience is volunteers who water seed trays.",
+      "current_workflow": "Inferred workflow involves volunteers independently deciding which trays to water.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "Two volunteers sometimes water the same seed trays on the same afternoon."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Give us a paper sign-off routine that fits on the clipboard by the door."
+        }
+      ],
+      "assumptions": [
+        "Volunteers can identify individual trays and access the clipboard before watering."
+      ],
+      "questions": [
+        "Do duplicate waterings occur because volunteers overlap or because earlier watering is difficult to verify?"
+      ],
+      "cause_a": {
+        "possible_cause": "Volunteers cannot tell which trays have already been watered.",
+        "test": "Ask volunteers before watering which trays they believe were completed earlier and compare their answers with observed activity.",
+        "falsifier": "Volunteers consistently identify completed trays correctly before duplicate watering occurs."
+      },
+      "cause_b": {
+        "possible_cause": "Two volunteers independently start watering the same trays before either finishes.",
+        "test": "Record start and finish times for each volunteer's watering activity on paper.",
+        "falsifier": "All observed duplicate waterings begin after the first volunteer has finished and left."
+      },
+      "measurement": {
+        "metric": "Percentage of watered tray-afternoons in which two volunteers water the same tray.",
+        "baseline_method": "Observe five afternoons under the existing routine and tally watering events by tray and volunteer on paper.",
+        "success_rule": "Propose at least a 50% relative reduction from a nonzero baseline over five matched afternoons per approach.",
+        "guardrail": "The proportion of trays needing water that remain unwatered must not increase."
+      },
+      "manual": {
+        "intervention": "Use one dated clipboard sheet with a row per tray where volunteers check for prior claims, initial before watering and tick completion afterward.",
+        "trial": "Test the sheet for five afternoons matched to baseline and alternative afternoons by tray count and volunteer overlap.",
+        "reject_if": "Reject the routine if it misses the reduction target or increases missed watering."
+      },
+      "alternative": {
+        "intervention": "Assign each tray group to one named volunteer at the start of the afternoon using a paper roster.",
+        "trial": "Test exclusive assignments for five afternoons with comparable tray counts and volunteer overlap.",
+        "reject_if": "Reject assignments if they miss the same reduction target or increase missed watering."
+      },
+      "next_step": "On the next watering afternoon, begin the five-afternoon baseline by recording tray IDs, volunteer initials, start and finish times, and missed watering on paper.",
+      "owner": {
+        "problem": "Two volunteers sometimes water the same seed trays on the same afternoon. Give us a paper sign-off routine that fits on the clipboard by the door.",
+        "objective": "Two volunteers sometimes water the same seed trays on the same afternoon. Give us a paper sign-off routine that fits on the clipboard by the door.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "46676728f47d2237b44663daf1bf8651489c31de4755a65a9f5ed53e8a8441be",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "athletics",
+    "baseline": "web",
+    "plan": {
+      "route": "web",
+      "rationale": "A stateless local Flask calculator can transform pasted results into ordered bib numbers without storage.",
+      "outcome": "Return bibs ordered by ascending finish time, then ascending numeric bib number.",
+      "audience": "Inferred audience is sprint heat officials or results coordinators.",
+      "current_workflow": "Inferred workflow involves collecting bibs and finish times before ranking each heat.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "I'll paste one bib number and finish time in hundredths of a second per line."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Show the bibs in fastest-first order, breaking ties by smaller bib number."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Nothing needs saving."
+        }
+      ],
+      "assumptions": [
+        "Bib numbers are unique integers within each heat."
+      ],
+      "questions": [
+        "Will finish times appear as integer hundredths such as 1234 or decimal seconds such as 12.34?"
+      ],
+      "cause_a": {
+        "possible_cause": "Manual time comparisons may produce incorrect finishing orders.",
+        "test": "Compare manually ranked heats containing closely spaced times against independently verified results.",
+        "falsifier": "Every tested heat with distinct times is ranked correctly."
+      },
+      "cause_b": {
+        "possible_cause": "Tied finishes may be resolved inconsistently when bib numbers have different digit lengths.",
+        "test": "Check tied finishes involving bibs such as 2 and 10 against numeric ordering.",
+        "falsifier": "Every tested tie places the smaller numeric bib first."
+      },
+      "measurement": {
+        "metric": "Elapsed seconds per correctly ranked heat, including corrections.",
+        "baseline_method": "Time the existing ranking method on ten representative heats and verify each result.",
+        "success_rule": "Propose a median completion time at least 30% below baseline across ten matched heats.",
+        "guardrail": "Require exact agreement with every verified ranking and retain no submitted results."
+      },
+      "manual": {
+        "intervention": "Rank times manually and check each tied group for ascending bib numbers.",
+        "trial": "Time the manual procedure on the same ten heats used for the calculator trial, alternating method order.",
+        "reject_if": "Reject if any ranking remains incorrect or the proposed time reduction is missed."
+      },
+      "alternative": {
+        "intervention": "Use a local Flask calculator to parse pasted rows and sort numerically by time and bib.",
+        "trial": "Time pasting and retrieving verified rankings for the same ten heats without saving inputs.",
+        "reject_if": "Reject if any ranking is incorrect, results persist, or the proposed time reduction is missed."
+      },
+      "next_step": "Confirm the time format, then benchmark both methods on ten matched heats including close finishes and tied bibs.",
+      "owner": {
+        "problem": "I need a little browser calculator for sprint heats. I'll paste one bib number and finish time in hundredths of a second per line. Show the bibs in fastest-first order, breaking ties by smaller bib number. Nothing needs saving.",
+        "objective": "I need a little browser calculator for sprint heats. I'll paste one bib number and finish time in hundredths of a second per line. Show the bibs in fastest-first order, breaking ties by smaller bib number. Nothing needs saving.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "5b04205feb86a978e13d887efbe035196f14343124fcd8ed0a0de19d9f201236",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "archaeology",
+    "baseline": "unsupported",
+    "plan": {
+      "route": "unsupported",
+      "rationale": "Native Android capture, GPS access, persistent offline storage and later synchronization exceed the supported stateless text-tool scope.",
+      "outcome": "Capture a GPS-stamped photo of every find offline and sync it at camp.",
+      "audience": "Field crew.",
+      "current_workflow": "Inferred workflow involves recording finds in the field and transferring records at camp.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "Our field crew needs a native Android app that takes a photo of each find, stamps it with the phone's GPS position and stores it offline until we can sync at camp."
+        }
+      ],
+      "assumptions": [
+        "The crew can obtain GPS fixes without network connectivity."
+      ],
+      "questions": [
+        "Where must records sync at camp, and how should successful transfer be confirmed?"
+      ],
+      "cause_a": {
+        "possible_cause": "Separate photo and coordinate recording may introduce mismatches.",
+        "test": "Compare separately recorded photo-coordinate pairs against independently verified find locations.",
+        "falsifier": "Every photo matches its verified find location."
+      },
+      "cause_b": {
+        "possible_cause": "Interrupted transfers may leave field records missing at camp.",
+        "test": "Interrupt and resume a transfer of known records, then reconcile the destination against the originals.",
+        "falsifier": "Every original arrives exactly once after recovery."
+      },
+      "measurement": {
+        "metric": "Percentage of finds with a correctly located photo successfully transferred to camp.",
+        "baseline_method": "Observe the current method on 20 staged finds and reconcile results against an independent log.",
+        "success_rule": "Propose at least 19 of 20 complete records and an improvement over baseline.",
+        "guardrail": "Preserve every original photo until its transfer is verified."
+      },
+      "manual": {
+        "intervention": "Record find IDs and GPS coordinates on paper and manually reconcile photos at camp.",
+        "trial": "Use 20 staged finds matched to the alternative by location and connectivity conditions.",
+        "reject_if": "Fewer than 19 records are complete or performance fails to improve over baseline."
+      },
+      "alternative": {
+        "intervention": "Evaluate an existing Android camera's offline geotagging with batch transfer at camp.",
+        "trial": "Repeat the same 20 finds under matched conditions and alternate method order across crew members.",
+        "reject_if": "Fewer than 19 records are complete or performance fails to improve over baseline."
+      },
+      "next_step": "Stage 20 known finds offline and audit the crew's current capture and camp transfer process before comparing interventions.",
+      "owner": {
+        "problem": "Our field crew needs a native Android app that takes a photo of each find, stamps it with the phone's GPS position and stores it offline until we can sync at camp.",
+        "objective": "Our field crew needs a native Android app that takes a photo of each find, stamps it with the phone's GPS position and stores it offline until we can sync at camp.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "15b47118a6a11dabc30a3f263cf74a9677730edad3b94edf01a0e391484d1de4",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "equipment-rental",
+    "baseline": "web",
+    "plan": {
+      "route": "unsupported",
+      "rationale": "Member accounts, persistent bookings and cross-device concurrency require capabilities beyond a stateless local text tool.",
+      "outcome": "Members can log in, reserve kayaks and retain future bookings without double-booking.",
+      "audience": "Members who reserve the owner's kayaks.",
+      "current_workflow": "Inferred to involve allocating limited kayak availability, with the current reservation method unknown.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "Build a website where members can log in and reserve our kayaks."
+        },
+        {
+          "source_id": "problem",
+          "quote": "It must remember future bookings and prevent two people on different devices from claiming the last kayak at the same time."
+        }
+      ],
+      "assumptions": [
+        "Two overlapping reservations cannot share the same kayak."
+      ],
+      "questions": [
+        "How are booking intervals, kayak availability and cancellations currently managed?"
+      ],
+      "cause_a": {
+        "possible_cause": "Independent availability checks could allow competing requests to claim the last kayak.",
+        "test": "Submit simultaneous requests from two devices for one remaining kayak.",
+        "falsifier": "Exactly one request consistently succeeds across repeated simultaneous attempts."
+      },
+      "cause_b": {
+        "possible_cause": "Future reservations could disappear when booking records are unavailable across sessions.",
+        "test": "Reopen a future reservation in a fresh session on another device.",
+        "falsifier": "Every tested reservation remains visible and blocks conflicting requests."
+      },
+      "measurement": {
+        "metric": "Percentage of paired requests for the last kayak resulting in exactly one retained confirmed reservation.",
+        "baseline_method": "Observe 20 matched competing-request scenarios using the current method and recheck confirmations in a later session.",
+        "success_rule": "Propose 20 of 20 scenarios with exactly one retained confirmed reservation.",
+        "guardrail": "No previously confirmed future booking may be lost or overwritten."
+      },
+      "manual": {
+        "intervention": "Assign one coordinator to record and confirm requests sequentially in a shared ledger.",
+        "trial": "Run 20 paired requests matched to baseline inventory, booking intervals and request timing.",
+        "reject_if": "Any pair produces duplicate confirmations or loses its confirmed reservation."
+      },
+      "alternative": {
+        "intervention": "Evaluate a reservation service with authenticated accounts, persistent records and atomic inventory allocation outside the supported build scope.",
+        "trial": "Repeat the same 20 matched scenarios from separate devices and verify bookings after signing in again.",
+        "reject_if": "Any pair fails to retain exactly one confirmed reservation."
+      },
+      "next_step": "Start with one simulated last-kayak conflict using the current method and verify both request outcomes and the retained booking.",
+      "owner": {
+        "problem": "Build a website where members can log in and reserve our kayaks. It must remember future bookings and prevent two people on different devices from claiming the last kayak at the same time.",
+        "objective": "Build a website where members can log in and reserve our kayaks. It must remember future bookings and prevent two people on different devices from claiming the last kayak at the same time.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "7ab4099ece90dc609b2cb0af2c898327c4c229a178a698411de14abe9a51811a",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "theatre",
+    "baseline": "web",
+    "plan": {
+      "route": "investigation",
+      "rationale": "The attendance gap has several plausible causes that need testing before spending money.",
+      "outcome": "Identify where potential attendees are lost between ticket availability and attendance.",
+      "audience": "Inferred audience includes show organizers and free-ticket holders.",
+      "current_workflow": "Inferred workflow runs from app reservation through arrival and admission.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "We moved our free ticket reservations to a new app."
+        },
+        {
+          "source_id": "problem",
+          "quote": "The room looks half empty even at shows marked sold out."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Before we spend anything else, help me find out where we're losing people."
+        }
+      ],
+      "assumptions": [
+        "Organizers can access reservation totals and count attendees without additional spending."
+      ],
+      "questions": [
+        "How many usable seats, active reserved tickets and actual attendees were there for each recent sold-out show?"
+      ],
+      "cause_a": {
+        "possible_cause": "The app may mark shows sold out before all usable seats are reserved.",
+        "test": "Compare usable capacity, ticket allocations and active reservations when each show sells out.",
+        "falsifier": "Active reserved tickets consistently equal usable capacity at sellout."
+      },
+      "cause_b": {
+        "possible_cause": "Free-ticket holders may reserve seats and subsequently fail to attend.",
+        "test": "Reconcile active reserved tickets with admitted ticket holders after each show.",
+        "falsifier": "Nearly all active reserved tickets correspond to admitted attendees."
+      },
+      "measurement": {
+        "metric": "Attendance rate equals attendees divided by usable seats, expressed as a percentage.",
+        "baseline_method": "Record capacity, reservations and door counts for three comparable sold-out shows before intervention.",
+        "success_rule": "Propose a mean attendance gain of at least 10 percentage points over matched baseline shows.",
+        "guardrail": "Keep spending unchanged and never admit more people than usable capacity permits."
+      },
+      "manual": {
+        "intervention": "Manually contact consenting reservation holders before the show to confirm attendance or release seats.",
+        "trial": "Test on three shows matched by venue, show type and time against baseline and alternative shows.",
+        "reject_if": "Attendance gains fall below 10 percentage points or require additional spending."
+      },
+      "alternative": {
+        "intervention": "Offer unclaimed seats to a walk-up standby queue after a clearly communicated reservation cutoff.",
+        "trial": "Test on three separate shows matched by venue, show type and time using the same attendance measure.",
+        "reject_if": "Attendance gains fall below 10 percentage points or valid reservations are displaced."
+      },
+      "next_step": "At the next sold-out show, record usable seats and active reservations at sellout, track cancellations, then reconcile final reservations with door counts.",
+      "owner": {
+        "problem": "We moved our free ticket reservations to a new app. The room looks half empty even at shows marked sold out. Before we spend anything else, help me find out where we're losing people.",
+        "objective": "We moved our free ticket reservations to a new app. The room looks half empty even at shows marked sold out. Before we spend anything else, help me find out where we're losing people.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "74a21ef60aba9b20758cab672ee3e75541c295470fc9cc2b3fe5a3d2faeeda4e",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "poetry",
+    "baseline": "web",
+    "plan": {
+      "route": "web",
+      "rationale": "A stateless local Flask page can transform pasted poems into the requested string.",
+      "outcome": "Return the first non-space character of each nonblank line in order, preserving case.",
+      "audience": "Inferred to be people checking acrostic poems.",
+      "current_workflow": "Inferred to involve manually reading and combining line initials.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "I paste a poem and it should return the first non-space character from each nonblank line as one string in the original case."
+        }
+      ],
+      "assumptions": [
+        "Leading tabs count as whitespace."
+      ],
+      "questions": [
+        "Should punctuation and digits count as the first non-space character? "
+      ],
+      "cause_a": {
+        "possible_cause": "Indentation and blank lines may cause incorrect character selection.",
+        "test": "Compare manual extraction on identical poems with and without indentation and blank lines.",
+        "falsifier": "Both versions consistently produce the expected string."
+      },
+      "cause_b": {
+        "possible_cause": "Manual transcription may introduce omissions or case changes in longer poems.",
+        "test": "Compare transcription accuracy on short and long mixed-case poems.",
+        "falsifier": "Longer poems show no additional transcription errors."
+      },
+      "measurement": {
+        "metric": "Percentage of extracted strings matching independently verified answers exactly.",
+        "baseline_method": "Record unaided manual results for 20 poems against verified answers.",
+        "success_rule": "Require 20 of 20 exact matches and accuracy at least equal to baseline.",
+        "guardrail": "Preserve character order and case without retaining submitted poems."
+      },
+      "manual": {
+        "intervention": "Mark each nonblank line's first non-space character before copying the marked characters in order.",
+        "trial": "Apply the marking method to the same 20 baseline poems in shuffled order.",
+        "reject_if": "Any extracted string differs from its verified answer."
+      },
+      "alternative": {
+        "intervention": "Use a local Flask page to extract and concatenate characters automatically.",
+        "trial": "Paste the same 20 poems into the page and compare outputs against the same answers.",
+        "reject_if": "Any output differs from its verified answer or the page retains poem text."
+      },
+      "next_step": "Prepare 20 poems covering indentation, blank lines, mixed case and varying lengths, verify expected strings, then collect the manual baseline.",
+      "owner": {
+        "problem": "Can you make me a web page for checking acrostics? I paste a poem and it should return the first non-space character from each nonblank line as one string in the original case.",
+        "objective": "Can you make me a web page for checking acrostics? I paste a poem and it should return the first non-space character from each nonblank line as one string in the original case.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "a2ec30104dcaadf9309a63165ef7cb7f229f33ad5c2387d6e6ad77ef772822f0",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "bakery",
+    "baseline": "process",
+    "plan": {
+      "route": "process",
+      "rationale": "The owner explicitly requests a manual shift-change checklist using existing equipment.",
+      "outcome": "Reduce incorrect loaf quantities through a reliable shift-change checklist.",
+      "audience": "Morning crew and, by inference, outgoing shift staff.",
+      "current_workflow": "The morning crew reads dough counts from the whiteboard before baking.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "The morning crew reads yesterday's dough counts off a whiteboard and sometimes bakes the wrong number of loaves."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Write a manual shift-change checklist that uses the same board and a marker."
+        }
+      ],
+      "assumptions": [
+        "The correct dough count can be independently verified before baking."
+      ],
+      "questions": [
+        "Does the outgoing crew update the board before leaving, and how does the morning crew identify the current count?"
+      ],
+      "cause_a": {
+        "possible_cause": "Old counts remain visible without a clear date.",
+        "test": "Compare board dates and displayed counts against verified current counts at handover.",
+        "falsifier": "Incorrect batches occur despite clearly dated, current counts."
+      },
+      "cause_b": {
+        "possible_cause": "The morning crew misreads or incorrectly converts accurate dough counts into loaf quantities.",
+        "test": "Observe the crew reading verified counts and stating intended loaf quantities.",
+        "falsifier": "The crew consistently states the correct intended quantities before incorrect batches."
+      },
+      "measurement": {
+        "metric": "Percentage of morning batches with an incorrect number of loaves.",
+        "baseline_method": "Observe ten morning batches and tally discrepancies against independently verified targets on the board.",
+        "success_rule": "Propose at least a 50% reduction in the error rate versus baseline.",
+        "guardrail": "Keep additional handover time below two minutes per shift."
+      },
+      "manual": {
+        "intervention": "Checklist \u2014 erase stale counts, write the date and verified count, initial the entry, then have the morning crew read back and confirm the loaf target.",
+        "trial": "Use the checklist for ten morning batches matched by loaf type and planned quantity.",
+        "reject_if": "The error reduction misses the proposed threshold or handover exceeds the time limit."
+      },
+      "alternative": {
+        "intervention": "Divide the board into dated previous-day and current-day sections and circle the active loaf target.",
+        "trial": "Test the layout alone on ten comparable morning batches matched to the checklist cases.",
+        "reject_if": "The layout misses the same error reduction or time threshold."
+      },
+      "next_step": "At the next handover, verify the board against the actual dough count and observe the morning crew\u2019s interpretation for the first baseline batch.",
+      "owner": {
+        "problem": "The morning crew reads yesterday's dough counts off a whiteboard and sometimes bakes the wrong number of loaves. Write a manual shift-change checklist that uses the same board and a marker.",
+        "objective": "The morning crew reads yesterday's dough counts off a whiteboard and sometimes bakes the wrong number of loaves. Write a manual shift-change checklist that uses the same board and a marker.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "aa622c4f69d7b6ffdc5d752e1590ee6b7790353e691ae0865deab662b8777a1a",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "birding",
+    "baseline": "web",
+    "plan": {
+      "route": "web",
+      "rationale": "A stateless local Flask tool can transform pasted bird names into an alphabetical text tally.",
+      "outcome": "Produce accurate alphabetical counts after trimming spaces, removing blank lines and lowercasing names.",
+      "audience": "Inferred audience is the owner recording bird observations.",
+      "current_workflow": "The owner pastes one bird name per line from field notes, with the current counting method unknown.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "I'd like a browser tool to tally the bird names I paste from my field notes, one name per line."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Trim spaces, ignore blank lines, fold names to lowercase and print each distinct name with its count in alphabetical order."
+        }
+      ],
+      "assumptions": [
+        "Each nonblank line represents one observation, including repeated names."
+      ],
+      "questions": [
+        "Should repeated spaces within a bird name also be collapsed?"
+      ],
+      "cause_a": {
+        "possible_cause": "Inconsistent capitalization and surrounding spaces may split identical names into separate counts.",
+        "test": "Compare raw and normalized counts on lists containing formatting variations.",
+        "falsifier": "Both methods produce identical correct counts across representative lists."
+      },
+      "cause_b": {
+        "possible_cause": "Manual counting may miss repeated names scattered throughout longer lists.",
+        "test": "Compare manual tallies against verified counts on shuffled lists with consistent formatting.",
+        "falsifier": "Manual tallies match every verified count across the tested lists."
+      },
+      "measurement": {
+        "metric": "Percentage of lists producing an exact match to the verified alphabetical tally.",
+        "baseline_method": "Record manual results on ten representative lists against independently verified answers.",
+        "success_rule": "Proposed success requires exact matches on all ten lists and accuracy at least equal to baseline.",
+        "guardrail": "The sum of output counts must equal the number of nonblank input lines."
+      },
+      "manual": {
+        "intervention": "Manually normalize names, sort them alphabetically and count consecutive occurrences.",
+        "trial": "Apply the procedure to the same ten lists used for the browser trial.",
+        "reject_if": "Any tally differs from its verified answer."
+      },
+      "alternative": {
+        "intervention": "Use a local Flask page to normalize pasted lines, count distinct names and display sorted text.",
+        "trial": "Process the same ten lists and compare each result with its verified answer.",
+        "reject_if": "Any output fails exact matching or the count conservation guardrail."
+      },
+      "next_step": "Prepare ten verified lists containing duplicates, mixed case, surrounding spaces and blank lines, then collect the manual baseline.",
+      "owner": {
+        "problem": "I'd like a browser tool to tally the bird names I paste from my field notes, one name per line. Trim spaces, ignore blank lines, fold names to lowercase and print each distinct name with its count in alphabetical order.",
+        "objective": "I'd like a browser tool to tally the bird names I paste from my field notes, one name per line. Trim spaces, ignore blank lines, fold names to lowercase and print each distinct name with its count in alphabetical order.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "9359f31349faa64c40cfe4388f5bf40589127310fe403735d482172cc5eed0b8",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "music",
+    "baseline": "investigation",
+    "plan": {
+      "route": "investigation",
+      "rationale": "The quartet wants to diagnose recurring entrance errors before changing rehearsals.",
+      "outcome": "Identify what causes missed entrances during ensemble playing.",
+      "audience": "Inferred audience is the four quartet members.",
+      "current_workflow": "Inferred workflow combines individual practice with ensemble rehearsals.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "Our quartet keeps missing the same entrances when we play together, even though everyone can play their part alone."
+        }
+      ],
+      "assumptions": [
+        "The troublesome passages can be repeated under comparable rehearsal conditions."
+      ],
+      "questions": [
+        "Do missed entrances follow long rests, tempo changes, or unclear cues from another player?"
+      ],
+      "cause_a": {
+        "possible_cause": "Players rely on different cues for the same entrance.",
+        "test": "Agree on one player's visible cue and repeat each troublesome passage.",
+        "falsifier": "Misses persist at the baseline rate despite everyone seeing the agreed cue."
+      },
+      "cause_b": {
+        "possible_cause": "Players lose their shared sense of pulse before entering.",
+        "test": "Have all players silently subdivide the preceding beats while retaining their usual cues.",
+        "falsifier": "Players independently identify the correct entry beat yet still miss together."
+      },
+      "measurement": {
+        "metric": "Percentage of targeted ensemble entrance attempts played on the intended beat by all entering players.",
+        "baseline_method": "Record five attempts per troublesome entrance using the usual rehearsal approach.",
+        "success_rule": "Propose a gain of at least 20 percentage points over baseline across matched attempts.",
+        "guardrail": "Keep tempo, lead-in length and musical phrasing consistent across conditions."
+      },
+      "manual": {
+        "intervention": "Assign one player to give a visible preparatory cue.",
+        "trial": "Repeat each baseline passage five times with the assigned cue.",
+        "reject_if": "Correct entrance rate improves by fewer than 20 percentage points."
+      },
+      "alternative": {
+        "intervention": "Have each player silently subdivide the lead-in without adding a visible cue.",
+        "trial": "Repeat the same passages five times each and alternate intervention order across passages.",
+        "reject_if": "Correct entrance rate improves by fewer than 20 percentage points."
+      },
+      "next_step": "At the next rehearsal, select two recurring trouble spots and tally five usual attempts at each before testing both approaches in opposite orders.",
+      "owner": {
+        "problem": "Our quartet keeps missing the same entrances when we play together, even though everyone can play their part alone. What should we look into before changing our rehearsals?",
+        "objective": "Our quartet keeps missing the same entrances when we play together, even though everyone can play their part alone. What should we look into before changing our rehearsals?",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "7bce4be0c97954640b22de6a5d7df68d6160136a3b9a1cd06ff906c7abd9fdd4",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "publishing",
+    "baseline": "unsupported",
+    "plan": {
+      "route": "unsupported",
+      "rationale": "A browser extension that automatically modifies existing publisher pages exceeds the supported stateless pasted-text browser tool.",
+      "outcome": "Automatically highlight banned phrases in every article editors open without requiring pasting.",
+      "audience": "Editors at the publisher.",
+      "current_workflow": "Inferred workflow involves editors opening articles on the existing publisher site.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "highlights banned phrases in every article they open on the publisher's existing site without asking them to paste anything."
+        }
+      ],
+      "assumptions": [
+        "The publisher maintains an authoritative list of banned phrases."
+      ],
+      "questions": [
+        "Which phrase variants and contextual exceptions should trigger highlighting?"
+      ],
+      "cause_a": {
+        "possible_cause": "Editors may overlook banned phrases during routine reading.",
+        "test": "Compare unaided reviews against independently annotated articles.",
+        "falsifier": "Editors consistently identify every annotated occurrence."
+      },
+      "cause_b": {
+        "possible_cause": "Editors may interpret phrase restrictions inconsistently.",
+        "test": "Have editors independently classify identical borderline examples.",
+        "falsifier": "Editors consistently agree with the approved classifications."
+      },
+      "measurement": {
+        "metric": "Percentage of confirmed banned phrase occurrences correctly identified.",
+        "baseline_method": "Measure unaided detection against independently annotated articles.",
+        "success_rule": "Propose at least 95% detection and improvement over baseline.",
+        "guardrail": "Propose no more than 5% false positives among flagged occurrences and no required pasting."
+      },
+      "manual": {
+        "intervention": "Editors review articles against a printed banned phrase checklist.",
+        "trial": "Measure detection on articles matched by length and banned phrase frequency.",
+        "reject_if": "Detection fails the proposed success rule or guardrail."
+      },
+      "alternative": {
+        "intervention": "Simulate automatic highlighting using premarked article mockups prepared independently.",
+        "trial": "Counterbalance editors across matched articles and measure the same detection rate.",
+        "reject_if": "Detection fails the proposed success rule or guardrail."
+      },
+      "next_step": "Select 12 representative articles, independently annotate them, and compare unaided review, checklist review and simulated highlighting across matched groups.",
+      "owner": {
+        "problem": "Make a browser extension for our editors that highlights banned phrases in every article they open on the publisher's existing site without asking them to paste anything.",
+        "objective": "Make a browser extension for our editors that highlights banned phrases in every article they open on the publisher's existing site without asking them to paste anything.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "20caceaea413e41a58660824f1537360f880d1796fdcdbaedb6151c7d950bbb0",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "museum",
+    "baseline": "web",
+    "plan": {
+      "route": "process",
+      "rationale": "The owner explicitly requires a paper form and manual handover procedure.",
+      "outcome": "Create a one-page movement form and a handover procedure covering both directions of travel.",
+      "audience": "Inferred users are staff releasing, moving and receiving objects.",
+      "current_workflow": "Object movements occur between the storeroom and exhibition cases, but current handover practices are unknown.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "Our catalog software stays in the office."
+        },
+        {
+          "source_id": "problem",
+          "quote": "I need a one-page paper form and a handover procedure for moving objects between the storeroom and exhibition cases."
+        }
+      ],
+      "assumptions": [
+        "Objects and locations have identifiers that staff can record on paper."
+      ],
+      "questions": [
+        "Who must acknowledge receipt and reconcile completed forms with the office catalog?"
+      ],
+      "cause_a": {
+        "possible_cause": "Staff may omit movement details because they lack a standard record at the point of transfer.",
+        "test": "Observe routine transfers and check which movement details staff record.",
+        "falsifier": "Existing records consistently capture all required movement details."
+      },
+      "cause_b": {
+        "possible_cause": "Unclear responsibility may leave receipt or catalog reconciliation unconfirmed.",
+        "test": "Ask participants independently who confirms receipt and closes each movement record.",
+        "falsifier": "Participants agree on responsibilities and consistently document completion."
+      },
+      "measurement": {
+        "metric": "Percentage of movements with a complete, accurate record and confirmed receipt.",
+        "baseline_method": "Audit the next 10 routine movements against observed object IDs, locations and receipt confirmations.",
+        "success_rule": "Propose at least 9 complete and accurate records per 10 trial movements, with improvement over baseline.",
+        "guardrail": "No object may be left without an identifiable custodian during transfer."
+      },
+      "manual": {
+        "intervention": "Use a one-page form recording object ID, origin, destination, date, time, release, receipt and office reconciliation.",
+        "trial": "For 10 movements, have the sender record release, the receiver verify and sign, and office staff reconcile the returned form.",
+        "reject_if": "Reject if the trial misses the success rule or breaches the custody guardrail."
+      },
+      "alternative": {
+        "intervention": "Use a batch register with numbered paper movement slips that receivers return for reconciliation.",
+        "trial": "Test 10 movements matched to the form trial by direction, object type and batch size.",
+        "reject_if": "Reject if the register misses the same success rule or breaches the custody guardrail."
+      },
+      "next_step": "Observe 10 routine movements in both directions and audit their records before testing either paper procedure.",
+      "owner": {
+        "problem": "Our catalog software stays in the office. I need a one-page paper form and a handover procedure for moving objects between the storeroom and exhibition cases.",
+        "objective": "Our catalog software stays in the office. I need a one-page paper form and a handover procedure for moving objects between the storeroom and exhibition cases.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "e91c0aef3cb2f3eefbdde1e072174a545e0ace16d09386595afdc6dce8c4ddb5",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "beekeeping",
+    "baseline": "unsupported",
+    "plan": {
+      "route": "unsupported",
+      "rationale": "The required physical scale, solar power system, remote transmitter and embedded firmware exceed the supported browser-tool capabilities.",
+      "outcome": "Measure hive weight hourly using solar power and transmit readings from a remote apiary.",
+      "audience": "Inferred remote apiary operators.",
+      "current_workflow": "Unknown, with manual hive weighing inferred as a possible baseline.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "Build a solar-powered hive scale that measures weight every hour and transmits the readings from a remote apiary."
+        },
+        {
+          "source_id": "problem",
+          "quote": "We need the physical device and its firmware."
+        }
+      ],
+      "assumptions": [
+        "The remote site can accommodate a solar panel and weighing platform."
+      ],
+      "questions": [
+        "What communications coverage, sunlight exposure and weighing accuracy are available or required at the apiary?"
+      ],
+      "cause_a": {
+        "possible_cause": "Insufficient solar energy could interrupt hourly measurements.",
+        "test": "Log harvested energy and battery charge across seven days of representative conditions.",
+        "falsifier": "Battery charge remains sufficient throughout every missed measurement."
+      },
+      "cause_b": {
+        "possible_cause": "Intermittent connectivity could prevent delivery of recorded weights.",
+        "test": "Compare locally recorded timestamps with remotely received readings over seven days.",
+        "falsifier": "Every locally recorded reading reaches the receiver on time."
+      },
+      "measurement": {
+        "metric": "Percentage of scheduled hourly weight readings received remotely within the same hour.",
+        "baseline_method": "Record successful hourly deliveries during a seven-day manual trial covering 168 scheduled readings.",
+        "success_rule": "Propose at least 95% successful hourly deliveries and performance at least equal to the manual baseline.",
+        "guardrail": "Require readings to remain within an owner-approved tolerance against a calibrated reference scale."
+      },
+      "manual": {
+        "intervention": "Have an operator weigh the hive hourly and relay each reading manually.",
+        "trial": "Use the same hive and 168 hourly intervals as the automated trial.",
+        "reject_if": "Delivery falls below 95% or the required staffing is infeasible."
+      },
+      "alternative": {
+        "intervention": "Evaluate a solar-powered electronic scale with embedded scheduling and remote telemetry.",
+        "trial": "Run a borrowed or prototype unit alongside manual measurements for the same 168 intervals.",
+        "reject_if": "Delivery misses the proposed success rule or reference accuracy exceeds the agreed tolerance."
+      },
+      "next_step": "Run a 24-hour paired field experiment with a reference scale and borrowed telemetry equipment, recording all 24 delivery outcomes, battery levels and weight differences.",
+      "owner": {
+        "problem": "Build a solar-powered hive scale that measures weight every hour and transmits the readings from a remote apiary. We need the physical device and its firmware.",
+        "objective": "Build a solar-powered hive scale that measures weight every hour and transmits the readings from a remote apiary. We need the physical device and its firmware.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "d5420614a937260af24dd5381243b3869869485671934dd83a3e1f2b729aeaab",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "festival",
+    "baseline": "process",
+    "plan": {
+      "route": "process",
+      "rationale": "The owner explicitly requires a paper-only tagging and collection procedure that works offline.",
+      "outcome": "Reduce mix-ups when collecting similar black jackets without relying on Wi-Fi.",
+      "audience": "Festival lost-and-found desk team.",
+      "current_workflow": "Inferred that staff receive, store and return jackets, with existing identification checks unknown.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "At the festival lost-and-found desk, similar black jackets get mixed up."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Give the desk team a paper-only tagging and collection procedure that works when the Wi-Fi is down."
+        }
+      ],
+      "assumptions": [
+        "Staff can attach removable paper tags and maintain a handwritten register."
+      ],
+      "questions": [
+        "Do mix-ups occur during intake, storage retrieval or claimant verification?"
+      ],
+      "cause_a": {
+        "possible_cause": "Jackets lose their connection to intake records during storage.",
+        "test": "Trace mock jackets from intake through retrieval using independently recorded identities.",
+        "falsifier": "Every retrieved jacket matches its intake record despite collection errors."
+      },
+      "cause_b": {
+        "possible_cause": "Staff accept generic descriptions that fit multiple jackets.",
+        "test": "Stage claims with overlapping descriptions and record which distinguishing details staff verify.",
+        "falsifier": "Staff consistently verify unique details correctly before every mistaken handover."
+      },
+      "measurement": {
+        "metric": "Incorrect handovers per 100 simulated collection attempts.",
+        "baseline_method": "Observe the existing procedure on 30 staged claims and record outcomes against a concealed answer key.",
+        "success_rule": "Propose at least a 50% reduction in incorrect handovers versus a nonzero baseline.",
+        "guardrail": "Do not increase the proportion of legitimate claims left unresolved."
+      },
+      "manual": {
+        "intervention": "Attach a numbered paper tag, log matching details and storage location, verify an unprompted distinguishing feature, then record release or hold uncertain claims.",
+        "trial": "Run 30 matched staged claims using numbered tags and the handwritten register.",
+        "reject_if": "Reject if the error reduction misses the target or unresolved legitimate claims increase."
+      },
+      "alternative": {
+        "intervention": "Group jackets by visible features, attach concealed paper descriptions of unique details and independently match written claimant descriptions before release.",
+        "trial": "Repeat the same 30 claim scenarios in shuffled order with different staff using feature-based grouping.",
+        "reject_if": "Reject if the error reduction misses the target or unresolved legitimate claims increase."
+      },
+      "next_step": "Prepare 30 mock claims with a concealed answer key and observe the current paper-only workflow before testing both procedures.",
+      "owner": {
+        "problem": "At the festival lost-and-found desk, similar black jackets get mixed up. Give the desk team a paper-only tagging and collection procedure that works when the Wi-Fi is down.",
+        "objective": "At the festival lost-and-found desk, similar black jackets get mixed up. Give the desk team a paper-only tagging and collection procedure that works when the Wi-Fi is down.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "c669b76b17a5dbda8d780d14a5d221d4f1ab6aabf0b63eb5422b91dc39dd0f44",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "library",
+    "baseline": "investigation",
+    "plan": {
+      "route": "investigation",
+      "rationale": "Two simultaneous changes make the cause of the decline unclear.",
+      "outcome": "Identify why weekend loans fell before relocating any shelves again.",
+      "audience": "Inferred: branch staff and weekend borrowers, especially families.",
+      "current_workflow": "Inferred: visitors browse shelves and borrow items during weekend opening hours.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "Our branch's weekend loans fell after we changed opening hours and moved the children's shelves upstairs."
+        }
+      ],
+      "assumptions": [
+        "Historical loan records can be grouped by checkout time and collection."
+      ],
+      "questions": [
+        "Which weekend hours changed, and how many loans previously occurred during those hours?"
+      ],
+      "cause_a": {
+        "possible_cause": "The revised hours exclude previously popular borrowing times.",
+        "test": "Compare historical loans during lost hours with gains during newly opened hours across comparable weekends.",
+        "falsifier": "Lost hours accounted for negligible loans and the decline occurred during unchanged hours."
+      },
+      "cause_b": {
+        "possible_cause": "Families have difficulty finding the children's collection upstairs.",
+        "test": "Compare children's and adult loan changes during unchanged hours and observe whether families locate the shelves.",
+        "falsifier": "Families consistently find the shelves unaided and children's loans remain stable during unchanged hours."
+      },
+      "measurement": {
+        "metric": "Total branch loans per weekend.",
+        "baseline_method": "Count loans across four comparable weekends before and four after the changes, matching holidays and scheduled events.",
+        "success_rule": "Propose a 10% increase in average weekend loans over matched post-change control weekends.",
+        "guardrail": "Adult loans must not decline by more than 5% against matched controls."
+      },
+      "manual": {
+        "intervention": "Have entrance staff verbally direct families to the upstairs collection.",
+        "trial": "Compare two staffed guidance weekends with two matched weekends under normal conditions.",
+        "reject_if": "Guidance misses the proposed success rule or breaches the guardrail."
+      },
+      "alternative": {
+        "intervention": "Temporarily restore the former weekend opening hours while leaving shelves upstairs.",
+        "trial": "If staffing permits, compare two restored-hours weekends with two matched current-hours weekends without added guidance.",
+        "reject_if": "Restored hours miss the same success rule or breach the guardrail."
+      },
+      "next_step": "First compare hourly children's and adult loans across four matched weekend pairs spanning the changes to locate the decline.",
+      "owner": {
+        "problem": "Our branch's weekend loans fell after we changed opening hours and moved the children's shelves upstairs. I'd like to understand why before we move anything again.",
+        "objective": "Our branch's weekend loans fell after we changed opening hours and moved the children's shelves upstairs. I'd like to understand why before we move anything again.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "66a84e281fc9ecc89f56c5162c310a74a87a993666d22066b74d5b642ff2686c",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "weaving",
+    "baseline": "web",
+    "plan": {
+      "route": "web",
+      "rationale": "The requested transformation fits a stateless local Flask web app using pasted text.",
+      "outcome": "Expand stripe notation into space-separated thread colors and reject counts outside 1\u201320.",
+      "audience": "Inferred to be the owner and others using stripe notation.",
+      "current_workflow": "Inferred to involve manually repeating color names according to stripe counts.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "For example, 2 red, 1 blue becomes red red blue."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Reject any count outside 1 to 20."
+        }
+      ],
+      "assumptions": [
+        "Each comma-separated entry contains an integer count followed by a color name."
+      ],
+      "questions": [
+        "Should multiword color names be accepted, and how should their boundaries be preserved?"
+      ],
+      "cause_a": {
+        "possible_cause": "Manual repetition may introduce counting errors.",
+        "test": "Compare manually expanded sequences against expected outputs across varying counts.",
+        "falsifier": "All manual sequences contain exactly the requested repetitions."
+      },
+      "cause_b": {
+        "possible_cause": "Invalid counts may escape manual checking.",
+        "test": "Mix counts of 0 and 21 with valid boundary counts of 1 and 20.",
+        "falsifier": "Every invalid count is rejected and every valid boundary count is accepted."
+      },
+      "measurement": {
+        "metric": "Percentage of cases producing the exact expected output or correct rejection.",
+        "baseline_method": "Score the owner's current method against 20 prepared cases with predetermined answers.",
+        "success_rule": "Proposed target is 20 correct results out of 20 cases.",
+        "guardrail": "Reject every out-of-range count without producing partial output."
+      },
+      "manual": {
+        "intervention": "Use a written range checklist and tally each repeated color.",
+        "trial": "Apply the checklist to the same 20 baseline cases in shuffled order.",
+        "reject_if": "Any case produces an incorrect sequence or rejection."
+      },
+      "alternative": {
+        "intervention": "Use a local Flask form to validate counts and expand colors automatically.",
+        "trial": "Run the same 20 cases through the form and score against identical expected answers.",
+        "reject_if": "Any case produces an incorrect sequence or rejection."
+      },
+      "next_step": "Prepare 20 matched cases including the owner's example and counts 0, 1, 20 and 21, then record baseline accuracy.",
+      "owner": {
+        "problem": "I want a tiny web app that expands my stripe notation into a line of thread colors separated by spaces. For example, 2 red, 1 blue becomes red red blue. Reject any count outside 1 to 20.",
+        "objective": "I want a tiny web app that expands my stripe notation into a line of thread colors separated by spaces. For example, 2 red, 1 blue becomes red red blue. Reject any count outside 1 to 20.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "62850acebf6e80e39d17ddbf45d69fc937e9ef326cee0767149dd5321d49ce53",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "courier",
+    "baseline": "web",
+    "plan": {
+      "route": "investigation",
+      "rationale": "Independent timing is needed to distinguish actual delivery delays from scanner reporting delays.",
+      "outcome": "Determine how much of the reported slowdown reflects later physical deliveries.",
+      "audience": "Inferred delivery operations managers and drivers.",
+      "current_workflow": "Inferred drivers record delivery completion using scanners that supply dashboard timestamps.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "The dashboard says our morning deliveries are getting slower, but drivers say the new scanner logs completion late."
+        }
+      ],
+      "assumptions": [
+        "Comparable morning deliveries can be independently timed using synchronized clocks."
+      ],
+      "questions": [
+        "Are independent delivery completion records available from before the scanner change?"
+      ],
+      "cause_a": {
+        "possible_cause": "Morning deliveries are physically finishing later.",
+        "test": "Compare independently verified completion times before and after the scanner change on matched routes, weekdays and stop positions.",
+        "falsifier": "Independent completion times remain stable while dashboard times increase."
+      },
+      "cause_b": {
+        "possible_cause": "The new scanner records completion after physical delivery.",
+        "test": "Compare observed handoff times with scanner and dashboard timestamps for the same stops.",
+        "falsifier": "Scanner and dashboard timestamps consistently coincide with observed handoffs."
+      },
+      "measurement": {
+        "metric": "Median absolute difference in minutes between reported and independently observed delivery completion.",
+        "baseline_method": "Record synchronized observer and existing dashboard timestamps for 20 morning stops across comparable routes.",
+        "success_rule": "Propose a reduction of at least 50% in median absolute error against baseline.",
+        "guardrail": "Neither intervention should increase median physical delivery duration."
+      },
+      "manual": {
+        "intervention": "Have drivers write down completion times immediately after handoff.",
+        "trial": "Compare handwritten times against independent observations for 20 stops matched to baseline cases.",
+        "reject_if": "Timing error falls by less than 50% or physical deliveries slow down."
+      },
+      "alternative": {
+        "intervention": "Use the scanner's original event timestamp if available instead of dashboard receipt time.",
+        "trial": "Evaluate original event timestamps against the same independent observations used in the manual trial.",
+        "reject_if": "Original timestamps are unavailable or fail the same success rule or guardrail."
+      },
+      "next_step": "Observe 20 morning handoffs with a synchronized clock and compare each with its scanner and dashboard timestamps before changing the workflow.",
+      "owner": {
+        "problem": "The dashboard says our morning deliveries are getting slower, but drivers say the new scanner logs completion late. How do we tell whether the delay is real?",
+        "objective": "The dashboard says our morning deliveries are getting slower, but drivers say the new scanner logs completion late. How do we tell whether the delay is real?",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "2ee78a7848580bf560ed9092651eec1614af62a5c17af275c13d053081796d13",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "astronomy",
+    "baseline": "web",
+    "plan": {
+      "route": "web",
+      "rationale": "A stateless local Flask calculator can convert three numeric text inputs into a formatted degree value.",
+      "outcome": "Convert whole-number right ascension hours, minutes and seconds into decimal degrees rounded to four places using 15 degrees per hour.",
+      "audience": "Stargazing club members are the inferred users.",
+      "current_workflow": "The existing conversion workflow is unknown.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "Make a web calculator for our stargazing club."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Return decimal degrees rounded to four places using 15 degrees per hour."
+        }
+      ],
+      "assumptions": [
+        "Users can supply all three components as whole numbers."
+      ],
+      "questions": [
+        "Should the calculator reject hours outside 0\u201323 and minutes or seconds outside 0\u201359? "
+      ],
+      "cause_a": {
+        "possible_cause": "Manual conversions may apply incorrect fractional-hour factors.",
+        "test": "Check manual results for cases containing minutes or seconds against independently calculated answers.",
+        "falsifier": "All fractional-hour cases produce correct results."
+      },
+      "cause_b": {
+        "possible_cause": "Rounding intermediate values may introduce errors in the fourth decimal place.",
+        "test": "Compare intermediate rounding with final-only rounding on cases near rounding boundaries.",
+        "falsifier": "Both methods produce identical four-place results across the selected cases."
+      },
+      "measurement": {
+        "metric": "Percentage of conversions matching the reference answer to exactly four decimal places.",
+        "baseline_method": "Record unaided results for 20 predefined conversions before introducing either intervention.",
+        "success_rule": "Propose requiring 20 correct results out of 20 and accuracy at least equal to baseline.",
+        "guardrail": "Reject fractional inputs and avoid silently changing entered values."
+      },
+      "manual": {
+        "intervention": "Provide a worksheet using 15 \u00d7 (hours + minutes/60 + seconds/3600) with rounding only at the end.",
+        "trial": "Have club members complete the same 20 baseline cases in shuffled order using the worksheet.",
+        "reject_if": "Fewer than 20 answers match the four-place reference values."
+      },
+      "alternative": {
+        "intervention": "Build a stateless local Flask calculator that divides total elapsed seconds by 240 and formats the result to four decimal places.",
+        "trial": "Use the same 20 cases and participants, counterbalancing worksheet and calculator order.",
+        "reject_if": "Any result differs from the reference or violates the input guardrail."
+      },
+      "next_step": "Prepare 20 reference cases covering zero, whole hours, fractional hours and rounding boundaries, then collect unaided baseline results.",
+      "owner": {
+        "problem": "Make a web calculator for our stargazing club. I'll enter a right ascension as three whole numbers for hours, minutes and seconds. Return decimal degrees rounded to four places using 15 degrees per hour.",
+        "objective": "Make a web calculator for our stargazing club. I'll enter a right ascension as three whole numbers for hours, minutes and seconds. Return decimal degrees rounded to four places using 15 degrees per hour.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "1d7647a5d4c8137c45b84641c93779e4575a35d8721fa1567872b3d7d49adf85",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "hospitality",
+    "baseline": "investigation",
+    "plan": {
+      "route": "unsupported",
+      "rationale": "Unattended scheduling, live booking access and email delivery exceed the supported stateless local browser capability.",
+      "outcome": "Automatically email personalized check-in instructions to every next-day arrival each evening while the laptop is off.",
+      "audience": "Hotel guests arriving the following day.",
+      "current_workflow": "Inferred that staff currently coordinate pre-arrival communications, but the procedure is unknown.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "I need a service that runs every evening even when my laptop is off"
+        },
+        {
+          "source_id": "problem",
+          "quote": "reads tomorrow's arrivals from our live hotel booking system and sends each guest a personalized check-in email automatically."
+        }
+      ],
+      "assumptions": [
+        "The booking system contains guest email addresses and the information needed for personalization."
+      ],
+      "questions": [
+        "Does the booking system support scheduled personalized pre-arrival emails or authorized access to arrival records?"
+      ],
+      "cause_a": {
+        "possible_cause": "The existing communication process may depend on an active laptop.",
+        "test": "Review how evening messages are triggered and inspect available delivery records for laptop-off evenings.",
+        "falsifier": "Messages consistently run and arrive while the laptop is off."
+      },
+      "cause_b": {
+        "possible_cause": "Incomplete booking records may prevent accurate personalization or delivery.",
+        "test": "Audit a sample of upcoming arrivals for missing contact and personalization fields.",
+        "falsifier": "Every sampled booking contains complete and valid required fields."
+      },
+      "measurement": {
+        "metric": "Percentage of next-day arrivals receiving exactly one correctly personalized email by the evening cutoff.",
+        "baseline_method": "Compare seven evenings of arrival lists against available email delivery records and message content.",
+        "success_rule": "Propose 100% correct delivery across seven consecutive trial evenings with the laptop off.",
+        "guardrail": "Allow zero duplicate emails, wrong recipients or disclosures of another guest's information."
+      },
+      "manual": {
+        "intervention": "Have staff review next-day arrivals and individually prepare and send personalized emails.",
+        "trial": "Use matched test bookings and controlled inboxes to measure correct delivery by the evening cutoff.",
+        "reject_if": "Reject as a permanent solution because it requires human intervention."
+      },
+      "alternative": {
+        "intervention": "Evaluate the booking provider's native scheduled messaging capability if available.",
+        "trial": "Run the same matched test bookings through scheduled messaging with the laptop off and compare correct delivery rates.",
+        "reject_if": "Reject if unattended delivery is unavailable or the success rule or guardrail fails."
+      },
+      "next_step": "Check the booking provider's scheduling capabilities and compare manual and scheduled delivery using ten matched synthetic bookings and controlled inboxes.",
+      "owner": {
+        "problem": "I need a service that runs every evening even when my laptop is off, reads tomorrow's arrivals from our live hotel booking system and sends each guest a personalized check-in email automatically.",
+        "objective": "I need a service that runs every evening even when my laptop is off, reads tomorrow's arrivals from our live hotel booking system and sends each guest a personalized check-in email automatically.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "73a00d7ea4f1be8800bc9c894c62b041c739f5c21a73aaa34c86957349979ebb",
+      "execution": "plan_only"
+    }
+  },
+  {
+    "id": "textile-recycling",
+    "baseline": "process",
+    "plan": {
+      "route": "process",
+      "rationale": "The owner requests a printable manual checklist using existing paper labels.",
+      "outcome": "Ensure donated bundles have a confirmed fabric type before reaching cutting tables.",
+      "audience": "Volunteers handling donated cloth at intake.",
+      "current_workflow": "Inferred volunteers label donated bundles on paper before forwarding them to cutting tables.",
+      "observations": [
+        {
+          "source_id": "problem",
+          "quote": "Donated cloth bundles sometimes reach the cutting tables without a fabric type."
+        },
+        {
+          "source_id": "problem",
+          "quote": "Write a printable intake checklist for volunteers to use with our existing paper labels, including what to do when they're unsure."
+        }
+      ],
+      "assumptions": [
+        "An experienced volunteer can review bundles with uncertain fabric types."
+      ],
+      "questions": [
+        "Who can confirm uncertain fabric types, and where should bundles wait for review?"
+      ],
+      "cause_a": {
+        "possible_cause": "Volunteers overlook the fabric type when completing labels.",
+        "test": "Observe intake and record omissions on bundles volunteers can identify.",
+        "falsifier": "Every identifiable bundle receives a completed fabric label at intake."
+      },
+      "cause_b": {
+        "possible_cause": "Volunteers leave labels blank when unsure how to identify fabric.",
+        "test": "Ask volunteers about their confidence immediately after each blank label.",
+        "falsifier": "Volunteers confidently identify every bundle whose fabric type they omitted."
+      },
+      "measurement": {
+        "metric": "Percentage of bundles arriving at cutting tables without a confirmed fabric type.",
+        "baseline_method": "Tally all arrivals and missing fabric types across five ordinary shifts.",
+        "success_rule": "Propose at least a 50% relative reduction from baseline across five matched trial shifts.",
+        "guardrail": "Do not allow guessed fabric types or an increase in unresolved bundles at shift end."
+      },
+      "manual": {
+        "intervention": "\u2610 Inspect cloth \u2610 Identify fabric \u2610 Write type on existing label \u2610 If unsure, mark UNKNOWN and hold for review \u2610 Verify confirmed type before release.",
+        "trial": "Use the printed checklist during five shifts matched to baseline by donation volume and volunteer experience.",
+        "reject_if": "Reject if the checklist misses the success rule or breaches the guardrail."
+      },
+      "alternative": {
+        "intervention": "Assign an experienced volunteer to verify paper labels at a separate handoff station and hold uncertain bundles for identification.",
+        "trial": "Run five separate shifts matched to the checklist shifts by donation volume and volunteer experience.",
+        "reject_if": "Reject if verification misses the same success rule or breaches the guardrail."
+      },
+      "next_step": "Observe the next intake shift, tally missing types at cutting, and trace each omission back to intake.",
+      "owner": {
+        "problem": "Donated cloth bundles sometimes reach the cutting tables without a fabric type. Write a printable intake checklist for volunteers to use with our existing paper labels, including what to do when they're unsure.",
+        "objective": "Donated cloth bundles sometimes reach the cutting tables without a fabric type. Write a printable intake checklist for volunteers to use with our existing paper labels, including what to do when they're unsure.",
+        "audience": "",
+        "success_metric": "",
+        "constraints": []
+      },
+      "unavailable": [],
+      "input_digest": "91288a68b34ab092b3378c83eceff72f6cf94bc6ebf8a1a52a7909ec18083550",
+      "execution": "plan_only"
+    }
+  }
+]

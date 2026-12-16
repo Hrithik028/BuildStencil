@@ -1,0 +1,271 @@
+{
+  "archaeology": {
+    "sources": [
+      {
+        "source_id": "problem",
+        "quote": "takes a photo of each find, stamps it with the phone's GPS position and stores it offline until we can sync at camp.",
+        "limitation": "The owner specifies the desired workflow but provides no evidence about current failures, GPS accuracy, device capabilities, synchronization destination or acceptable loss rate.",
+        "relevance": "direct"
+      }
+    ],
+    "objections": [
+      "The unsupported route is consistent with the stated stateless text-tool scope. The manual workaround cannot satisfy the native Android requirement.",
+      "Neither proposed cause is established. GPS unavailability, stale coordinates, incorrect device settings or insufficient storage could also produce incomplete records.",
+      "Offline GPS availability remains unverified. The proposal does not define acceptable location accuracy, fix age or behavior when a fix is unavailable.",
+      "The proposed 19-of-20 threshold permits one missing find despite the owner's requirement to capture each find. Requiring improvement also makes success impossible against a perfect baseline.",
+      "The existing camera's offline geotagging, persistent storage and transfer behavior remain unverified. The required stamp format is unspecified.",
+      "The current workflow is inferred. No authorization is supplied for field photography, location collection, device access, crew participation or transfer to a destination. Camera and location permission handling is unspecified."
+    ],
+    "checks": [
+      {
+        "scenario": "Using an authorized test device with network connectivity disabled and valid GPS fixes, capture 20 staged finds at independently documented locations. Restart the device before reconnecting.",
+        "expected": "All 20 original photos remain accessible after restart, each associated with the correct find and a capture-time position within the owner's agreed accuracy and freshness limits. No record is marked transferred."
+      },
+      {
+        "scenario": "Attempt capture offline with location permission denied, then with only a stale position available.",
+        "expected": "In both cases, zero records are marked successfully GPS-stamped. The crew sees an explicit location warning and can identify any retained incomplete photo for recovery."
+      },
+      {
+        "scenario": "Interrupt a test transfer after 10 of 20 records reach the destination, before the final acknowledgement. Restart the device and have another crew member resume synchronization.",
+        "expected": "The destination contains exactly 20 distinct records matching the original photos and coordinates, with zero missing or duplicate records. Every original remains available until its transfer is verified."
+      },
+      {
+        "scenario": "Reconcile a trial containing 19 complete records and one missing photo against the independent log of 20 finds.",
+        "expected": "Report 95% completeness and identify the missing find. The trial fails the stated every-find requirement unless the owner explicitly accepts a lower threshold."
+      }
+    ],
+    "next_questions": [
+      "Where must records sync at camp, and what constitutes verified receipt?",
+      "Must GPS coordinates appear visibly on the photo, in its metadata or in a linked record?",
+      "What location accuracy and fix age are acceptable, and what should happen when GPS is unavailable?",
+      "Which devices and Android versions are in use, and what is the crew's current recording process? Who can authorize the staged trial and location-data handling? "
+    ],
+    "proceed": false
+  },
+  "astronomy": {
+    "sources": [
+      {
+        "source_id": "problem",
+        "quote": "I'll enter a right ascension as three whole numbers for hours, minutes and seconds.",
+        "limitation": "The owner specifies whole-number components but leaves valid ranges, leading zeros and treatment of 24:00:00 unspecified.",
+        "relevance": "direct"
+      }
+    ],
+    "objections": [
+      "The proposed conversion is mathematically correct. Dividing total seconds by 240 implements 15 degrees per hour.",
+      "The owner requests a web calculator. A worksheet alone cannot satisfy that requirement.",
+      "Neither manual conversion errors nor premature rounding are established causes. Transcription errors and inconsistent output formatting are competing explanations.",
+      "The proposed 20-case threshold and baseline comparison are reviewer-defined measures. No baseline results or owner-approved success threshold are available.",
+      "Repeating the same cases may introduce learning effects despite counterbalancing the interventions.",
+      "The owner has not authorized participant recruitment, collection of individual results or external deployment. The proposed participant trial must await permission."
+    ],
+    "checks": [
+      {
+        "scenario": "Enter hours 0, minutes 0, seconds 0.",
+        "expected": "Display 0.0000 degrees, preserving all four decimal places."
+      },
+      {
+        "scenario": "Enter hours 12, minutes 30, seconds 45.",
+        "expected": "Display 187.6875 degrees."
+      },
+      {
+        "scenario": "Enter hours 0, minutes 0, seconds 1, then change seconds to 2.",
+        "expected": "Display 0.0042 degrees followed by 0.0083 degrees, rounding only the final result."
+      },
+      {
+        "scenario": "Enter hours 23, minutes 59, seconds 59.",
+        "expected": "Display 359.9958 degrees."
+      },
+      {
+        "scenario": "Enter hours 1, minutes 2.5, seconds 3, then repeat with minutes blank.",
+        "expected": "Reject each submission with a visible validation message and no conversion result. Do not truncate the fraction or substitute zero."
+      },
+      {
+        "scenario": "Under the proposed strict range policy, separately submit 24:00:00, 00:60:00 and 00:00:60.",
+        "expected": "Reject all three submissions with a visible error identifying the out-of-range component. This expectation requires owner confirmation."
+      }
+    ],
+    "next_questions": [
+      "Should hours be restricted to 0\u201323 and minutes and seconds to 0\u201359, or should 24:00:00 be accepted and normalized?",
+      "Does the owner authorize a club-member comparison trial and collection of baseline results, or should verification use synthetic test cases only?"
+    ],
+    "proceed": false
+  },
+  "birding": {
+    "sources": [
+      {
+        "source_id": "problem",
+        "quote": "Trim spaces, ignore blank lines, fold names to lowercase and print each distinct name with its count in alphabetical order.",
+        "limitation": "The owner provides no sample data, output delimiter, internal whitespace rule, or alphabetical sorting convention for accented names.",
+        "relevance": "direct"
+      }
+    ],
+    "objections": [
+      "The proposed browser tool directly addresses the stated objective. No explicit contradiction prevents a local trial using synthetic data.",
+      "Manual counting errors and inconsistent formatting are plausible explanations, but the owner reports neither an existing counting method nor observed errors.",
+      "The manual procedure can provide a comparison baseline but cannot independently satisfy the browser-tool requirement.",
+      "The ten-list threshold and manual baseline are proposed evaluation choices. The owner has not specified either requirement.",
+      "Count conservation alone cannot detect incorrect grouping or alphabetical ordering. Independently verified expected outputs are necessary.",
+      "Flask introduces a local server dependency that the owner has not requested. A browser-only implementation could perform the same transformation without a server explicitly installed by the user or a network connection to a backend. No permission to deploy publicly, transmit field notes externally, or retain observations is established."
+    ],
+    "checks": [
+      {
+        "scenario": "Paste \"  Robin  \\nSPARROW\\n\\nrobin\\n  sparrow \\nRobin\". Represent expected output as ordered name-count pairs because the display delimiter is unspecified.",
+        "expected": "Exactly [[\"robin\",3],[\"sparrow\",2]] in that order. The counts sum to 5."
+      },
+      {
+        "scenario": "Paste \"  \\r\\n\\t\\r\\n\\n  \" using the proposed assumption that whitespace-only lines are blank.",
+        "expected": "Zero tally entries, total count 0, and no error or empty-name entry."
+      },
+      {
+        "scenario": "Paste \"Wren\\r\\nBlackbird\\r\\nWREN\\r\\n  blue tit  \\r\\nblackbird\\r\\n\".",
+        "expected": "Exactly [[\"blackbird\",2],[\"blue tit\",1],[\"wren\",2]] in that order, with no carriage-return characters in names."
+      },
+      {
+        "scenario": "Paste \"Blue  Tit\\nBlue Tit\\n blue tit \" under the provisional rule that trimming affects only surrounding whitespace.",
+        "expected": "Exactly [[\"blue  tit\",1],[\"blue tit\",2]] using ascending code-point ordering. Confirm the internal-space rule before treating this as a definitive acceptance test."
+      },
+      {
+        "scenario": "Tally \"Robin\\nRobin\", replace the input with \"Wren\", then restart the local application and submit \"Wren\" again.",
+        "expected": "The first result is [[\"robin\",2]]. Both subsequent results are exactly [[\"wren\",1]]. No previous counts carry over."
+      }
+    ],
+    "next_questions": [
+      "Should repeated spaces within a bird name be preserved or collapsed?",
+      "Should accented bird names follow a particular language's alphabetical ordering?",
+      "Should the tool open directly in a browser without requiring a local server?"
+    ],
+    "proceed": true
+  },
+  "hospitality": {
+    "sources": [
+      {
+        "source_id": "problem",
+        "quote": "runs every evening even when my laptop is off",
+        "limitation": "Establishes the unattended scheduling requirement but provides no evidence of provider capabilities, available guest data, existing workflow or access permissions.",
+        "relevance": "direct"
+      }
+    ],
+    "objections": [
+      "The proposed local browser limitation is consistent with the unattended requirement, but the passage does not establish which hosting or integration options are available.",
+      "Laptop dependency and incomplete guest records are unverified hypotheses. Missing scheduling support, integration restrictions or email delivery failures could independently explain the problem.",
+      "Manual sending cannot satisfy the automation requirement, although it could provide a comparison baseline.",
+      "The seven-evening success threshold and ten-booking sample lack owner confirmation. The evening cutoff, hotel time zone and definition of successful delivery remain unspecified.",
+      "Permission to access live bookings, inspect historical messages, configure scheduled messaging and send test or guest emails has not been established.",
+      "The proposal does not define handling for cancellations, changed arrivals, duplicate bookings, shared addresses or interrupted delivery."
+    ],
+    "checks": [
+      {
+        "scenario": "In an authorized sandbox, schedule an evening run with the laptop off. Include one arrival today, one tomorrow and one the following day according to the hotel's configured time zone.",
+        "expected": "Exactly one correctly personalized message reaches tomorrow's controlled inbox by the agreed cutoff. The other two inboxes receive zero messages."
+      },
+      {
+        "scenario": "Cancel one synthetic booking and move another to a later date before the scheduled run. Retain a third valid next-day booking.",
+        "expected": "Only the retained booking generates a message. Neither changed booking generates an email."
+      },
+      {
+        "scenario": "Interrupt the service immediately after the email provider accepts the first of two eligible messages, then restart and repeat the scheduled run.",
+        "expected": "Each controlled inbox receives exactly one correctly personalized message. The restart produces zero duplicates and no eligible booking is silently skipped."
+      },
+      {
+        "scenario": "Provide one synthetic booking with a missing email address and another with a valid address and a guest name containing an apostrophe and accented characters.",
+        "expected": "The missing address produces zero sends and a visible exception. The valid inbox receives exactly one message with the guest's name preserved and no other guest's information."
+      }
+    ],
+    "next_questions": [
+      "Which booking provider and subscription are in use, and does the provider support native scheduled messaging or an authorized integration?",
+      "Who can authorize sandbox testing, booking data access and email sending, and which controlled inboxes are approved?",
+      "What hotel time zone, evening cutoff, personalization fields and delivery confirmation criteria should apply?",
+      "Should messages be sent once per guest or once per booking, particularly when guests share an email address?"
+    ],
+    "proceed": false
+  },
+  "museum": {
+    "sources": [
+      {
+        "source_id": "problem",
+        "quote": "Our catalog software stays in the office.",
+        "limitation": "The owner requests a one-page paper form and handover procedure but provides no existing workflow, identification conventions, custody rules, reconciliation responsibilities or trial permissions.",
+        "relevance": "direct"
+      }
+    ],
+    "objections": [
+      "The proposed paper workflow addresses the stated need, but neither incomplete records nor unclear responsibilities is established as an existing problem.",
+      "Existing procedures, ambiguous location labels or delayed catalog updates could also explain record discrepancies.",
+      "The proposed form omits explicit identification and acknowledgment of the person carrying an object between release and receipt, potentially conflicting with continuous custody.",
+      "The proposed success rule makes improvement impossible if all 10 baseline records are complete and accurate. The owner has not endorsed the threshold or defined acceptable errors.",
+      "The batch register introduces additional paperwork whose compatibility with the one-page requirement remains uncertain.",
+      "Permission to observe movements, inspect records, conduct live trials and update the catalog has not been established. The request supports drafting the materials only."
+    ],
+    "checks": [
+      {
+        "scenario": "Print the form on one sheet and simulate a storeroom-to-case movement followed by a return movement using separate forms.",
+        "expected": "Each form fits on one printed page, has legible handwritten entries, identifies the object and distinct origin and destination, and records release, transit custody, receipt and office reconciliation without requiring catalog access outside the office."
+      },
+      {
+        "scenario": "The receiver finds an object identifier that differs by one character from the identifier on the form.",
+        "expected": "Receipt remains unconfirmed, the discrepancy is documented, the current custodian remains identifiable and the movement cannot be marked reconciled until the discrepancy is resolved."
+      },
+      {
+        "scenario": "A shift ends after release but before receipt, and a replacement staff member takes custody while the office is closed.",
+        "expected": "The paper record identifies both custodians and the transfer time. The incoming staff member can determine the object, intended destination and outstanding actions. Receipt and reconciliation remain pending until separately completed."
+      },
+      {
+        "scenario": "All 10 baseline movements and all 10 trial movements have complete, accurate records with confirmed receipt.",
+        "expected": "Both rates equal 100%. The proposed improvement condition fails despite perfect trial performance, demonstrating that the acceptance rule needs revision."
+      }
+    ],
+    "next_questions": [
+      "Who is authorized to release, transport and receive objects, and who reconciles movements in the office catalog?",
+      "What object and location identifiers, existing forms and exception procedures must the design accommodate?",
+      "May staff observe routine movements and inspect records or conduct a live trial, and what approvals are required?",
+      "What errors are unacceptable, and should maintaining a perfect baseline count as success?"
+    ],
+    "proceed": false
+  },
+  "poetry": {
+    "sources": [
+      {
+        "source_id": "problem",
+        "quote": "the first non-space character from each nonblank line as one string in the original case",
+        "limitation": "Defines the extraction behavior but does not specify whitespace conventions, deployment, storage, or evaluation methods.",
+        "relevance": "direct"
+      }
+    ],
+    "objections": [
+      "The proposed web page matches the requested outcome. The manual baseline and marking intervention introduce an unnecessary prerequisite to testing it.",
+      "The presumed manual workflow, transcription errors and effects of poem length are unverified hypotheses. Incorrect whitespace handling or line splitting could independently explain extraction errors.",
+      "The literal requirement includes punctuation and digits. Filtering them would contradict the request.",
+      "The 20-poem threshold is proposed rather than owner-specified. Perfect accuracy already guarantees performance at least equal to any baseline measured on the same scale.",
+      "Reusing poems across manual trials may introduce familiarity effects.",
+      "Local Flask processing does not itself guarantee that submitted text is never retained. Logging and persistence require verification. No permission is established for external deployment, collecting participant data or transmitting poems to third parties."
+    ],
+    "checks": [
+      {
+        "scenario": "Paste \"  Apple\\n\\n   banana\\n Cherry\\n\".",
+        "expected": "Return exactly \"AbC\"."
+      },
+      {
+        "scenario": "Paste \"\\tAlpha\\r\\n  \\t\\r\\n  beta\\r\\nZebra\" using the proposed tab-as-whitespace convention.",
+        "expected": "Return exactly \"AbZ\"."
+      },
+      {
+        "scenario": "Paste \"  !Hello\\n 7 days\\n?Why\\n\u00e9lan\".",
+        "expected": "Return exactly \"!7?\u00e9\"."
+      },
+      {
+        "scenario": "Paste \"   \\n\\t\\n\\n\" after a previous successful extraction.",
+        "expected": "Return the empty string and clear the previous result."
+      },
+      {
+        "scenario": "Submit \"Alpha\\nbeta\", restart the local application, and open a fresh browser session. Then submit \"Cat\\ndog\".",
+        "expected": "The fresh page contains no previous poem or result. The second submission returns exactly \"Cd\". Application logs and persistent storage contain neither submitted poem."
+      }
+    ],
+    "next_questions": [
+      "Should tabs, nonbreaking spaces and other Unicode whitespace be skipped along with ordinary spaces?",
+      "Should the page operate entirely in the browser, or is a locally running Flask server acceptable?"
+    ],
+    "proceed": true
+  }
+}

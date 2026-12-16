@@ -1,0 +1,25 @@
+{
+  "profile": "studio",
+  "kind": "web",
+  "problem": "Build a single-session browser desk for a pottery workshop with two seats and an ordered waiting list. Use a Flask API and in-memory state. A local volunteer needs to check people in by short code without double-counting anyone. This is an offline rehearsal, no accounts or persistence after shutdown.",
+  "audience": "One volunteer entering arrivals at a shared laptop",
+  "success_metric": "Correct seat and waitlist assignments and no duplicate admissions.",
+  "constraints": ["Use only the prepared Flask runtime. No external services. Clear state on restart."],
+  "evidence": [
+    "Synthetic rehearsal. An arrival was counted twice because the desk volunteer forgot to check a handwritten roster before assigning a seat.",
+    "Synthetic rehearsal. A second volunteer lost track of the waiting order. Test a direct check-in with a visible receipt against a live seat map with a waiting list."
+  ],
+  "contract": {
+    "interface": "Serve index.html on GET /. GET /queue returns JSON {seated:[], waiting:[]} with ordered arrays of uppercase codes. POST /join accepts JSON {code:string}. Strip and uppercase ASCII letters, allow 1-8 letters only. Return 400 for invalid, 409 for duplicates, 201 for new codes and JSON {status:'seated' or 'waiting', code:normalized}. First two codes sit, all others wait. Browser has #code input, #join button and visible #receipt with lowercase status and uppercase code for a successful POST. Show both lists and meaningful duplicate and invalid errors. Use a single Flask process, thread-safe mutation, no debug or reload.",
+    "checks": [
+      {"id":"arrival","method":"POST","path":"/join","body_json":"{\"code\":\"amy\"}","status":201,"json_equals":"{\"code\":\"AMY\",\"status\":\"seated\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"repeat","method":"POST","path":"/join","body_json":"{\"code\":\" AMY \"}","status":409,"json_equals":"","body_contains":[],"json_nonempty":[]},
+      {"id":"invalid","method":"POST","path":"/join","body_json":"{\"code\":\"123\"}","status":400,"json_equals":"","body_contains":[],"json_nonempty":[]},
+      {"id":"second","method":"POST","path":"/join","body_json":"{\"code\":\"zin\"}","status":201,"json_equals":"{\"status\":\"seated\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"waiting","method":"POST","path":"/join","body_json":"{\"code\":\"kim\"}","status":201,"json_equals":"{\"status\":\"waiting\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"summary","method":"GET","path":"/queue","body_json":"","status":200,"json_equals":"{\"seated\":[\"AMY\",\"ZIN\"],\"waiting\":[\"KIM\"]}","body_contains":[],"json_nonempty":[]}
+    ],
+    "journey": [["fill","code","Jo"],["click","join"],["expect","receipt","waiting"]]
+  },
+  "budget": {"max_agent_calls": 24, "max_parallel_agents": 4, "max_iterations": 4}
+}

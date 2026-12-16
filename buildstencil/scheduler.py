@@ -142,8 +142,10 @@ class Scheduler:
             status = {"schedule": "active", "pause": "paused", "cancel": "stopped",
                       "resume": "active", "withdraw": current}[kind]
             if kind == "schedule":
-                limits = json.loads(mission["brief"])["limits"]
-                reserve = body.get("review_reserve", min(2, limits["max_agent_calls"]))
+                brief = json.loads(mission["brief"])
+                limits = brief["limits"]
+                reserve = body.get("review_reserve", 0 if brief.get("profile") == "discovery"
+                                   else min(2, limits["max_agent_calls"]))
                 downloads = body.get("max_downloads", 32)
                 disk = body.get("max_disk_bytes", 104857600)
                 if any(type(n) is not int or not 0 <= n <= 2**40 for n in (reserve, downloads, disk)):
@@ -231,7 +233,7 @@ class Scheduler:
                                 AND (s.next_at<=? OR EXISTS (
                                     SELECT 1 FROM mission_events e WHERE e.mission_id=m.id
                                     AND e.revision>s.last_seen AND (e.operation IN ('feedback','advance')
-                                        OR (json_extract(m.brief,'$.profile')='adaptive'
+                                        OR (json_extract(m.brief,'$.profile') IN ('adaptive','studio')
                                             AND e.operation LIKE 'trial/%'
                                             AND json_extract(e.response,'$.result.source')='observed'
                                             AND json_extract(e.response,'$.result.decision')!='unknown'))

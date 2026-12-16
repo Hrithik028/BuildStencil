@@ -160,7 +160,8 @@ def investigate(problem, sources, *, agent=None, now=None, previous=None, cap=32
         raise ValueError("State one problem")
     now = _time(time.time() if now is None else now)
     evidence = _corpus(sources, now, cap)
-    fingerprints = {row["id"]: digest({k: v for k, v in row.items() if k != "retrieved_at"})
+    fingerprints = {row["id"]: digest({k: v for k, v in row.items() if k != "retrieved_at"
+                                      and not (k == "observed_at" and row["id"].startswith("ref-"))})
                     for row in evidence}
     key = digest([problem, fingerprints, cap, agent is not None])
     previous = previous or {}

@@ -25,7 +25,7 @@ MISSION_POST = re.compile(
     r"/missions(?:/([a-f0-9]{32})/(feedback|advance|actions|experiments(?:/[a-zA-Z0-9_-]{1,100}/(?:lock|trials))?))?"
 )
 MISSION_GET = re.compile(
-    r"/missions/([a-f0-9]{32})(?:/(timeline(?:\?after=([0-9]{1,18}))?|hypotheses|report|strategy|deliverable|evaluation"
+    r"/missions/([a-f0-9]{32})(?:/(timeline(?:\?after=([0-9]{1,18}))?|hypotheses|report|strategy|deliverable|evaluation|discovery"
     r"|experiments/[a-zA-Z0-9_-]{1,100}/results|releases/[a-zA-Z0-9_-]{1,80}/artifact))?"
 )
 MAX_MISSION_BYTES = 128 * 1024
@@ -329,7 +329,7 @@ class JobHandler(BaseHTTPRequestHandler):
             return store.timeline(mid, after=int(after or 0))
         if operation == "hypotheses":
             return latest_research(store, mid)
-        if operation in ("strategy", "deliverable", "evaluation"):
+        if operation in ("strategy", "deliverable", "evaluation", "discovery"):
             from buildstencil.experiments import latest_output
             return latest_output(store, mid, operation)
         if operation == "report":

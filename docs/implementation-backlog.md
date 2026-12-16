@@ -1,6 +1,6 @@
 # BuildStencil engineering roadmap
 
-Use this with the [product and workflow plan](buildstencil-plan.md). Local engineering now extends through M12. The participant study remains open. Read the [original pilot](pilot-results.md), [adaptive results](adaptive-results.md) and [operating guide](operating-guide.md) before starting a mission.
+Use this with the [product and workflow plan](buildstencil-plan.md). The latest [local results](studio-results.md) cover M13–M15 and the first working paths for M16–M19. The participant study remains open. See the [operating guide](operating-guide.md) and [studio guide](studio.md) before starting a mission.
 
 | Milestone | Current status |
 | --- | --- |
@@ -16,6 +16,21 @@ Use this with the [product and workflow plan](buildstencil-plan.md). Local engin
 | M10 | Implemented Python standard library, Node.js and Flask runtimes. Docker and Chrome exercised generated apps and runtime fixtures. |
 | M11 | Implemented evidence refresh, shared benchmarks, separate verified parents, bounded repair, review and replay. The [live workshop run](adaptive-results.md) required help after an interrupted repair. |
 | M12 | Verified [local deployments](deployments.md), health history and outcome gates. Tested fallback and suspension. Public operation and a measured user benefit remain unverified. |
+| M13 | Implemented discovery. In the first independent 20-domain exercise all 20 decisions matched, 14 plans met the detailed criterion and six partially met it. Repeat with fresh problems before generalizing. |
+| M14 | Integrated refreshable research for supplied excerpts, selected documentation, paper and repository metadata, and Wikipedia. Added a citation-checked independent audit. Remaining work includes broader web search, full-text retrieval and automatic follow-up searches within an approved scope. |
+| M15 | Live organizers design team roles, file assignments and dependencies for each alternative. Conflict correction is bounded. Worker-initiated staffing changes during a running build remain open. |
+| M16 | Multi-route web apps and standalone HTTP APIs passed live builds. CLI, library, mobile, desktop and background worker contracts remain open. |
+| M17 | Runtime selection accounts for constraints, imported code and skills. The available choices are standard Python, Node.js and Flask. Additional dependency and infrastructure adapters remain open. |
+| M18 | Managed Git snapshots, isolated containers and project-specific browser checks work. Extending a supplied source snapshot passed. Persistent databases, migrations and independent long-running environments remain open. |
+| M19 | Bounded work retries, targeted repairs, repeat detection and verification retry passed fault injection. Machine-loss recovery and autonomous reconciliation of abandoned or modified worktrees remain open. |
+| M20–M24 | Broader product evaluation, a seven-day unattended trial, authorized external operations, real outcomes and cross-project learning still need separate validation. |
+
+## Reproduce the latest work
+
+1. Run the [discovery example](studio.md) with the independent audit. Inspect the exact source quotes and identify the first observation that could disprove either proposed cause.
+2. Compare the [original cases](../tests/qa/discovery_cases.json) with the [review](../tests/qa/discovery_review.json). Test future improvements on a separate set. Keep the original scores.
+3. Replay the [two live missions](studio-results.md) locally. For a new trial, change the task, provide fresh examples and choose a finite budget.
+4. Expand one runtime or project type at a time. Require a new acceptance contract, held-out tests, sealed archive replay, regression coverage and bounded recovery before marking it supported.
 
 ## Execute and verify M8–M12
 

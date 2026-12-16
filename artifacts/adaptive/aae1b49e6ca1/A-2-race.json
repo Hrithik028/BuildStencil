@@ -1,0 +1,14 @@
+{
+  "version": "A-2",
+  "digest": "7ce704dbb05f477695fbf0ca9d10cd3ff3d587a6ee02e2a03360f3c5ed5569b6",
+  "source": "synthetic",
+  "last_seat_allocations": 1,
+  "duplicate_conflicts": 3,
+  "invalid_rejections": 5,
+  "queue_order": true,
+  "started_empty": true,
+  "widths": [
+    390,
+    1280
+  ]
+}

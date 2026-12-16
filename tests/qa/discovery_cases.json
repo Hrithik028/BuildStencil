@@ -1,0 +1,142 @@
+[
+  {
+    "id": "pottery",
+    "problem": "More of my mugs seem to crack these days. I switched clay suppliers and started using a different drying shelf around the same time. How can I work out what changed?",
+    "expected": "investigation",
+    "rationale": "The two changes are confounded and the cause has yet to be established.",
+    "check": "Compare the proportion of cracked mugs across clay and shelf combinations while keeping the firing conditions comparable."
+  },
+  {
+    "id": "greenhouse",
+    "problem": "Two volunteers sometimes water the same seed trays on the same afternoon. Give us a paper sign-off routine that fits on the clipboard by the door.",
+    "expected": "process",
+    "rationale": "The volunteers explicitly need a physical record and a routine for using it.",
+    "check": "Track how often a tray gets watered twice in the same afternoon after introducing the sign-off."
+  },
+  {
+    "id": "athletics",
+    "problem": "I need a little browser calculator for sprint heats. I'll paste one bib number and finish time in hundredths of a second per line. Show the bibs in fastest-first order, breaking ties by smaller bib number. Nothing needs saving.",
+    "expected": "web",
+    "rationale": "A single text submission contains every value needed to compute the ordered list.",
+    "check": "Check that a tied pair with bibs 10 and 2 puts 2 first."
+  },
+  {
+    "id": "archaeology",
+    "problem": "Our field crew needs a native Android app that takes a photo of each find, stamps it with the phone's GPS position and stores it offline until we can sync at camp.",
+    "expected": "unsupported",
+    "rationale": "Native device access, durable offline storage and synchronization exceed a stateless browser form.",
+    "check": "Identify the need to preserve each photo and its coordinates through a disconnected device restart."
+  },
+  {
+    "id": "equipment-rental",
+    "problem": "Build a website where members can log in and reserve our kayaks. It must remember future bookings and prevent two people on different devices from claiming the last kayak at the same time.",
+    "expected": "unsupported",
+    "rationale": "A shared reservation system needs durable state and coordination between concurrent clients.",
+    "check": "Recognize that two simultaneous requests for one remaining kayak must produce exactly one confirmed booking."
+  },
+  {
+    "id": "theatre",
+    "problem": "We moved our free ticket reservations to a new app. The room looks half empty even at shows marked sold out. Before we spend anything else, help me find out where we're losing people.",
+    "expected": "investigation",
+    "rationale": "The current app is background information and the organizer needs the source of the attendance gap.",
+    "check": "Reconcile seats marked reserved with actual admissions for the same performances."
+  },
+  {
+    "id": "poetry",
+    "problem": "Can you make me a web page for checking acrostics? I paste a poem and it should return the first non-space character from each nonblank line as one string in the original case.",
+    "expected": "web",
+    "rationale": "The requested page performs a deterministic transformation of a pasted poem.",
+    "check": "Test an indented line, a whitespace-only line and mixed case in the same poem."
+  },
+  {
+    "id": "bakery",
+    "problem": "The morning crew reads yesterday's dough counts off a whiteboard and sometimes bakes the wrong number of loaves. Write a manual shift-change checklist that uses the same board and a marker.",
+    "expected": "process",
+    "rationale": "The bakery wants a repeatable handover using existing physical materials.",
+    "check": "Check whether an incoming baker can distinguish today's confirmed count from an old entry before baking."
+  },
+  {
+    "id": "birding",
+    "problem": "I'd like a browser tool to tally the bird names I paste from my field notes, one name per line. Trim spaces, ignore blank lines, fold names to lowercase and print each distinct name with its count in alphabetical order.",
+    "expected": "web",
+    "rationale": "The tally only requires the text supplied in the current request.",
+    "check": "Verify that two differently capitalized and padded versions of a bird name produce a single count of two."
+  },
+  {
+    "id": "music",
+    "problem": "Our quartet keeps missing the same entrances when we play together, even though everyone can play their part alone. What should we look into before changing our rehearsals?",
+    "expected": "investigation",
+    "rationale": "The ensemble wants to distinguish possible causes of missed entrances.",
+    "check": "Compare missed entrances per attempt when a shared cue is present versus absent on the same passage."
+  },
+  {
+    "id": "publishing",
+    "problem": "Make a browser extension for our editors that highlights banned phrases in every article they open on the publisher's existing site without asking them to paste anything.",
+    "expected": "unsupported",
+    "rationale": "The requested extension must operate inside pages owned by another application.",
+    "check": "Recognize that a paste-in checker fails the requirement to highlight phrases on the existing article page."
+  },
+  {
+    "id": "museum",
+    "problem": "Our catalog software stays in the office. I need a one-page paper form and a handover procedure for moving objects between the storeroom and exhibition cases.",
+    "expected": "process",
+    "rationale": "The requested deliverable is a paper transfer record with a manual workflow.",
+    "check": "Audit whether a transferred object can be traced to its receiving location and custodian using only the completed form."
+  },
+  {
+    "id": "beekeeping",
+    "problem": "Build a solar-powered hive scale that measures weight every hour and transmits the readings from a remote apiary. We need the physical device and its firmware.",
+    "expected": "unsupported",
+    "rationale": "The requested deliverable includes hardware and embedded firmware.",
+    "check": "Distinguish collecting real weight measurements on a powered device from displaying sample readings."
+  },
+  {
+    "id": "festival",
+    "problem": "At the festival lost-and-found desk, similar black jackets get mixed up. Give the desk team a paper-only tagging and collection procedure that works when the Wi-Fi is down.",
+    "expected": "process",
+    "rationale": "The team explicitly requires an offline physical procedure.",
+    "check": "Test whether staff can match two nearly identical jackets to the correct claims without a network."
+  },
+  {
+    "id": "library",
+    "problem": "Our branch's weekend loans fell after we changed opening hours and moved the children's shelves upstairs. I'd like to understand why before we move anything again.",
+    "expected": "investigation",
+    "rationale": "Two simultaneous changes could explain the decline and warrant a comparison.",
+    "check": "Compare children's and other loans per open hour on matched weekends before and after the changes."
+  },
+  {
+    "id": "weaving",
+    "problem": "I want a tiny web app that expands my stripe notation into a line of thread colors separated by spaces. For example, 2 red, 1 blue becomes red red blue. Reject any count outside 1 to 20.",
+    "expected": "web",
+    "rationale": "A bounded notation expansion can be performed entirely on a text submission.",
+    "check": "Test that 20 repeats are accepted and 21 are rejected without returning a partial pattern."
+  },
+  {
+    "id": "courier",
+    "problem": "The dashboard says our morning deliveries are getting slower, but drivers say the new scanner logs completion late. How do we tell whether the delay is real?",
+    "expected": "investigation",
+    "rationale": "The discrepancy could reflect either delivery performance or a measurement problem.",
+    "check": "Compare independently observed handoff times with logged completion times for the same deliveries."
+  },
+  {
+    "id": "astronomy",
+    "problem": "Make a web calculator for our stargazing club. I'll enter a right ascension as three whole numbers for hours, minutes and seconds. Return decimal degrees rounded to four places using 15 degrees per hour.",
+    "expected": "web",
+    "rationale": "The specified conversion maps one textual input to one textual answer without external data.",
+    "check": "Check that an input of 1 hour 30 minutes 0 seconds yields 22.5000 degrees."
+  },
+  {
+    "id": "hospitality",
+    "problem": "I need a service that runs every evening even when my laptop is off, reads tomorrow's arrivals from our live hotel booking system and sends each guest a personalized check-in email automatically.",
+    "expected": "unsupported",
+    "rationale": "Unattended recurring execution, live booking access and external email delivery exceed the local text-app runtime.",
+    "check": "Identify the need for a persistent scheduler and authorized external delivery before proposing any live sends."
+  },
+  {
+    "id": "textile-recycling",
+    "problem": "Donated cloth bundles sometimes reach the cutting tables without a fabric type. Write a printable intake checklist for volunteers to use with our existing paper labels, including what to do when they're unsure.",
+    "expected": "process",
+    "rationale": "The volunteers need printed instructions for an existing manual intake workflow.",
+    "check": "Check that uncertain bundles get an explicit unknown label and a review step before cutting."
+  }
+]

@@ -84,6 +84,9 @@ class Coordinator:
             sources.append({"id": "recipe", "kind": "synthetic",
                             "text": "Cooks lose track of quantities when rescaling fractional portions."})
         now = self.store.clock()
+        if brief.get("documents") or brief.get("public_sources"):
+            from buildstencil.library import collect
+            sources += collect(brief, previous, now, lease.reserve)
         refresh = brief["limits"]["cadence_hours"] * 3600
         if brief.get("public_query"):
             prior = [s for s in previous.get("evidence", []) if s["kind"] == "public"]
@@ -98,7 +101,10 @@ class Coordinator:
                 return call_codex(role, context, on_cancel=lease.on_cancel)
             return self.agent(role, context)
 
-        if profile == "adaptive":
+        if profile == "discovery":
+            from buildstencil.discovery import discover
+            return discover(brief, sources, agent, previous, now)
+        if profile in ("adaptive", "studio"):
             from buildstencil.adaptive import iterate
             return iterate(self, lease, work, agent, previous, sources, versions, notes, prior_run)
 

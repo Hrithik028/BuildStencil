@@ -1,0 +1,16 @@
+{
+  "profile": "studio",
+  "kind": "api",
+  "problem": "Extend an existing Python standard library inventory API to solve a counting problem. Keep GET /healthz and GET /version unchanged. Add POST /totals accepting a JSON object with a rows array of records, each with sku (nonempty ASCII letters) and qty (nonnegative integer, never boolean). Return 200 with a totals object mapping uppercased SKU to sum of quantities. Reject malformed inputs with 400. Use memory only. No UI.",
+  "seed": {
+    "app.py": "from http.server import BaseHTTPRequestHandler, HTTPServer\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        ok = self.path in ('/version', '/healthz')\n        self.send_response(200 if ok else 404)\n        self.send_header('Content-Type','application/json')\n        self.end_headers()\n        self.wfile.write(b'{\"version\":1}' if ok else b'{}')\nHTTPServer(('0.0.0.0', 8000), Handler).serve_forever()\n",
+    "readme.md": "Existing inventory API. GET /version and /healthz both return status 200 with JSON {\"version\":1}. Keep the current behavior."
+  },
+  "objective": "Count repeated product codes reliably, retaining the version 1 endpoint. Empty rows array returns an empty totals object.",
+  "evidence": [
+    "Synthetic import. A clerk counted Aa and AA separately. Summing repeated codes after normalizing case avoids the split.",
+    "Synthetic import. A wrong total was accepted because a missing quantity counted as zero. Compare strict validation before aggregation with a single pass that discards all results on the first bad row."
+  ],
+  "constraints": ["Python standard library. Keep GET /version returning status 200 with JSON {\"version\":1}."],
+  "budget": {"max_candidates_per_experiment":1,"max_agent_calls":15,"max_iterations":3}
+}

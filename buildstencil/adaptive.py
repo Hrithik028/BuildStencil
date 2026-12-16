@@ -4,6 +4,7 @@ import json
 from contextlib import closing
 
 from buildstencil.containers import ensure_runtime
+from buildstencil import studio
 from buildstencil.experiments import experiment_context, shared_contract, technical_decision
 from buildstencil.planning import builder_input, freeze_plan
 from buildstencil.projects import load_project
@@ -18,6 +19,8 @@ from buildstencil.worktrees import Workspace, _git
 def _resume(owner, lease, work, agent, summary, plan, prior, versions):
     """Resume interrupted agent work only from an explicit resume with the same evidence."""
     if not prior.get("builds") or prior.get("plan", {}).get("digest") != plan["digest"]:
+        return None
+    if lease.brief.get("repair_limit") == 0:
         return None
     runtime = plan["policy"]["runtime"]
     results, pending, bases = {}, {}, {}
@@ -52,6 +55,8 @@ def _resume(owner, lease, work, agent, summary, plan, prior, versions):
                 "fully implements the proposed intervention. Return only files you improve."}]
             bases[arm] = (saved["commit"], files)
         elif saved.get("source_digest"):
+            if hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest() != saved["source_digest"]:
+                raise ValueError("Recovered files differ from the saved source digest")
             results[arm] = dict(saved,files=files,status="ready",error=None)
         elif todo:
             pending[arm] = todo
@@ -134,7 +139,7 @@ def _sources(brief, sources, outcome):
     if outcome:
         evidence.append({"id":"field-summary", "kind":"observed_aggregate",
                          "text":json.dumps(outcome,sort_keys=True)})
-    if not evidence and not sources and select_strategy(brief)["route"]=="web":
+    if not evidence and not sources and (brief["profile"] == "studio" or select_strategy(brief)["route"]=="web"):
         evidence.append({"id":"requirements", "kind":"requirement", "text":brief["objective"]})
     if len(sources)+len(evidence)>64:
         raise ValueError("Review and consolidate the evidence before continuing")
@@ -166,6 +171,7 @@ def _verify(owner, lease, agent, work, plan, results, parents, runtime, generati
         version = plan["policy"]["methods"][arm]
         def review(candidate, checks, outcomes, observed):
             review_result = agent("project_reviewer", {"request":plan["candidates"][arm]["brief"],
+                    "interface":plan["candidates"][arm]["interface"],
                     "constraints":plan["constraints"],"runtime":runtime_prompt(runtime),
                     "files":candidate,"results":outcomes,"checks":checks,"browser":observed})
             if not review_result.get("approved"):
@@ -175,8 +181,21 @@ def _verify(owner, lease, agent, work, plan, results, parents, runtime, generati
         try:
             if detect_runtime(files)!=runtime:
                 raise ValueError("Runtime did not match the selected stack")
-            archive, evidence = verify_candidate(files,plan["candidates"][arm],review,parent=parents.get(arm),
-                                                screenshot=work.parent/f"{lease.mid}-{version}-failure.png")
+            for retry in range(2):
+                try:
+                    archive, evidence = verify_candidate(
+                        files, plan["candidates"][arm], review, parent=parents.get(arm),
+                        screenshot=work.parent/f"{lease.mid}-{version}-failure.png")
+                    break
+                except Exception as error:
+                    failure = _diagnosis(error)
+                    if (retry or not lease.brief.get("repair_limit")
+                            or failure not in ("review_interrupted", "environment")
+                            or owner.store.clock() + 160 >= lease.deadline
+                            or lease.scheduler.status(lease.mid)["remaining_calls"] < len(results)):
+                        raise
+                    lease.check()
+                    item["verification_retry"] = failure
             evidence.update(commit=item["commit"], plan_digest=plan["digest"], runtime=runtime,
                             generation=generation,evidence_digest=plan["evidence_digest"],
                             source_digest=digest(files))
@@ -185,7 +204,81 @@ def _verify(owner, lease, agent, work, plan, results, parents, runtime, generati
             item.update(status="verified",digest=evidence["digest"])
         except Exception as exc:
             lease.check()
+            item["diagnosis"] = _diagnosis(exc)
             item.update(status="failed",error=f"{type(exc).__name__}: {str(exc)[:240]}")
+
+
+def _diagnosis(error):
+    """Only send fixed categories to repair workers. Raw diagnostics can include hidden answers."""
+    from buildstencil.agents import AgentError
+    from buildstencil.containers import ContainerError
+    from buildstencil.workflow import ReplayError
+    if isinstance(error, AgentError) and "project_reviewer agent" in str(error):
+        return "review_interrupted"
+    if isinstance(error, ContainerError):
+        return "browser" if "Browser assertion failed" in str(error) else "environment"
+    if isinstance(error, ReplayError):
+        if "Independent review rejected" in str(error):
+            return "review_rejected"
+        if "startup" in str(error):
+            return "startup"
+        return "contract"
+    if type(error).__module__.startswith("playwright."):
+        return "browser"
+    if isinstance(error, ValueError):
+        return "runtime"
+    return "unknown"
+
+
+def _repair(owner, lease, agent, work, plan, results, snapshots, parents, runtime, generation, build):
+    hints = {
+        "browser": "Inspect UI event handlers, visible feedback, DOM IDs and error recovery.",
+        "startup": "Check imports, entry point, server binding and health response.",
+        "contract": "Trace each endpoint, valid and invalid inputs, and state transitions.",
+        "review_rejected": "Audit edge cases, concurrency and adherence to the original requirements.",
+        "runtime": "Check the interpreter, imports and requested runtime.",
+    }
+    limit = lease.brief.get("repair_limit", 1)
+    workers = min(8, lease.brief["limits"]["max_parallel_agents"])
+    seen = {arm: {digest(files)} for arm, files in snapshots.items()}
+    for attempt in range(limit):
+        repairs = {}
+        for arm, files in snapshots.items():
+            old = results[arm]
+            if old["status"] != "failed" or old.get("quarantined"):
+                continue
+            hint = hints.get(old.get("diagnosis"))
+            if not hint and lease.brief["profile"] == "studio":
+                continue
+            public = builder_input(plan, arm)
+            public.pop("tasks")
+            instructions = (hint or "Review the application against all requirements.")
+            if attempt:
+                instructions += " Reconsider the previous approach and change the failing design."
+            repairs[arm] = [dict(id="repair", owns=sorted(files), depends_on=[],
+                                 brief=json.dumps(public) + " " + runtime_prompt(runtime) +
+                                 " " + instructions + " Return only changed files.")]
+        available = lease.scheduler.status(lease.mid)["remaining_calls"]
+        if not repairs or available < 2 * len(repairs) + 2 or owner.store.clock() + 200 >= lease.deadline:
+            break
+        lease.reserve(0, disk_bytes=2_000_000 * len(repairs))
+        bases = {arm: (results[arm]["commit"], snapshots[arm]) for arm in repairs}
+        fixed = run_teams(work, repairs, build, parents=bases, max_workers=workers,
+                          max_calls=2 * len(repairs), reserve_calls=len(repairs), timeout=185,
+                          cancelled=lease.cancelled.is_set)
+        snapshots = {}
+        for arm, item in fixed.items():
+            if item["status"] == "ready":
+                key = digest(item["files"])
+                if key in seen[arm]:
+                    item.update(status="failed", error="Repair repeated a rejected snapshot")
+                else:
+                    seen[arm].add(key)
+                    snapshots[arm] = item["files"]
+        _verify(owner, lease, agent, work, plan, fixed, parents, runtime, generation)
+        for arm, item in fixed.items():
+            item.update(previous_attempt=results[arm], repair_round=attempt + 1)
+            results[arm] = item
 
 
 def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior_run):
@@ -193,7 +286,9 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
     limits = brief["limits"]
     store = owner.store
     previous_plan, outcome = experiment_context(store,mid)
-    strategy = select_strategy(brief)
+    dynamic = brief["profile"] == "studio"
+    selector = studio.strategy_for if dynamic else select_strategy
+    strategy = selector(brief)
     available = lease.scheduler.status(mid)["remaining_calls"]
     summary = {"strategy":strategy, "progress":False,"waiting":True}
     if outcome:
@@ -208,9 +303,9 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
     report = investigate(brief["problem"],records,previous=previous,now=store.clock(),cap=64,
                          parallel=limits["max_parallel_agents"],
                          agent=agent if strategy["route"]=="web" else None)
-    strategy = select_strategy(brief,report)
+    strategy = selector(brief,report)
     summary.update(strategy=strategy,research=report,progress=bool(report["changed"]),
-                   waiting=not brief["public_query"],next_action=strategy["rationale"])
+                   waiting=not (brief["public_query"] or brief.get("public_sources")),next_action=strategy["rationale"])
     if strategy["route"]!="web" or report["decision"]!="build":
         if strategy["route"]=="process":
             summary.update(deliverable=process_deliverable(brief,report),progress=True)
@@ -220,7 +315,7 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
     if any(row["status"]=="failed" for row in report["evidence"]):
         return dict(summary,next_action="Restore missing sources before building")
     if previous_plan and not report["changed"]:
-        if not brief["public_query"]:
+        if not brief["public_query"] and not brief.get("public_sources"):
             resumed = _resume(owner,lease,work,agent,summary,previous_plan,prior_run,versions)
             if resumed:
                 return resumed
@@ -238,6 +333,12 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
         builder_input(previous_plan,old)
         benchmark = {k:previous_plan["candidates"][old][k]
                      for k in ("checks","holdout_ids","interface","journey")}
+        if dynamic:
+            benchmark["kind"] = brief["kind"]
+    elif dynamic:
+        benchmark = studio.design(brief, runtime, agent)
+        if not benchmark:
+            return dict(summary,waiting=True,next_action="The requested capabilities exceed this project runtime.")
     else:
         benchmark = shared_contract(dict(brief,runtime=runtime),agent,runtime_text)
     generation = store.get(mid)["iterations"]+1
@@ -250,10 +351,22 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
                     "metric":brief["success_metric"],"constraints":brief["constraints"],
                     "change_requests":[n["text"] for n in notes[-4:]],"field_evaluation":outcome}
     candidates = {}
+    if dynamic:
+        remaining = lease.scheduler.status(mid)["remaining_calls"]
+        slots = (remaining - max(2, len(arms))) // len(arms)
+        allowance = min(8, slots - (2 if slots >= 4 else 1))
+        if allowance < 1:
+            return dict(summary,waiting=True,next_action="Not enough budget for a team and independent review.")
+        strategy["max_tasks_per_arm"] = allowance
     for arm in arms:
         spec = json.dumps({"requirements":requirements,"runtime":runtime_text,
                            "hypothesis":report["briefs"][arm],"contract":benchmark["interface"]})
-        tasks = specialist_tasks(strategy,spec,arm=arm)
+        if dynamic:
+            files = load_project(parents[arm][0])[0] if arm in parents else brief["seed"]
+            tasks = studio.organize(brief, runtime, spec, allowance, agent, files, replan=slots >= 4)
+            strategy["specialists"].extend(t["role"] for t in tasks)
+        else:
+            tasks = specialist_tasks(strategy,spec,arm=arm)
         candidates[arm] = dict(benchmark,tasks=tasks)
     plan = freeze_plan(report,{"control":"manual","methods":{"manual":"current-workflow",**targets},
                               "problem":brief["problem"],"evaluation":"shared technical benchmark",
@@ -273,35 +386,14 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
     def build(context):
         lease.check()
         return codex_builder(context,agent=agent)
-    results = run_teams(work,plans,build,parents=bases,max_workers=min(8,limits["max_parallel_agents"]),
-                        max_calls=remaining,reserve_calls=len(arms),max_attempts=1,timeout=100,
+    results = run_teams(work,plans,build,parents=bases,base_files=None if bases else brief.get("seed"),
+                        max_workers=min(8,limits["max_parallel_agents"]),
+                        max_calls=remaining,reserve_calls=max(2,len(arms)) if dynamic else len(arms),
+                        max_attempts=2 if dynamic and brief["repair_limit"] else 1,timeout=100,
                         cancelled=lease.cancelled.is_set)
     snapshots = {arm:item["files"] for arm,item in results.items() if item["status"]=="ready"}
     _verify(owner,lease,agent,work,plan,results,parents,runtime,generation)
-    # One bounded repair pass. Never expose hidden inputs, reviewer text or verifier output.
-    repairs = {}
-    for arm, files in snapshots.items():
-        if results[arm]["status"] == "failed":
-            public = builder_input(plan,arm)
-            public.pop("tasks")
-            repairs[arm] = [{"id":"repair","owns":sorted(files),"depends_on":[],
-                             "brief":json.dumps(public)+" "+runtime_text+
-                             " Audit this failed draft against all requirements. Correct behavior, "
-                             "input validation, user interaction and edge cases. Return changed files only."}]
-    if (repairs and lease.scheduler.status(mid)["remaining_calls"] >= 2*len(repairs)+2
-            and store.clock()+200 < lease.deadline):
-        lease.reserve(0,disk_bytes=2_000_000*len(repairs))
-        patch_bases = {arm:(results[arm]["commit"],snapshots[arm]) for arm in repairs}
-        fixed = run_teams(work,repairs,build,parents=patch_bases,max_workers=min(8,limits["max_parallel_agents"]),
-                          max_calls=2*len(repairs),reserve_calls=len(repairs),timeout=185,
-                          cancelled=lease.cancelled.is_set)
-        for arm, item in fixed.items():
-            if item.get("source_digest")==results[arm]["source_digest"]:
-                item.update(status="failed",error="Repair left a rejected snapshot unchanged")
-        _verify(owner,lease,agent,work,plan,fixed,parents,runtime,generation)
-        for arm,item in fixed.items():
-            item["previous_attempt"] = results[arm]
-            results[arm] = item
+    _repair(owner, lease, agent, work, plan, results, snapshots, parents, runtime, generation, build)
     builds = {targets[arm]:item for arm,item in results.items()}
     decision = technical_decision(builds,benchmark)
     action = ("Inspect failed gates and add new evidence before repair" if decision["failed"]

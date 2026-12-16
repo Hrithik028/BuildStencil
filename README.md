@@ -8,6 +8,18 @@ See the [execution plan](docs/buildstencil-plan.md), [engineering roadmap](docs/
 
 The [field kit](fieldkit/README.md) runs the released V1 and B1 apps in Docker alongside the manual control, scores a synthetic browser comparison and checks the saved decision after reopening SQLite. It also provides separate supervised enrollment, observer review and overnight verification commands. Both automated comparisons retained the control. The overnight receipt covers the earlier M6 scheduler.
 
+## Start with a problem
+
+The new [discovery and studio guide](docs/studio.md) covers structured problem analysis, independent review, public research inputs and project-specific teams. The [validation report](docs/studio-results.md) compares 20 unfamiliar briefs and includes a live check-in desk experiment and an inventory API extension.
+
+After [setup](docs/operating-guide.md), these commands preview the two project plans without starting any workers. Add `--live` to the command for a chosen brief to use signed-in Codex sessions and Docker. The API example has no supplied test contract.
+
+~~~powershell
+$python = '.\.venv\Scripts\python.exe'
+& $python -m docs.examples.adaptive --input docs/examples/queue.json
+& $python -m docs.examples.adaptive --input docs/examples/stock-api.json
+~~~
+
 ## Try an adaptive mission
 
 The [adaptive profile](docs/strategy.md) selects an investigation, a printable process or a web experiment. It chooses roles and a runtime within a budget. Web experiments support stateless text apps using Python, Flask or Node.js. Native apps, hardware control, arbitrary integrations and public hosting are outside this preview.
@@ -19,7 +31,7 @@ After [setup](docs/operating-guide.md), run the first command to inspect a plan 
 .\.venv\Scripts\python.exe -m buildstencil.containers --prepare node
 ~~~
 
-Read the [workshop results and replay instructions](docs/adaptive-results.md) and [local deployment guide](docs/deployments.md). Both generated apps solved 42/42 additional cases, with no human winner established. The full local suite passed 230 tests and 23 subtests.
+Read the [workshop results and replay instructions](docs/adaptive-results.md) and [local deployment guide](docs/deployments.md). Both generated apps solved 42/42 additional cases, with no human winner established. The M12 local suite passed 230 tests and 23 subtests.
 
 ## Try the M1 mission demo
 

@@ -48,11 +48,13 @@ Wait for a healthy response before submitting. A new mission is idle until sched
 | Profile | Action when scheduled |
 | --- | --- |
 | `research` | Default. Analyze supplied evidence using local rules and record proposed alternatives. |
+| `discovery` | Produce a private plan from the problem. Add `audit = $true` for a separate evidence review. Uses one or two model calls on changed inputs. |
+| `studio` | Plan specialist teams and build a web app or HTTP API with project-specific checks. See [setup and limits](studio.md). |
 | `adaptive` | [Select a deliverable and team](strategy.md) within the budget. Web builds use live Codex sessions and can use Python, Node.js or Flask. [Prepare the chosen runtime](deployments.md#runtime-preparation) first. |
 | `study` or `cook` | Build the corresponding offline fixtures with scoped workers, independent checks and a template integrity review. |
 | `codex` | Send the brief, permitted source passages and scoped tasks to separate Codex sessions. Generate competing text apps with a web interface and independent model review. This consumes account usage. |
 
-The legacy `codex` profile uses standard-library Python. Both web profiles support bounded text-in, text-out apps with `POST /solve` and a browser form. Keep private or sensitive inputs out of demo missions. Public search is off by default. To enable bounded Wikipedia search, pass both `research_mode = 'provided_and_public'` and a separate authorized `public_query` at creation. Only that query is submitted to the search provider. Model-backed profiles share evidence with their model sessions.
+The legacy `codex` profile uses standard-library Python. Both `codex` and `adaptive` support text apps with `POST /solve` and a browser form. The studio profile can choose its own local GET and POST routes. Keep private or sensitive inputs out of demo missions. Public search is off by default. To enable bounded Wikipedia search, pass both `research_mode = 'provided_and_public'` and a separate authorized `public_query` at creation. For additional providers see [research inputs](studio.md#research-inputs). Model-backed profiles share evidence with their model sessions.
 
 ~~~powershell
 $m = Send-StencilRequest '/missions' @{

@@ -1,0 +1,34 @@
+{
+  "digest": "7ce704dbb05f477695fbf0ca9d10cd3ff3d587a6ee02e2a03360f3c5ed5569b6",
+  "runtime": "flask",
+  "journey": [
+    [
+      "fill",
+      "code",
+      "Jo"
+    ],
+    [
+      "click",
+      "join"
+    ],
+    [
+      "expect",
+      "receipt",
+      "waiting"
+    ]
+  ],
+  "observations": [
+    "New arrival recorded. JO \u00b7 waiting \u00b7 Waiting position 2."
+  ],
+  "review": {
+    "approved": true,
+    "explanation": "The implementation meets the brief and runtime requirements. Code normalization and duplicate detection apply to all valid inputs. Locked mutations preserve seat assignments, waiting order, and counts even under concurrent requests. Browser receipts distinguish new arrivals from duplicates and display the original position. The application runs offline with local assets and clears state on restart. All supplied verification checks passed. Waiting-list duplicates and concurrent submissions were confirmed by source review, though not independently exercised by the supplied probes."
+  },
+  "parent_digest": null,
+  "check_count": 6,
+  "commit": "21060c2ed58e72e15e2f6b35e28158e15353498e",
+  "plan_digest": "b14c15e3221575e7acd2705daa6beab7813470c9e57fbd1cf7d916e3f2c7b25a",
+  "generation": 1,
+  "evidence_digest": "ab99231a6afd9ac10932689bc1798fd5a1ebf271e80da6fe42df6bbeab6ee9e1",
+  "source_digest": "3e049f4032b8bda8756edab1ef7843fd93574e180c3b89586e90ba9db0e774c8"
+}

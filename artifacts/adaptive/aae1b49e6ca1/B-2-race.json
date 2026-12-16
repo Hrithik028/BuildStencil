@@ -1,0 +1,14 @@
+{
+  "version": "B-2",
+  "digest": "c3afd14ba910ab1577d2ceb34b997f318db75c34ae57a2160e494c4e7a6ca841",
+  "source": "synthetic",
+  "last_seat_allocations": 1,
+  "duplicate_conflicts": 3,
+  "invalid_rejections": 5,
+  "queue_order": true,
+  "started_empty": true,
+  "widths": [
+    390,
+    1280
+  ]
+}

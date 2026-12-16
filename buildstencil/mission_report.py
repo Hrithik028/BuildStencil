@@ -48,6 +48,7 @@ def _release(row, mid, suspended):
         status = "suspended"
     return {
         "version": version, "status": status,
+        "kind": "api" if evidence.get("kind") == "api" else "web",
         "runtime": evidence.get("runtime", "python") if evidence.get("runtime","python") in ("python","node","flask") else None,
         "url": f"/missions/{mid}/releases/{version}/artifact" if status == "verified" else None,
         "checks": evidence.get("check_count"), "browser_observations": len(evidence.get("observations", [])),
@@ -61,6 +62,11 @@ def _research(details):
     report = details["research"]
     evidence = report.get("evidence", [])
     builds = details.get("builds", {})
+    attempts = 0
+    for item in builds.values():
+        while item:
+            attempts += len(item.get("history", []))
+            item = item.get("previous_attempt")
     return {
         "decision": report["decision"], "digest": _fingerprint(report.get("digest")),
         "references": [_fingerprint(item["digest"]) for item in evidence if item["status"] == "available"],
@@ -70,8 +76,7 @@ def _research(details):
         "deferred": sum(h["status"] == "deferred" for h in report.get("hypotheses", [])),
         "open_questions": len(report.get("gaps", [])),
         "failed_builds": sum(item["status"] == "failed" for item in builds.values()),
-        "task_attempts": sum(len(item.get("history", []))+len(item.get("previous_attempt",{}).get("history",[]))
-                             for item in builds.values()),
+        "task_attempts": attempts,
         "route": details.get("strategy",{}).get("route"),
         "runtime": details.get("strategy",{}).get("runtime"),
         "benchmark_digest": _fingerprint(details.get("evaluation",{}).get("benchmark_digest")),
@@ -88,6 +93,8 @@ def _next(status, releases, comparisons, research, feedback_pending):
         return "Investigate withdrawn or changed builds before any new exposure."
     if feedback_pending:
         return "Review new feedback and confirm whether the current comparison still applies."
+    if research and research["decision"] == "discovery":
+        return "Read the private plan at /discovery and test its assumptions before starting a new mission."
     if research and research.get("route") == "process":
         return "Review the proposed procedure at /deliverable and record its measured outcome."
     if research and research.get("route") in ("investigation","unsupported"):

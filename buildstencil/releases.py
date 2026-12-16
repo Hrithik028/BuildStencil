@@ -38,9 +38,16 @@ def _probe(files, checks, journey, screenshot=None):
 def replay_release(archive, evidence, *, probe=_probe):
     if sha(archive) != evidence["digest"]:
         raise ReplayError("Artifact digest changed")
+    _, saved = load_project(archive)
+    if saved["plan"].get("kind", "web") != evidence.get("kind", "web"):
+        raise ReplayError("Release verification kind changed")
     def verify(files, checks):
         if evidence.get("runtime", "python") != detect_runtime(files):
             raise ReplayError("Release evidence runtime changed")
+        if evidence.get("kind") == "api":
+            if evidence["journey"] or evidence["observations"]:
+                raise ReplayError("API release has unexpected browser evidence")
+            return verify_http_project(files, checks)
         results, observations = probe(files, checks, evidence["journey"])
         if not observations or observations != evidence["observations"]:
             raise ReplayError("Browser evidence changed")
@@ -63,8 +70,14 @@ def verify_candidate(files, contract, reviewer, *, parent=None, probe=_probe, sc
         journey = journey + contract["journey"]
     else:
         journey = contract["journey"]
-    results, observed = probe(files, checks, journey, screenshot=screenshot)
-    if not checks_passed(results, checks) or not observed:
+    api = contract.get("kind") == "api"
+    if parent and api != (prior.get("kind") == "api"):
+        raise ReplayError("Cannot change the parent verification kind")
+    if api and journey:
+        raise ReplayError("API release has unexpected browser journey")
+    results, observed = ((verify_http_project(files, checks), []) if api
+                         else probe(files, checks, journey, screenshot=screenshot))
+    if not checks_passed(results, checks) or (not api and not observed):
         failed = [r["id"] for r in results if not r["passed"]]
         raise ReplayError(f"Verification failed: {failed or 'missing results'}")
     review = reviewer(dict(files), deepcopy(checks), deepcopy(results), deepcopy(observed))
@@ -74,11 +87,15 @@ def verify_candidate(files, contract, reviewer, *, parent=None, probe=_probe, sc
     # Omit private brief, transcripts, source material and raw reviewer notes from the ZIP.
     report = {"kind": "project", "plan": {"checks": checks},
               "attempts": [{"checks": results, "review": {"approved": True}}]}
+    if api:
+        report["plan"]["kind"] = "api"
     archive = package_project(files, report)
     evidence = {"digest": sha(archive), "runtime": detect_runtime(files),
                 "journey": journey, "observations": observed,
                 "review": review, "parent_digest": parent[1]["digest"] if parent else None,
                 "check_count": len(checks)}
+    if api:
+        evidence["kind"] = "api"
     replay_release(archive, evidence, probe=probe)
     return archive, evidence
 

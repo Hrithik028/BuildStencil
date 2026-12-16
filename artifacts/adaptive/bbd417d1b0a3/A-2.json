@@ -1,0 +1,18 @@
+{
+  "digest": "5679a1b87f20b91ea0e083feacab1eed4cb46a510fd26ab7d91480eadfb1aace",
+  "runtime": "python",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "All nine supplied verification results passed. Source review confirms separate validation and aggregation passes, strict ASCII SKU and integer quantity checks, rejection of missing quantities and malformed inputs, and correct case-insensitive summation, including AA totaling 5 for the specified example. Both GET routes are implemented, and the API runs offline using only the Python standard library with request-local memory. The implementation handles general inputs without hardcoded probe behavior."
+  },
+  "parent_digest": null,
+  "check_count": 8,
+  "kind": "api",
+  "commit": "207183e7001ae72bf26aa361776a8412aef4b93d",
+  "plan_digest": "e48852cfba73c8284bdae6fc8d321097c38b3fd95960335f7fbdddc89a2a6179",
+  "generation": 1,
+  "evidence_digest": "541bdc8957fa4f22423b4a00f71aae355193eb1d24aa716e90034472658dce33",
+  "source_digest": "2a5772d73aee5da5653d183490560098161b5ba0a8f6e249e02b20bfd7f0b929"
+}

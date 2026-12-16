@@ -23,8 +23,15 @@ def intake(body: dict) -> dict:
         raise ValueError("Supply a mission object")
     allowed = {"request_id", "problem", "constraints", "research_mode", "profile", "public_query", *DEFAULT_LIMITS}
     profile = body.get("profile", "research")
-    if profile not in ("research", "study", "cook", "codex", "adaptive"):
-        raise ValueError("Use research, study, cook, codex or adaptive")
+    if profile not in ("research", "study", "cook", "codex", "adaptive", "discovery", "studio"):
+        raise ValueError("Unknown mission profile")
+    if profile in ("discovery", "adaptive", "studio"):
+        allowed.update(("documents", "public_sources"))
+    if profile == "discovery":
+        allowed.update(("objective", "success_metric", "audience", "evidence", "budget", "audit"))
+    if profile == "studio":
+        allowed.update(("objective", "success_metric", "audience", "evidence", "budget", "skills",
+                        "runtime", "kind", "contract", "seed", "repair_limit"))
     if profile == "adaptive":
         allowed.update(("objective", "success_metric", "audience", "deliverable", "runtime",
                         "skills", "evidence", "budget", "benchmark"))
@@ -49,8 +56,19 @@ def intake(body: dict) -> dict:
         "constraints": [text_field(c, "constraint") for c in constraints],
         "research_mode": body.get("research_mode", "provided_only"), "limits": limits,
         "profile": profile,
-        "public_query": text_field(body.get("public_query"), "public_query", 160) if public else None,
+        "public_query": text_field(body.get("public_query"), "public_query", 160)
+                        if public and ("public_query" in body or not body.get("public_sources")) else None,
     }
+    if profile in ("discovery", "adaptive", "studio"):
+        from buildstencil.library import validate_sources
+        brief.update(validate_sources(body, public))
+    if profile == "discovery":
+        if type(body.get("audit", False)) is not bool:
+            raise ValueError("audit must be boolean")
+        brief["audit"] = body.get("audit", False)
+    if profile == "studio":
+        from buildstencil.studio import settings
+        brief.update(settings(body))
     if profile == "adaptive":
         from buildstencil.experiments import validate_benchmark
         brief["benchmark"] = validate_benchmark(body.get("benchmark"))
@@ -60,13 +78,15 @@ def intake(body: dict) -> dict:
             if choice not in options:
                 raise ValueError(f"Choose {key} from {', '.join(options)}")
             brief[key] = choice
+    if profile in ("discovery", "adaptive", "studio"):
         brief["objective"] = text_field(body.get("objective", brief["problem"]), "objective")
         for key in ("audience", "success_metric"):
             brief[key] = text_field(body[key], key, 1024) if key in body else ""
-        for key, limit, size in (("skills", 16, 100), ("evidence", 16, 2000)):
+        for key in (("evidence",) if profile == "discovery" else ("skills", "evidence")):
             values = body.get(key, [])
-            if not isinstance(values, list) or len(values) > limit:
-                raise ValueError(f"Provide a list of at most {limit} {key} entries")
+            if not isinstance(values, list) or len(values) > 16:
+                raise ValueError(f"Provide a list of at most 16 {key} entries")
+            size = 100 if key == "skills" else 2000
             brief[key] = [text_field(value, key, size).strip() for value in values]
     return brief
 
