@@ -1,5 +1,6 @@
 """Bounded research adapters. The owner selects each public locator at intake."""
 from html.parser import HTMLParser
+from base64 import b64decode
 from http.client import HTTPSConnection, HTTPException
 import json
 import re
@@ -39,7 +40,8 @@ def validate_sources(body, public):
         text_field(row["title"], "title", 180)
         text_field(row["text"], "text", 8000)
     for row in targets:
-        if not isinstance(row, dict) or set(row) != {"provider", "query"}:
+        if (not isinstance(row, dict) or set(row) - {"provider", "query", "deep"}
+                or not {"provider", "query"} <= row.keys() or type(row.get("deep", False)) is not bool):
             raise ValueError("Supply a provider and query")
         _target(row["provider"], text_field(row["query"], "query", 240))
     if len({digest(r) for r in targets}) != len(targets):
@@ -81,22 +83,28 @@ def fetch(host, path):
         connection.close()
 
 
-def _extract(provider, query, raw):
+def _extract(provider, query, raw, deep=False):
     if provider == "docs":
         page = _Page()
         page.feed(raw)
-        yield query, " ".join(" ".join(page.text).split())[:4000]
+        yield query, " ".join(" ".join(page.text).split())[:32000 if deep else 4000]
     elif provider == "github":
         for item in json.loads(raw)["items"][:3]:
             name = item["full_name"]
-            if not re.fullmatch(r"[\w.-]+/[\w.-]+", name):
+            if (not re.fullmatch(r"[\w.-]+/[\w.-]+", name)
+                    or any(part in (".", "..") for part in name.split("/"))):
                 raise ValueError("Malformed repository identifier")
             yield "https://github.com/" + name, f"{name} — {item.get('description') or ''}"[:1200]
     else:
         for item in json.loads(raw)["message"]["items"][:3]:
             title = item["title"][0]
             doi = text_field(item["DOI"], "DOI", 300)
-            yield "https://doi.org/" + doi, f"{title} ({item.get('publisher', '')})"[:1200]
+            text = f"{title} ({item.get('publisher', '')})"[:1200]
+            if deep and item.get("abstract"):
+                page = _Page()
+                page.feed(item["abstract"])
+                text += " " + " ".join(page.text)
+            yield "https://doi.org/" + doi, text[:32000]
 
 
 def collect(brief, previous, now, reserve, *, reader=None):
@@ -113,14 +121,29 @@ def collect(brief, previous, now, reserve, *, reader=None):
         if brief["research_mode"] != "provided_and_public":
             raise ValueError("Missing public research authorization")
         host, path = _target(provider, query)
+        deep = target.get("deep", False)
+        if deep and provider == "crossref":
+            path += "%2Cabstract"
         reserve(calls=0, downloads=1)
         base = {"kind": provider, "visibility": "public", "observed_at": now}
         try:
-            hits = list(_extract(provider, query, (reader or fetch)(host, path)))
+            hits = list(_extract(provider, query, (reader or fetch)(host, path), deep))
             if not hits or not all(text.strip() for _, text in hits):
                 raise ValueError("No usable results")
             records.extend(dict(base, id=prefix + str(i), text=text, origin=url, locator=url)
                            for i, (url, text) in enumerate(hits))
+            if deep and provider == "github":
+                reserve(calls=0, downloads=1)
+                repo = hits[0][0].removeprefix("https://github.com/")
+                route = "/repos/" + repo + "/readme"
+                data = json.loads((reader or fetch)(host, route))
+                if data["encoding"] != "base64":
+                    raise ValueError("Unsupported README")
+                text = b64decode("".join(data["content"].split()), validate=True).decode()[:32000]
+                if not text.strip():
+                    raise ValueError("Empty README")
+                url = "https://" + host + route
+                records.append(dict(base, id=prefix + "readme", text=text, origin=url, locator=url))
         except (OSError, HTTPException, ValueError, TypeError, IndexError, KeyError, AttributeError, RecursionError):
             records.append(dict(base, id=prefix + "error", error="Public source unavailable"))
     return records

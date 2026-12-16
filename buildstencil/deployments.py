@@ -202,10 +202,25 @@ class Deployments:
                           VALUES (?,?,?,?,?,?,?,?)""",
                        (deployment, version, digest, now, state, reason, latency, json.dumps(summary)))
 
+    def _observed_winner(self, mid):
+        from buildstencil.operations import assess, mission_report
+        report = mission_report(self.store, mid)
+        if report["status"] not in ("active", "waiting_for_input", "completed") or report["feedback_pending"]:
+            raise DeploymentError("mission_requires_review")
+        winners = [v for v in assess(report)["versions"] if v["recommended"]]
+        if len(winners) != 1:
+            raise DeploymentError("no_observed_winner")
+        return winners[0]
+
     def _eligible(self, mid, version, mode, digest=None):
+        if mode == "observed":
+            winner = self._observed_winner(mid)
+            if version != winner["version"] or (digest and digest != winner["digest"]):
+                raise DeploymentError("observed_winner_changed")
+            digest = winner["digest"]
         with closing(self.store.connect()) as db:
             mission = self.store._mission(db, mid)
-            if mode == "recommended" and mission["recommendation"] != version:
+            if mode in ("recommended", "observed") and mission["recommendation"] != version:
                 raise DeploymentError("not_recommended")
         archive, evidence = self.releases.get(mid, version)
         if digest and evidence["digest"] != digest:
@@ -260,8 +275,12 @@ class Deployments:
             return "stop_requested"
 
     def run(self, mid, version, *, mode, fallback=None, port=0, interval=30, samples=0, announce=None):
-        if mode not in ("preview", "recommended"):
-            raise ValueError("Select preview or recommended mode explicitly")
+        if mode == "observed":
+            if version is not None or fallback is not None:
+                raise ValueError("Observed mode selects its own winner and stops on lost eligibility")
+            version = self._observed_winner(mid)["version"]
+        elif mode not in ("preview", "recommended") or not version:
+            raise ValueError("Select observed mode or supply a preview or recommended version")
         if not (type(port) is int and 0 <= port <= 65535 and type(interval) in (int, float) and 1 <= interval <= 3600
                 and math.isfinite(interval) and type(samples) is int and samples >= 0):
             raise ValueError("Check port, sample count and interval (1–3600 seconds)")
@@ -304,8 +323,8 @@ def main():
     subs = parser.add_subparsers(dest="action", required=True)
     run = subs.add_parser("run")
     run.add_argument("--mission", required=True)
-    run.add_argument("--version", required=True)
-    run.add_argument("--mode", choices=["preview", "recommended"], required=True)
+    run.add_argument("--version")
+    run.add_argument("--mode", choices=["preview", "recommended", "observed"], required=True)
     run.add_argument("--fallback")
     run.add_argument("--port", type=int, default=0)
     run.add_argument("--interval", type=float, default=30)

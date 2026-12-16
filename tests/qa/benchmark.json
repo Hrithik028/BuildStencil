@@ -1,0 +1,61 @@
+{
+  "duration": {
+    "releases": {"A-2":"adaptive/136f88168051/A-2.zip"},
+    "checks": [
+      {"id":"trial-0","method":"POST","path":"/run","body_json":"{\"input\":\"125:45\\n\\n0:15\"}","status":200,"json_equals":"{\"output\":\"2:06:00\\n\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-1","method":"POST","path":"/run","body_json":"{\"input\":\"2:07\\n9:9\"}","status":200,"json_equals":"{\"output\":\"INVALID\\n\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-2","method":"POST","path":"/run","body_json":"{\"input\":\"1:59\\n1:59\\n1:59\"}","status":200,"json_equals":"{\"output\":\"0:05:57\\n\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-3","method":"POST","path":"/run","body_json":"{\"input\":\"-2:04\"}","status":200,"json_equals":"{\"output\":\"INVALID\\n\"}","body_contains":[],"json_nonempty":[]}
+    ]
+  },
+  "inventory": {
+    "releases": {"A-2":"adaptive/bbd417d1b0a3/A-2.zip"},
+    "checks": [
+      {"id":"trial-0","method":"POST","path":"/totals","body_json":"{\"rows\":[{\"sku\":\"d\",\"qty\":700},{\"sku\":\"D\",\"qty\":2},{\"sku\":\"p\",\"qty\":0}]}","status":200,"json_equals":"{\"totals\":{\"D\":702,\"P\":0}}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-1","method":"POST","path":"/totals","body_json":"{\"rows\":[{\"sku\":\"x\",\"qty\":true}]}","status":400,"json_equals":"","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-2","method":"POST","path":"/totals","body_json":"{\"rows\":[{\"sku\":\"x\",\"qty\":1},{\"sku\":\"T\",\"qty\":-1}]}","status":400,"json_equals":"","body_contains":[],"json_nonempty":[]}
+    ]
+  },
+  "talks": {
+    "releases": {"A-2":"adaptive/629370d4d78d/A-2.zip","B-2":"adaptive/629370d4d78d/B-2.zip"},
+    "checks": [
+      {"id":"trial-0","method":"POST","path":"/solve","body_json":"{\"input\":\"D 0 1440 18\\nZ 0 30 9\\nX 30 1440 10\"}","status":200,"json_equals":"{\"result\":\"Z X\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-1","method":"POST","path":"/solve","body_json":"{\"input\":\"R 5 9 5\\nA 5 9 5\\nQ 2 5 2\"}","status":200,"json_equals":"{\"result\":\"Q A\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-2","method":"POST","path":"/solve","body_json":"{\"input\":\"K 27 70 3\\nM 13 15 1\\nL 2 12 4\"}","status":200,"json_equals":"{\"result\":\"L M K\"}","body_contains":[],"json_nonempty":[]}
+    ]
+  },
+  "books": {
+    "releases": {"A-4":"live-smoke/A-4.zip","B-4":"live-smoke/B-4.zip"},
+    "checks": [
+      {"id":"trial-0","method":"POST","path":"/solve","body_json":"{\"input\":\"  Red Mars\\nBlue Mars\\nRED MARS\\nblue Mars\"}","status":200,"json_equals":"{\"result\":\"Red Mars\\nBlue Mars\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-1","method":"POST","path":"/solve","body_json":"{\"input\":\"Home\\nHomecoming\\nhome\"}","status":200,"json_equals":"{\"result\":\"Home\\nHomecoming\"}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-2","method":"POST","path":"/solve","body_json":"{\"input\":\" A\\nB\\nC\\nA\\nb\\nD\"}","status":200,"json_equals":"{\"result\":\"A\\nB\\nC\\nD\"}","body_contains":[],"json_nonempty":[]}
+    ]
+  },
+  "availability": {
+    "releases": {"V1":"pilot/V1.zip","V2":"pilot/V2.zip"},
+    "checks": [
+      {"id":"trial-0","method":"POST","path":"/compare","body_json":"{\"rows\":[[\"thu\",\"sun\"],[\"sun\"],[\"fri\",\"sun\"]]}","status":200,"json_equals":"{\"common\":[\"sun\"]}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-1","method":"POST","path":"/compare","body_json":"{\"rows\":[[\"wed\",\"fri\"],[\"wed\",\"sat\"],[\"fri\",\"sat\"]]}","status":200,"json_equals":"{\"common\":[]}","body_contains":[],"json_nonempty":[]}
+    ]
+  },
+  "scaling": {
+    "releases": {"S1":"pilot/S1.zip"},
+    "checks": [
+      {"id":"trial-0","method":"POST","path":"/scale","body_json":"{\"from\":3,\"to\":5,\"amounts\":[1,3,6]}","status":200,"json_equals":"{\"scaled\":[\"5/3\",\"5\",\"10\"]}","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-1","method":"POST","path":"/scale","body_json":"{\"from\":10,\"to\":2,\"amounts\":[2.5,5]}","status":200,"json_equals":"{\"scaled\":[\"1/2\",\"1\"]}","body_contains":[],"json_nonempty":[]}
+    ]
+  },
+  "desk": {
+    "releases": {"A-2":"adaptive/aae1b49e6ca1/A-2.zip","B-2":"adaptive/aae1b49e6ca1/B-2.zip"},
+    "checks": [
+      {"id":"trial-0","method":"POST","path":"/join","body_json":"{\"code\":\" Pi \"}","status":201,"json_equals":"","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-1","method":"POST","path":"/join","body_json":"{\"code\":\"pi\"}","status":409,"json_equals":"","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-2","method":"POST","path":"/join","body_json":"{\"code\":\"WOO\"}","status":201,"json_equals":"","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-3","method":"POST","path":"/join","body_json":"{\"code\":\"OR\"}","status":201,"json_equals":"","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-4","method":"POST","path":"/join","body_json":"{\"code\":\"OR!\"}","status":400,"json_equals":"","body_contains":[],"json_nonempty":[]},
+      {"id":"trial-5","method":"POST","path":"/join","body_json":"{\"code\":\"E\"}","status":201,"json_equals":"","body_contains":[],"json_nonempty":[]},
+      {"id":"queue","method":"GET","path":"/queue","body_json":"","status":200,"json_equals":"{\"seated\":[\"PI\",\"WOO\"],\"waiting\":[\"OR\",\"E\"]}","body_contains":[],"json_nonempty":[]}
+    ]
+  }
+}

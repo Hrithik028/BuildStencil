@@ -1,0 +1,106 @@
+{
+  "source": "synthetic",
+  "problems": {
+    "parcel": {
+      "releases": {
+        "aided": {
+          "release": "release.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "b56d557341c28d151f17570131c01ba49dd6507e651d043a373596a0d19d5b5d",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-1",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-2",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-3",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-4",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-5",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        },
+        "unaided": {
+          "release": "release.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "0f5f96bf68ddae66818635ccfb1c6ad7a65d41c1316f811114987f15dc2ca6a6",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-1",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-2",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-3",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-4",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "parcel-5",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        }
+      },
+      "solved": true,
+      "contract": "cba15ef834b8ccb70d0f6e46927d86e0de427d87f3cb7447d4b4d83455edd8d2"
+    }
+  },
+  "solved": 1,
+  "passed": 2,
+  "total": 2,
+  "paired": {
+    "aided_only": 0,
+    "unaided_only": 0,
+    "both": 1,
+    "neither": 0
+  }
+}

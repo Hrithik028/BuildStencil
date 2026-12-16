@@ -1,0 +1,396 @@
+{
+  "source": "synthetic",
+  "problems": {
+    "duration": {
+      "releases": {
+        "A-2": {
+          "release": "A-2.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "87db168cb986ee37f7a56945f4dcb10ab8477c757f54803e353f869f5f752ccb",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-2",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-3",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        }
+      },
+      "solved": true,
+      "contract": "ef013567dae9a9ad0bbec3996a7e9482016bbc6f166045360c9f6c9b09426763"
+    },
+    "inventory": {
+      "releases": {
+        "A-2": {
+          "release": "A-2.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "5679a1b87f20b91ea0e083feacab1eed4cb46a510fd26ab7d91480eadfb1aace",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 400
+            },
+            {
+              "id": "trial-2",
+              "passed": true,
+              "status": 400
+            }
+          ]
+        }
+      },
+      "solved": true,
+      "contract": "fd02b83119cf4cdf769451738cd9af03a65e2ae31aa79beb50525e9545051bd9"
+    },
+    "talks": {
+      "releases": {
+        "A-2": {
+          "release": "A-2.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "369775afb355977594c182974ef946cc59b746adeab030ce5d533ef7ea48186c",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-2",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        },
+        "B-2": {
+          "release": "B-2.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "b4becef71b21b2ebc6f81c6477a4bba2804fa97369b9162299afdb9a306296d9",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-2",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        }
+      },
+      "solved": true,
+      "contract": "81bca8f10508c6e062c93cee450dec1843f1ba71d527097f297d992322fd27c1"
+    },
+    "books": {
+      "releases": {
+        "A-4": {
+          "release": "A-4.zip",
+          "replay": true,
+          "passed": false,
+          "digest": "8308d691e91ec6d0d6ba4579d4cb6063f805863a63b0f35dc0c5003176b22d38",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": false,
+              "status": 200,
+              "error": "Unexpected JSON value for 'result'"
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-2",
+              "passed": false,
+              "status": 200,
+              "error": "Unexpected JSON value for 'result'"
+            }
+          ]
+        },
+        "B-4": {
+          "release": "B-4.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "91d37f6a78647d220e3760d855f315483591050948e8396bf8645b06632c7b04",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-2",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        }
+      },
+      "solved": true,
+      "contract": "6391a548308f35c76ca85c63981debfe6ffc026a5cc4460fbf77e151031ea28e"
+    },
+    "availability": {
+      "releases": {
+        "V1": {
+          "release": "V1.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "1bbcef62f4702182a117946c13e627e630bf80bd72d4d12ee730026ed7f643ec",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        },
+        "V2": {
+          "release": "V2.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "bc6b8bbc493be8375b17e23b0716ee68b7f443e4a8ee684f060f4050245fec5c",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        }
+      },
+      "solved": true,
+      "contract": "5f52d8e0dec29e9b2b5af3f2d30e2dd3234732f7736cdb31766685bf3668c198"
+    },
+    "scaling": {
+      "releases": {
+        "S1": {
+          "release": "S1.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "ecaec1bf0b9705b5ea39b7a20e4f36e272c5840be3eb3bd366c54180a6531d09",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        }
+      },
+      "solved": true,
+      "contract": "d193bc87bb2177997515d5cb2eeb1938eabbef0ecf661a099f1cc069da63c488"
+    },
+    "desk": {
+      "releases": {
+        "A-2": {
+          "release": "A-2.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "7ce704dbb05f477695fbf0ca9d10cd3ff3d587a6ee02e2a03360f3c5ed5569b6",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 201
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 409
+            },
+            {
+              "id": "trial-2",
+              "passed": true,
+              "status": 201
+            },
+            {
+              "id": "trial-3",
+              "passed": true,
+              "status": 201
+            },
+            {
+              "id": "trial-4",
+              "passed": true,
+              "status": 400
+            },
+            {
+              "id": "trial-5",
+              "passed": true,
+              "status": 201
+            },
+            {
+              "id": "queue",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        },
+        "B-2": {
+          "release": "B-2.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "c3afd14ba910ab1577d2ceb34b997f318db75c34ae57a2160e494c4e7a6ca841",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "trial-0",
+              "passed": true,
+              "status": 201
+            },
+            {
+              "id": "trial-1",
+              "passed": true,
+              "status": 409
+            },
+            {
+              "id": "trial-2",
+              "passed": true,
+              "status": 201
+            },
+            {
+              "id": "trial-3",
+              "passed": true,
+              "status": 201
+            },
+            {
+              "id": "trial-4",
+              "passed": true,
+              "status": 400
+            },
+            {
+              "id": "trial-5",
+              "passed": true,
+              "status": 201
+            },
+            {
+              "id": "queue",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        }
+      },
+      "solved": true,
+      "contract": "b91dbbfb82d7d0c7d0e42e10021f679e33e4cb3b72a57d74780879a7b562dbd5"
+    }
+  },
+  "solved": 7,
+  "passed": 10,
+  "total": 11,
+  "paired": {
+    "aided_only": 0,
+    "unaided_only": 0,
+    "both": 0,
+    "neither": 0
+  }
+}

@@ -71,6 +71,26 @@ def suspend(service, mid, version):
         db.execute("INSERT INTO trial_suspensions VALUES (?,?,?)", (mid, service.releases.digest(db, mid, version), "unsafe"))
 
 
+def test_observed_selects_verified_winner_and_rechecks_after_replay(setup, mock_runtime, monkeypatch):
+    from buildstencil import operations
+    from tests.test_operations import fixture
+    service, mid = setup
+    launches, _, checks, replay = mock_runtime
+    recommend(service, mid, "V1")
+    with pytest.raises(DeploymentError, match="no_observed_winner"):
+        service.run(mid, None, mode="observed")
+    report = dict(fixture(), status="active", feedback_pending=False, recommendation="V1")
+    report["releases"][0].update(version="V1", digest=sha(b"V1"))
+    report["comparisons"][0]["version_digests"]["candidate"] = sha(b"V1")
+    monkeypatch.setattr(operations, "mission_report", lambda *_: report)
+    checks.append(200)
+    assert service.run(mid, None, mode="observed", samples=1)["version"] == "V1"
+    replay.side_effect = lambda *_: report.update(feedback_pending=True)
+    with pytest.raises(DeploymentError, match="mission_requires_review"):
+        service.run(mid, None, mode="observed", samples=1)
+    assert [archive for archive, _ in launches] == [b"V1"]
+
+
 def test_explicit_modes_fail_closed_and_replay_each_leg(setup, mock_runtime):
     service, mid = setup
     launched, closed, checks, replay = mock_runtime

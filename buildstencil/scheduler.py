@@ -204,7 +204,8 @@ class Scheduler:
         return response
 
     def recover(self):
-        """Never repeat a timed-out external step without an explicit resume."""
+        """Retry opted-in interrupted work only after its coordinator has exited."""
+        from buildstencil.recovery import idle
         now = self.store.clock()
         revoked = []
         with self._write() as db:
@@ -215,6 +216,13 @@ class Scheduler:
             for row in rows:
                 revoked.append(row["lease_token"])
                 expired = row["deadline"] <= now
+                if (not expired and json.loads(row["brief"]).get("auto_recover")
+                        and self._schedule(db, row["id"])["attempts"] < self.max_attempts
+                        and idle(self.store, row["id"])):
+                    self._checkpoint(db, row, "active", "retry interrupted mission", now,
+                                     {"reason": "lease_expired", "retry": True})
+                    db.execute("UPDATE mission_schedule SET next_at=? WHERE mid=?", (now, row["id"]))
+                    continue
                 self._checkpoint(db, row, "stopped" if expired else "paused",
                                  "deadline" if expired else "inspect interrupted work before resume",
                                  now, {"reason": "deadline" if expired else "lease_expired"})
@@ -286,6 +294,11 @@ class Scheduler:
             self._active[lease.token] = lease
         try:
             lease.check()
+            if lease.brief.get("auto_recover"):
+                from buildstencil.recovery import exclusive
+                with exclusive(self.store, lease.mid):
+                    lease.check()
+                    return self.finish(lease, handler(lease))
             return self.finish(lease, handler(lease))
         except Exception as exc:
             lease._cancel()

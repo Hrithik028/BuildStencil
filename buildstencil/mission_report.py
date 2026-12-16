@@ -165,6 +165,7 @@ def mission_report(store, mid):
     return {
         "id": mid, "revision": mission["revision"], "status": status,
         "recommendation": recommendation, "research": research, "releases": releases,
+        "feedback_pending": last_feedback > last_review,
         "comparisons": comparisons,
         "costs": {"calls": calls, "remaining_calls": limits["max_agent_calls"] - calls,
                   "downloads_reserved": schedule["downloads"] if schedule else 0,

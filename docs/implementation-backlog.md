@@ -17,17 +17,17 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M11 | Implemented evidence refresh, shared benchmarks, separate verified parents, bounded repair, review and replay. The [live workshop run](adaptive-results.md) required help after an interrupted repair. |
 | M12 | Verified [local deployments](deployments.md), health history and outcome gates. Tested fallback and suspension. Public operation and a measured user benefit remain unverified. |
 | M13 | Implemented discovery. In the first independent 20-domain exercise all 20 decisions matched, 14 plans met the detailed criterion and six partially met it. Repeat with fresh problems before generalizing. |
-| M14 | Integrated refreshable research for supplied excerpts, selected documentation, paper and repository metadata, and Wikipedia. Added a citation-checked independent audit. Remaining work includes broader web search, full-text retrieval and automatic follow-up searches within an approved scope. |
-| M15 | Live organizers design team roles, file assignments and dependencies for each alternative. Conflict correction is bounded. Worker-initiated staffing changes during a running build remain open. |
-| M16 | Web apps, standalone APIs and a Python CLI passed live builds. A Python library fixture passed isolated verification and replay. Mobile, desktop and background workers remain open. |
+| M14 | Approved deep research supports longer documentation passages, available abstracts and a bounded GitHub README follow-up. General web search and arbitrary full-text retrieval remain open. |
+| M15 | Organizers allocate roles and paths. Studio workers can request one specialist replacement within the original ownership, call and retry limits. Handoff and reserve exhaustion passed tests. |
+| M16 | Web, API, Python CLI and library builds passed live verification. Generated Python tools support durable background jobs. Native mobile and desktop targets remain open. |
 | M17 | Runtime selection accounts for constraints, imported code and skills. The available choices are standard Python, Node.js and Flask. Additional dependency and infrastructure adapters remain open. |
-| M18 | Managed Git snapshots, isolated containers and project-specific browser checks work. Extending a supplied source snapshot passed. Persistent databases, migrations and independent long-running environments remain open. |
-| M19 | Bounded work retries, targeted repairs, repeat detection and verification retry passed fault injection. Machine-loss recovery and autonomous reconciliation of abandoned or modified worktrees remain open. |
-| M20 | [Fresh challenge runner](operations.md) verified both workshop releases on eight additional cases each. Expand the benchmark to more independent problems and score end-to-end completion. |
+| M18 | Managed Git snapshots and isolated checks work. A persistent SQLite job queue passed migration, restart and stale-completion tests. App-specific databases and long-running application environments remain open. |
+| M19 | Opt-in recovery reconciles clean managed worktrees, retains edits outside subsequent builds and retries interrupted missions under a process lock. Tested on intact storage. Disk loss and corrupt registries require intervention. |
+| M20 | Independent challenge failures now block release and trigger bounded repair. The [benchmark](benchmark.md) replayed 11 releases and 10 passed new cases, with coverage of seven problems. Larger unseen end-to-end trials remain open. |
 | M21 | Accelerated scheduler tests passed including detection of a missing sample. The real seven-day synthetic run started December 17. Check coverage on December 24. Long-running live engineering remains unproven. |
-| M22 | Verified offline staging with digest checks, replay, resource limits and a health probe. External deployment, monitoring and rollback remain open. |
+| M22 | Offline staging and monitored loopback deployments support automatic observed-winner selection with eligibility checks. External deployment and rollback still require an approved target and validation. |
 | M23 | Assessment checks observed outcomes against release identity and guardrails. Complete the field protocol before claiming participant benefit. |
-| M24 | Opt-in aggregate history is available to planners. Compare aided and unaided builds on unseen tasks before claiming improvement. |
+| M24 | Opt-in aggregate history reached the organizer in a [paired parcel build](autonomy.md). Both arms passed six fresh cases in seven calls each. Repeat on independent tasks before claiming improvement. |
 
 ## Reproduce the latest work
 

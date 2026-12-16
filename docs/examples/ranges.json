@@ -1,0 +1,34 @@
+{
+  "profile": "studio",
+  "kind": "library",
+  "delegate": true,
+  "auto_recover": true,
+  "problem": "Write a Python library tool.py with transform(text) returning a compact list of missing parcel numbers. Input is a whitespace separated list of positive ASCII decimal integers 1 to 9999, duplicates allowed. Return only gaps between the minimum and maximum as comma-separated ascending runs. A single missing number uses digits alone. A longer run uses first-last. Return an empty string if no gaps or blank. Return INVALID for any bad token. No final newline. app.py is supplied.",
+  "evidence": [
+    "Synthetic parcel rehearsal. A packer missed a gap because duplicate numbers increased the count.",
+    "Synthetic rehearsal. Another packer lost track of consecutive gaps. Compare scanning a set with walking sorted adjacent pairs."
+  ],
+  "examples": [
+    {
+      "input": "1 3 7",
+      "output": "2,4-6"
+    },
+    {
+      "input": "7 7 3 4",
+      "output": "5-6"
+    },
+    {
+      "input": "0 3",
+      "output": "INVALID"
+    },
+    {
+      "input": "",
+      "output": ""
+    }
+  ],
+  "budget": {
+    "max_candidates_per_experiment": 1,
+    "max_agent_calls": 14,
+    "max_iterations": 2
+  }
+}

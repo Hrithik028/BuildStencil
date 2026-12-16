@@ -55,7 +55,7 @@ def replay_release(archive, evidence, *, probe=_probe):
     return replay_project(archive, verify=verify)
 
 
-def verify_candidate(files, contract, reviewer, *, parent=None, probe=_probe, screenshot=None):
+def verify_candidate(files, contract, reviewer, *, parent=None, probe=_probe, screenshot=None, challenge=None):
     """Every archive must independently rebuild and reproduce its browser results."""
     validate_files([{"path": k, "contents": v} for k, v in files.items()])
     inherited, journey = [], []
@@ -64,6 +64,10 @@ def verify_candidate(files, contract, reviewer, *, parent=None, probe=_probe, sc
         replay_release(archive, prior, probe=probe)
         _, report = load_project(archive)
         inherited = report["plan"]["checks"]
+        previous = report["plan"].get("challenge")
+        if previous and challenge is not None and previous != challenge:
+            raise ReplayError("Parent challenge changed")
+        challenge = previous or challenge
         journey = prior["journey"]
     checks = combine_checks(inherited, contract["checks"])
     if contract["journey"][:len(journey)] != journey:
@@ -80,6 +84,11 @@ def verify_candidate(files, contract, reviewer, *, parent=None, probe=_probe, sc
     if not checks_passed(results, checks) or (not api and not observed):
         failed = [r["id"] for r in results if not r["passed"]]
         raise ReplayError(f"Verification failed: {failed or 'missing results'}")
+    if challenge is not None:
+        challenge = validate_checks(challenge)
+        extra = verify_http_project(files, challenge)
+        if not checks_passed(extra, challenge):
+            raise ReplayError("Independent challenge failed")
     review = reviewer(dict(files), deepcopy(checks), deepcopy(results), deepcopy(observed))
     if (not isinstance(review, dict) or review.get("approved") is not True
             or not isinstance(review.get("explanation"), str) or not review["explanation"].strip()):
@@ -89,6 +98,9 @@ def verify_candidate(files, contract, reviewer, *, parent=None, probe=_probe, sc
               "attempts": [{"checks": results, "review": {"approved": True}}]}
     if api:
         report["plan"]["kind"] = "api"
+    if challenge is not None:
+        report["plan"]["challenge"] = challenge
+        report["attempts"][-1]["challenge"] = extra
     archive = package_project(files, report)
     evidence = {"digest": sha(archive), "runtime": detect_runtime(files),
                 "journey": journey, "observations": observed,

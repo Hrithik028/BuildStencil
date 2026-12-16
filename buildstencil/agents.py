@@ -93,7 +93,15 @@ SCHEMAS = {
     "project_reviewer": object_schema(approved={"type": "boolean"}, explanation=TEXT),
 }
 SCHEMAS["scoped_builder"] = SCHEMAS["project_builder"]
+SCHEMAS["lead_builder"] = object_schema(
+    specialist=TEXT, files=SCHEMAS["project_builder"]["properties"]["files"])
 INSTRUCTIONS = {
+    "lead_builder": (
+        "Implement the assigned task, editing only owned paths. Set specialist to 'none' when "
+        "returning edits. If the task requires a different specialist, return no files and "
+        "specify a concise role and precise handoff in specialist, at most 500 characters. "
+        "The replacement inherits the exact task and ownership. No further delegation is available."
+    ),
     "architect": (
         "Design an independent verification contract for the owner's project. Give a precise public "
         "interface with all routes, methods, JSON fields, validation rules and DOM ids, omitting test "

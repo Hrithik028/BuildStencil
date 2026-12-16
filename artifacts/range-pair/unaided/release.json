@@ -1,0 +1,18 @@
+{
+  "digest": "0f5f96bf68ddae66818635ccfb1c6ad7a65d41c1316f811114987f15dc2ca6a6",
+  "runtime": "python",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "The implementation meets the brief. It validates every token as ASCII decimal digits representing 1\u20139999, deduplicates values, and scans strictly between the minimum and maximum to produce compact ascending runs without a trailing newline. Static review confirms that '1 1 4 6' returns '2-3,5', duplicates cannot change the result, and invalid tokens return INVALID. Blank and gap-free inputs return an empty string. The implementation is general, uses only the standard library, and works offline. All supplied startup and functional checks passed. No commands were run or files read during this review."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "kind": "api",
+  "commit": "88adfd21df52ba6d6860fa47538cf77c3ce02ae6",
+  "plan_digest": "0bbe94a6d15f37cf7ccd5505db1093956d5b826aaa5f02f3b5876e7bd5323b3f",
+  "generation": 1,
+  "evidence_digest": "689046a882fb575c86a9cfd26bd677f2a82f08de20fcb90f6e86e963e522a2b3",
+  "source_digest": "7f7f20f218c751d06171ffa070bba34489182be32087168666bad95e75f961ed"
+}

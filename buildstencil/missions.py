@@ -26,12 +26,13 @@ def intake(body: dict) -> dict:
     if profile not in ("research", "study", "cook", "codex", "adaptive", "discovery", "studio"):
         raise ValueError("Unknown mission profile")
     if profile in ("discovery", "adaptive", "studio"):
-        allowed.update(("documents", "public_sources"))
+        allowed.update(("documents", "public_sources", "auto_recover"))
     if profile == "discovery":
         allowed.update(("objective", "success_metric", "audience", "evidence", "budget", "audit"))
     if profile == "studio":
         allowed.update(("objective", "success_metric", "audience", "evidence", "budget", "skills",
-                        "runtime", "kind", "contract", "seed", "repair_limit", "learn_from", "examples"))
+                        "runtime", "kind", "contract", "seed", "repair_limit", "learn_from", "examples",
+                        "delegate", "challenge"))
     if profile == "adaptive":
         allowed.update(("objective", "success_metric", "audience", "deliverable", "runtime",
                         "skills", "evidence", "budget", "benchmark"))
@@ -62,6 +63,10 @@ def intake(body: dict) -> dict:
     if profile in ("discovery", "adaptive", "studio"):
         from buildstencil.library import validate_sources
         brief.update(validate_sources(body, public))
+        if type(body.get("auto_recover", False)) is not bool:
+            raise ValueError("auto_recover must be boolean")
+        if body.get("auto_recover"):
+            brief["auto_recover"] = True
     if profile == "discovery":
         if type(body.get("audit", False)) is not bool:
             raise ValueError("audit must be boolean")
@@ -69,6 +74,19 @@ def intake(body: dict) -> dict:
     if profile == "studio":
         from buildstencil.studio import settings
         brief.update(settings(body))
+        if "challenge" in body:
+            from buildstencil.agents import AgentError
+            from buildstencil.projects import validate_checks
+            try:
+                brief["challenge"] = validate_checks(body["challenge"])
+            except AgentError as exc:
+                raise ValueError("Invalid independent challenge") from exc
+        if type(body.get("delegate", False)) is not bool:
+            raise ValueError("delegate must be boolean")
+        if body.get("delegate"):
+            if not brief["repair_limit"]:
+                raise ValueError("Delegation requires a retry allowance")
+            brief["delegate"] = True
     if profile == "adaptive":
         from buildstencil.experiments import validate_benchmark
         brief["benchmark"] = validate_benchmark(body.get("benchmark"))

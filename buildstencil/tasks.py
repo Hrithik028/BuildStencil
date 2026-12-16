@@ -4,6 +4,7 @@ import copy
 import hashlib
 import json
 import math
+from dataclasses import dataclass
 from collections import deque
 from pathlib import Path
 from queue import Empty, Queue
@@ -59,9 +60,21 @@ def validate_plans(plans: dict) -> None:
                 owners[path] = name
 
 
-def codex_builder(context: dict, *, agent=None) -> dict[str, str]:
+@dataclass(frozen=True)
+class Handoff:
+    brief: str
+
+
+def codex_builder(context: dict, *, agent=None, delegate=False) -> dict[str, str] | Handoff:
     """Use a fresh read-only session for each task, without exposing Git."""
-    files = (agent or call_codex)("scoped_builder", context)["files"]
+    lead = delegate and context["attempt"] == 1 and context["task"] != "repair"
+    response = (agent or call_codex)("lead_builder" if lead else "scoped_builder", context)
+    files = response["files"]
+    if lead and response["specialist"] != "none":
+        request = response["specialist"]
+        if files != [] or not isinstance(request, str) or not request.strip() or len(request) > 500:
+            raise ValueError("Invalid specialist request")
+        return Handoff(request)
     if (not isinstance(files, list) or any(not isinstance(f, dict) or set(f) != {"path", "contents"}
                                            for f in files)):
         raise ValueError("Malformed builder output")
@@ -217,6 +230,13 @@ def run_teams(root: Path, plans: dict, builder=None, *, base_files=None, base_co
                         raise WorkspaceError("Revoked task lease")
                     if error:
                         raise WorkspaceError(error)
+                    if isinstance(edits, Handoff):
+                        if entry["attempt"] != 1 or max_attempts < 2 or available <= pending:
+                            raise WorkspaceError("No specialist allowance remaining")
+                        feedback = "You are the requested specialist. Keep the original scope. " + edits.brief
+                        retries[key] = 1, feedback
+                        entry.update(status="delegated", specialist=edits.brief)
+                        continue
                     entry["commit"] = workspace.commit(tree, edits, context["owns"])
                     if stopped():
                         raise WorkspaceError("Revoked task lease")

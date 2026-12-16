@@ -188,6 +188,7 @@ def _verify(owner, lease, agent, work, plan, results, parents, runtime, generati
                 try:
                     archive, evidence = verify_candidate(
                         files, plan["candidates"][arm], review, parent=parents.get(arm),
+                        challenge=lease.brief.get("challenge"),
                         screenshot=work.parent/f"{lease.mid}-{version}-failure.png")
                     break
                 except Exception as error:
@@ -395,7 +396,7 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
     lease.reserve(0,disk_bytes=2_000_000*len(arms))
     def build(context):
         lease.check()
-        return codex_builder(context,agent=agent)
+        return codex_builder(context, agent=agent, delegate=brief.get("delegate", False))
     results = run_teams(work,plans,build,parents=bases,base_files=None if bases else brief.get("seed"),
                         max_workers=min(8,limits["max_parallel_agents"]),
                         max_calls=remaining,reserve_calls=max(2,len(arms)) if dynamic else len(arms),

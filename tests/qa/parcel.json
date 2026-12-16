@@ -1,0 +1,70 @@
+{
+  "parcel": {
+    "releases": {
+      "aided": "range-pair/aided/release.zip",
+      "unaided": "range-pair/unaided/release.zip"
+    },
+    "checks": [
+      {
+        "id": "parcel-0",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"8 10 1 2 5 2\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"3-4,6-7,9\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "parcel-1",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"0002\\t0004\\n0002\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"3\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "parcel-2",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"3.0 1\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"INVALID\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "parcel-3",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"1 10000\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"INVALID\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "parcel-4",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"9999 1\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"2-9998\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "parcel-5",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"12 13 12\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      }
+    ]
+  }
+}

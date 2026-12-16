@@ -58,12 +58,22 @@ class Coordinator:
         self.agent = agent
 
     def __call__(self, lease):
+        recovery = None
+        work = self.store.path.parent / "products" / lease.mid
+        if lease.brief.get("auto_recover") and (work / "stencil.json").is_file():
+            from buildstencil.recovery import reconcile
+            recovery = reconcile(work, lease.check)
+        details = self._run(lease, work, recovery)
+        if recovery and any(recovery.values()):
+            details["recovery"] = recovery
+        return details
+
+    def _run(self, lease, work, recovery):
         mid, brief = lease.mid, lease.brief
         profile = brief.get("profile", "research")
-        work = self.store.path.parent / "products" / mid
         orphaned = len(list((work / "registry").glob("*.json")))
         pending = len(list((work / "trees").glob("*")))
-        if orphaned or pending:
+        if (orphaned or pending) and recovery is None:
             return {"progress": False, "waiting": True, "recovery": {
                 "registry_entries": orphaned, "worktrees": pending},
                 "next_action": "Inspect preserved worktrees and registered paths before resuming"}

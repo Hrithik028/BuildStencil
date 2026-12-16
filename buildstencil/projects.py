@@ -185,6 +185,10 @@ def load_project(data: bytes) -> tuple[dict[str, str], dict]:
             report = json.loads(read_artifact_file(archive, "report.json"))
         checks = validate_checks(report["plan"]["checks"])
         final = report["attempts"][-1]
+        if "challenge" in report["plan"]:
+            challenge = validate_checks(report["plan"]["challenge"])
+            if not checks_passed(final["challenge"], challenge):
+                raise ReplayError("Project archive has no passing challenge")
         if final["review"]["approved"] is not True or not checks_passed(final["checks"], checks):
             raise ReplayError("Project archive has no passing review")
         return files, report
@@ -204,6 +208,10 @@ def replay_project(data: bytes, *, verify=None) -> list[dict]:
             ensure_runtime()
             verify = verify_http_project
         results = verify(files, checks)
+        if "challenge" in report["plan"]:
+            extra = verify_http_project(files, report["plan"]["challenge"])
+            if extra != report["attempts"][-1]["challenge"]:
+                raise ReplayError("Independent challenge replay changed")
     except ContainerError as error:
         raise ReplayError(str(error)) from error
     if not checks_passed(results, checks) or results != report["attempts"][-1]["checks"]:
