@@ -1,0 +1,82 @@
+[
+  {
+    "id": "lift-0",
+    "method": "POST",
+    "path": "/run",
+    "body_json": "{\"input\":\"7 4 4 4\"}",
+    "status": 200,
+    "json_equals": "{\"output\":\"3\\n\"}",
+    "body_contains": [],
+    "json_nonempty": []
+  },
+  {
+    "id": "lift-1",
+    "method": "POST",
+    "path": "/run",
+    "body_json": "{\"input\":\"9 9 9 1\"}",
+    "status": 200,
+    "json_equals": "{\"output\":\"3\\n\"}",
+    "body_contains": [],
+    "json_nonempty": []
+  },
+  {
+    "id": "lift-2",
+    "method": "POST",
+    "path": "/run",
+    "body_json": "{\"input\":\"4 1 2 1\"}",
+    "status": 200,
+    "json_equals": "{\"output\":\"1\\n\"}",
+    "body_contains": [],
+    "json_nonempty": []
+  },
+  {
+    "id": "lift-3",
+    "method": "POST",
+    "path": "/run",
+    "body_json": "{\"input\":\"\"}",
+    "status": 200,
+    "json_equals": "{\"output\":\"INVALID\\n\"}",
+    "body_contains": [],
+    "json_nonempty": []
+  },
+  {
+    "id": "lift-4",
+    "method": "POST",
+    "path": "/run",
+    "body_json": "{\"input\":\"6 0\"}",
+    "status": 200,
+    "json_equals": "{\"output\":\"INVALID\\n\"}",
+    "body_contains": [],
+    "json_nonempty": []
+  },
+  {
+    "id": "lift-5",
+    "method": "POST",
+    "path": "/run",
+    "body_json": "{\"input\":\"10 3.5\"}",
+    "status": 200,
+    "json_equals": "{\"output\":\"INVALID\\n\"}",
+    "body_contains": [],
+    "json_nonempty": []
+  },
+  {
+    "id": "lift-6",
+    "method": "POST",
+    "path": "/run",
+    "body_json": "{\"input\":\"8\\t4\\n4 1\"}",
+    "status": 200,
+    "json_equals": "{\"output\":\"2\\n\"}",
+    "body_contains": [],
+    "json_nonempty": []
+  },
+  {
+    "id": "lift-7",
+    "method": "POST",
+    "path": "/run",
+    "body_json": "{\"input\":\"12 5 8 2 2 1\"}",
+    "status": 200,
+    "json_equals": "{\"output\":\"3\\n\"}",
+    "body_contains": [],
+    "json_nonempty": []
+  }
+]

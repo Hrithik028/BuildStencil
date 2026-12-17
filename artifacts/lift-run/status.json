@@ -1,0 +1,22 @@
+{
+  "mission": "eab10f3f707e430a8b5cc0d291fdfacf",
+  "revision": 3,
+  "status": "waiting_for_input",
+  "decision": "await_observations",
+  "exports": [
+    {
+      "version": "A-2",
+      "digest": "d5182892ab5ea08368e9b99a99b6ddd029b03fb7a1155ab60d4d356faaf12bd1",
+      "archive": "d5182892ab5ea08368e9b99a99b6ddd029b03fb7a1155ab60d4d356faaf12bd1/release.zip"
+    }
+  ],
+  "next_action": "Review verified previews and freeze an authorized trial against the current method.",
+  "costs": {
+    "calls": 7,
+    "remaining_calls": 5,
+    "downloads_reserved": 0,
+    "disk_bytes_reserved": 2000000,
+    "iterations": 1,
+    "monetary_cost": null
+  }
+}

@@ -1,5 +1,7 @@
 # BuildStencil
 
+Start or resume an [unattended mission](docs/autopilot.md) with `python -m buildstencil.autopilot docs/examples/lift.json artifacts/my-lift --watch --rehearse`. This live example can spend up to 12 model calls.
+
 Try the [Android carton calculator](artifacts/cartons.apk) or follow the [mobile and rollout guide](docs/mobile-and-rollout.md) to package an offline web release, migrate a SQLite database or rehearse a deployment.
 
 The [storage and recovery guide](docs/storage-and-recovery.md) covers SQLite apps, cross-drive restore, native desktop tools and opt-in web research. See the [second paired build](docs/room-trial.md) for results on an unseen booking problem.

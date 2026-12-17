@@ -31,6 +31,8 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 
 ## Reproduce the latest work
 
+Run the [mission supervisor](autopilot.md) to connect scheduling, local exports and eligible canary checks. A fresh freight-lift CLI passed eight extra checks and resumed without additional calls. This exercises a restart on one mission. The seven-day trial and participant evidence remain separate requirements.
+
 1. Run the [discovery example](studio.md) with the independent audit. Inspect the exact source quotes and identify the first observation that could disprove either proposed cause.
 2. Compare the [original cases](../tests/qa/discovery_cases.json) with the [review](../tests/qa/discovery_review.json). Test future improvements on a separate set. Keep the original scores.
 3. Replay the [two live missions](studio-results.md) locally. For a new trial, change the task, provide fresh examples and choose a finite budget.

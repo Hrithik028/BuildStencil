@@ -1,0 +1,58 @@
+{
+  "source": "synthetic",
+  "checks_digest": "8634840f37e5b782f91cd3661ccece9e8b9a4ec07bec2f7e6914343101e30b4d",
+  "versions": [
+    {
+      "version": "A-2",
+      "digest": "d5182892ab5ea08368e9b99a99b6ddd029b03fb7a1155ab60d4d356faaf12bd1",
+      "passed": true,
+      "results": [
+        {
+          "id": "startup",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "lift-0",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "lift-1",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "lift-2",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "lift-3",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "lift-4",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "lift-5",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "lift-6",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "id": "lift-7",
+          "passed": true,
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

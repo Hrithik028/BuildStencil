@@ -1,0 +1,18 @@
+{
+  "digest": "d5182892ab5ea08368e9b99a99b6ddd029b03fb7a1155ab60d4d356faaf12bd1",
+  "runtime": "python",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "The implementation meets the CLI and offline runtime requirements. It validates all tokens as positive ASCII integers and rejects oversized boxes before packing. Greedily taking the longest feasible prefix is optimal for ordered positive weights. Both specified risk cases produce the required outputs by inspection. All supplied verification checks passed. Exhaustive partition testing was not reported or performed."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "kind": "api",
+  "commit": "c384955439b7e080231b8996cea3cf41080c90dd",
+  "plan_digest": "77fae59f2133fab991a7b726845b234ad57387f17acfba19d5528ab25f3bbedb",
+  "generation": 1,
+  "evidence_digest": "ab78502e9e1ed8c17eb2316df96f379856f02b7baa9e3d23608d232c4fa2b6d5",
+  "source_digest": "d07e00a83f9c50e9a0684ec524af3c81d255a71e33dde33e0e6b926c9bfa1a3a"
+}
