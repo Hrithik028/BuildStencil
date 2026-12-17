@@ -26,7 +26,13 @@ FLASK_PREPARE = (
 )
 FLASK_PIN = sha256((FLASK_PREPARE + FLASK_LOCK).encode()).hexdigest()
 FLASK_IMAGE = "buildstencil-flask:3.1.2-" + FLASK_PIN[:16]
-IMAGES = {"python": PYTHON_IMAGE, "node": NODE_IMAGE, "flask": FLASK_IMAGE}
+IMAGES = {"python": PYTHON_IMAGE, "node": NODE_IMAGE, "flask": FLASK_IMAGE, "sqlite": PYTHON_BASE}
+
+
+def sandbox_storage(runtime):
+    if runtime == "sqlite":
+        return ("--tmpfs", "/data:rw,noexec,nosuid,nodev,size=16m,uid=65534,gid=65534,mode=0700")
+    return ()
 
 
 def detect_runtime(files: dict[str, str]) -> str:
@@ -37,6 +43,8 @@ def detect_runtime(files: dict[str, str]) -> str:
         raise ValueError("Expected an app.py or app.js entry point")
     if not files["app.py"].strip():
         raise ValueError("Expected a non-empty app.py")
+    if files.get("storage.txt", "").strip() == "stencil-sqlite-v1":
+        return "sqlite"
     for name, contents in files.items():
         if not name.endswith(".py"):
             continue
@@ -57,8 +65,11 @@ def runtime_dockerfile(name: str) -> str:
     if name not in IMAGES:
         raise ValueError("Unsupported application runtime")
     command = '["node", "app.js"]' if name == "node" else '["python", "-B", "app.py"]'
+    setup = ("RUN mkdir /data && chown 65534:65534 /data && chmod 700 /data\n"
+             "ENV STENCIL_DB=/data/app.sqlite\n" if name == "sqlite" else "")
     return (
         f"FROM {IMAGES[name]}\n"
+        f"{setup}"
         "WORKDIR /app\n"
         "COPY project/ /app/\n"
         "USER 65534:65534\n"
@@ -69,6 +80,10 @@ def runtime_dockerfile(name: str) -> str:
 
 def runtime_prompt(name: str) -> str:
     descriptions = {
+        "sqlite": ("Write storage.txt containing exactly stencil-sqlite-v1 and app.py using Python 3.12 "
+                   "standard library HTTP and sqlite3. Open os.environ['STENCIL_DB'] for persistent data. "
+                   "Use transactional, idempotent migrations with PRAGMA user_version. Never reset existing "
+                   "data. Only /data is writable. Start with python app.py"),
         "python": "Build a small Python 3.12 HTTP app using the standard library. Run it with python app.py",
         "flask": ("Build a Python 3.12 Flask 3.1.2 app. Import Flask from flask in app.py. "
                   "Disable debugging and reload. Start the server with python app.py"),

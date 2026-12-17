@@ -1,5 +1,7 @@
 # BuildStencil
 
+The [storage and recovery guide](docs/storage-and-recovery.md) covers SQLite apps, cross-drive restore, native desktop tools and opt-in web research. See the [second paired build](docs/room-trial.md) for results on an unseen booking problem.
+
 **BuildStencil investigates a problem, builds competing prototypes in independent Git worktrees and compares the results.** A local coordinator stores evidence and decisions in SQLite. Docker and browser checks establish which versions work. A separate trial ledger evaluates whether a version helps people.
 
 **Technical preview.** Start with the [operating guide](docs/operating-guide.md) and [pilot results](docs/pilot-results.md). The service supports scheduled research, offline examples, live Codex text-app experiments, artifact replay and signed observer records. The local scheduler passed its overnight recovery test on 15 December 2026. It resumed once after 13 hours and 35 minutes offline. Continuous uptime and human benefit remain unmeasured. Existing v0.4 project and router jobs remain available.

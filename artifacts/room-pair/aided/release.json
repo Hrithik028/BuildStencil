@@ -1,0 +1,18 @@
+{
+  "digest": "df73a204b05fc4f84bc9cabeb60259cf7e83025e79af27a94913997697562bef",
+  "runtime": "python",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "The implementation satisfies the brief and runtime requirements. Strict ASCII validation rejects malformed times, internal whitespace, invalid intervals, and endings beyond 24:00. The 1,440-element bytearray correctly counts unique half-open minutes regardless of booking order or duplication. Source review confirms the specified overlap case returns 90 in every order and 23:59-24:00 returns 1. All supplied verification checks passed. The tool has no import-time I/O, external dependencies, or integration requirements and works offline."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "kind": "api",
+  "commit": "3c3caf0fe664af8e817b10fe0fb3afe7274db3d1",
+  "plan_digest": "6d5708c7542882b6b85997b77d008f2b4c57d9a96a43941c46ac38743a3fcc6b",
+  "generation": 1,
+  "evidence_digest": "2bfaa3519016facc7aa76e673ac32426edb527f6a2f2287751db7446cf167b15",
+  "source_digest": "6a485dac008722318dcaea0e2262efa3f131b997405ced6ead521f737255e160"
+}

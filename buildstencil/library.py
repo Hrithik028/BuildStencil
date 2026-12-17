@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from base64 import b64decode
 from http.client import HTTPSConnection, HTTPException
 import json
+import os
 import re
 from urllib.parse import urlencode, urlsplit
 
@@ -15,6 +16,8 @@ DOC_HOSTS = {"docs.python.org", "developer.mozilla.org", "nodejs.org", "docs.git
 
 
 def _target(provider, query):
+    if provider == "web":
+        return "api.search.brave.com", "/res/v1/web/search?" + urlencode({"q": query, "count": 3})
     if provider == "github":
         return "api.github.com", "/search/repositories?" + urlencode({"q": query, "per_page": 3})
     if provider == "crossref":
@@ -25,7 +28,7 @@ def _target(provider, query):
         if (url.scheme == "https" and url.netloc in DOC_HOSTS and not url.query and not url.fragment
                 and re.fullmatch(r"/[A-Za-z0-9_./~-]*", url.path) and not url.path.startswith("//")):
             return url.netloc, url.path
-    raise ValueError("Choose github, crossref or an approved HTTPS documentation page")
+    raise ValueError("Choose web, github, crossref or an approved HTTPS documentation page")
 
 
 def validate_sources(body, public):
@@ -71,7 +74,13 @@ class _Page(HTMLParser):
 def fetch(host, path):
     connection = HTTPSConnection(host, timeout=8)
     try:
-        connection.request("GET", path, headers={"User-Agent": "BuildStencil/1.0 (research preview)"})
+        headers = {"User-Agent": "BuildStencil/1.0 (research preview)"}
+        if host == "api.search.brave.com":
+            token = os.getenv("BUILDSTENCIL_BRAVE_KEY")
+            if not token:
+                raise ValueError("No web search credential configured")
+            headers.update({"X-Subscription-Token": token, "Accept": "application/json"})
+        connection.request("GET", path, headers=headers)
         response = connection.getresponse()
         if response.status != 200:
             raise ValueError("Unexpected HTTP status")
@@ -84,7 +93,20 @@ def fetch(host, path):
 
 
 def _extract(provider, query, raw, deep=False):
-    if provider == "docs":
+    if provider == "web":
+        for item in json.loads(raw)["web"]["results"][:3]:
+            url = item["url"]
+            parsed = urlsplit(url)
+            if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+                    or len(url) > 2048 or any(c.isspace() for c in url)):
+                continue
+            page = _Page()
+            parts = [item["title"], item["description"]]
+            if deep:
+                parts.extend(item.get("extra_snippets", [])[:5])
+            page.feed(" ".join(parts))
+            yield url, "Search excerpt: " + " ".join(" ".join(page.text).split())[:4000]
+    elif provider == "docs":
         page = _Page()
         page.feed(raw)
         yield query, " ".join(" ".join(page.text).split())[:32000 if deep else 4000]
@@ -124,6 +146,8 @@ def collect(brief, previous, now, reserve, *, reader=None):
         deep = target.get("deep", False)
         if deep and provider == "crossref":
             path += "%2Cabstract"
+        if deep and provider == "web":
+            path += "&extra_snippets=true"
         reserve(calls=0, downloads=1)
         base = {"kind": provider, "visibility": "public", "observed_at": now}
         try:

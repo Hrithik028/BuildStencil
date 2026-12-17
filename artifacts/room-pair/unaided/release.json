@@ -1,0 +1,18 @@
+{
+  "digest": "59d0544803b7e82901a0a43818cb8ca9fc7349bbf3978d4318b7e22694ade0e3",
+  "runtime": "python",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "The source implements strict ASCII validation, immediate rejection of malformed ranges, and half-open marking in a 1,440-element bytearray. Static review confirms the specified overlap yields 90 minutes, duplicates preserve the result, and a full day yields 1440. The implementation generalizes to arbitrary booking orders and overlaps. All supplied verification checks passed. The standard-library runtime works offline without configuration."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "kind": "api",
+  "commit": "d43dcaa88b3f10d2cf6ec20ccba1afd87262cb3e",
+  "plan_digest": "4a2fb0f0bc6902e4426435b1c0318487de61e1982572cc661301c23c6f57ab0e",
+  "generation": 1,
+  "evidence_digest": "e377567fc4aa85106b5b2cc2e4a393a575d6ef5518a372f3c9b9a5371fd2f030",
+  "source_digest": "d88e272446395d28ffd4c982e3c6354e8d03bfd4f08a5ea18df09129869ecfb4"
+}

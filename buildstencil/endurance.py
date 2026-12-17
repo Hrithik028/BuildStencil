@@ -46,7 +46,9 @@ def sample(folder, clock=time.time):
         valid = (len(checks) == SLOTS and covered == set(range(SLOTS))
                  and max(gaps) <= STEP + 600 and not calls)
         done = slot >= SLOTS - 1
+        missed = sorted(set(range(slot)) - covered)
         result = dict(status=("passed" if valid else "incomplete") if done else "running",
+                      missed_slots=missed, coverage_intact=not missed and max(gaps) <= STEP + 600,
                       started=started, due=started + STEP*(SLOTS - 1), sampled=now,
                       calls=calls, checkpoints=len(checks), expected=SLOTS, max_gap_seconds=max(gaps),
                       scope="Synthetic process mission, scheduler reopened every six hours")
@@ -68,4 +70,7 @@ if __name__ == "__main__":
         print(json.dumps(status), flush=True)
         if not args.watch or status["status"] != "running":
             break
-        time.sleep(max(1, STEP - ((time.time() - status["started"]) % STEP)))
+        # Windows sleep timers can pause during suspend. Re-evaluate wall time after wake.
+        due = status["started"] + STEP * (1 + int((status["sampled"] - status["started"]) // STEP))
+        while (remaining := due - time.time()) > 0:
+            time.sleep(min(60, remaining))

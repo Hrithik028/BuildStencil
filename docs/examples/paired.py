@@ -1,4 +1,4 @@
-"""Build two parcel tools with identical budgets and one history treatment."""
+"""Build two tools with identical budgets and one history treatment."""
 import argparse
 import json
 from pathlib import Path
@@ -13,9 +13,11 @@ from buildstencil.releases import Releases, replay_release
 from buildstencil.scheduler import Scheduler
 
 
-def run(root):
-    suite = json.loads(Path("tests/qa/parcel.json").read_text())
-    task = json.loads(Path("docs/examples/ranges.json").read_text())
+def run(root, case="parcel"):
+    stem = {"parcel":"range", "room":"room"}[case]
+    name = "ranges" if case == "parcel" else "room"
+    suite = json.loads(Path(f"tests/qa/{case}.json").read_text(encoding="utf8"))
+    task = json.loads(Path(f"docs/examples/{name}.json").read_text(encoding="utf8"))
     history = Path("artifacts/adaptive/136f88168051/A-2.zip")
     package = history.read_bytes(), json.loads(history.with_suffix(".json").read_text())
     replay_release(*package)
@@ -24,13 +26,13 @@ def run(root):
     root.mkdir(parents=True, exist_ok=False)
     print(root, order, flush=True)
     for arm in order:
-        folder = root / "range-pair" / arm
+        folder = root / f"{stem}-pair" / arm
         store = MissionStore(folder / "missions.db")
         old = store.create(dict(json.loads(Path("docs/examples/durations.json").read_text()),
                                 request_id="history"))
         releases = Releases(store)
         releases.save(old["id"], "A-2", package, revision=1)
-        request = dict(task, request_id="parcel")
+        request = dict(task, request_id=case)
         if arm == "aided":
             request["learn_from"] = [old["id"]]
         mid = store.create(request)["id"]
@@ -58,5 +60,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", required=True,
                         help="Use up to 14 model calls per arm in fresh mission databases")
-    parser.parse_args()
-    run(Path("artifacts") / ("paired-" + uuid4().hex[:12]))
+    parser.add_argument("--case", choices=["parcel", "room"], default="parcel")
+    args = parser.parse_args()
+    run(Path("artifacts") / ("paired-" + uuid4().hex[:12]), args.case)

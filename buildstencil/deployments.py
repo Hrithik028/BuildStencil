@@ -19,7 +19,7 @@ from buildstencil.containers import PYTHON_IMAGE, RUN_OPTIONS, docker, ensure_ru
 from buildstencil.mission_store import MissionStore
 from buildstencil.projects import load_project
 from buildstencil.releases import Releases, replay_release
-from buildstencil.runtimes import detect_runtime, runtime_dockerfile
+from buildstencil.runtimes import detect_runtime, runtime_dockerfile, sandbox_storage
 
 
 class DeploymentError(RuntimeError):
@@ -53,7 +53,7 @@ def _runtime(archive, name):
     if built.returncode:
         raise DeploymentError("build_failed")
     try:
-        launched = docker("run", *RUN_OPTIONS, "--detach", "--network=none", "--name", name, name)
+        launched = docker("run", *RUN_OPTIONS, *sandbox_storage(runtime), "--detach", "--network=none", "--name", name, name)
         if launched.returncode:
             raise DeploymentError("launch_failed")
         container_id = launched.stdout.strip()

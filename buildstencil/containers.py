@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from buildstencil.runtimes import (FLASK_IMAGE, FLASK_LOCK, FLASK_PIN, FLASK_PREPARE, IMAGES,
                                    NODE_IMAGE, PYTHON_BASE, PYTHON_IMAGE, detect_runtime,
-                                   runtime_dockerfile)
+                                   runtime_dockerfile, sandbox_storage)
 
 
 DOCKERFILE = runtime_dockerfile("python")
@@ -96,7 +96,7 @@ def verify_http_project(files: dict[str, str], checks: list[dict], *, browser=No
             if built.returncode != 0:
                 raise ContainerError("Docker could not build the deployment image")
             app = docker(
-                "run", *RUN_OPTIONS, "--detach", "--name", candidate, "--network=none",
+                "run", *RUN_OPTIONS, *sandbox_storage(runtime), "--detach", "--name", candidate, "--network=none",
                 candidate,
             )
             if app.returncode != 0:

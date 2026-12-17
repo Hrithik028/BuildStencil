@@ -86,7 +86,7 @@ def settings(body):
         raise ValueError("Examples are for CLI and library projects")
     runtime = body.get("runtime", "auto")
     limit = body.get("repair_limit", 2)
-    if kind not in ("web", "api", "cli", "library") or runtime not in ("auto", "python", "node", "flask"):
+    if kind not in ("web", "api", "cli", "library") or runtime not in ("auto", "python", "node", "flask", "sqlite"):
         raise ValueError("Choose web, api, cli or library on a supported runtime")
     if type(limit) is not int or not 0 <= limit <= 3:
         raise ValueError("Choose zero to three repair rounds")
@@ -99,6 +99,8 @@ def settings(body):
         except AgentError as exc:
             raise ValueError(str(exc)) from exc
         stack = detect_runtime(seed)
+        if runtime == "sqlite" and stack == "python":
+            stack = runtime
         if runtime not in ("auto", stack):
             raise ValueError("Runtime must match imported snapshot")
         runtime = stack
@@ -119,6 +121,7 @@ def strategy_for(brief, report=None):
                 roles=["analyst", "researcher", "critic", "organizer", "independent reviewer"],
                 specialists=[], max_tasks_per_arm=8,
                 tradeoffs={"python": "No third-party packages. Implement HTTP routing explicitly.",
+                           "sqlite": "Python sqlite3 with temporary test storage and a persistent staging volume.",
                            "node": "Shared JavaScript across client and server. Built-in modules only.",
                            "flask": "Concise routing and JSON handling. Requires a prepared wheel image."})
 
@@ -171,6 +174,8 @@ def _tasks(proposal, context, files):
         raise ValueError("Team omitted or changed the runtime entry point")
     if entry == "tool.py" and ("app.py" in assigned or "tool.py" not in assigned):
         raise ValueError("Assign tool.py and preserve the reserved adapter app.py")
+    if "stencil-sqlite-v1" in context.get("runtime", "") and "storage.txt" not in assigned | files.keys():
+        raise ValueError("Assign storage.txt with the SQLite marker")
     validate_snapshot(files | {name: "#" for name in assigned}, complete=True)
     validate_plans({"candidate": tasks})
     # Every builder sees its protocols, never its rival or the held-out cases.

@@ -109,6 +109,10 @@ def stage(store, mid, version, output, mode="recommended"):
                    cpus=1, restart="on-failure:3",
                    healthcheck=dict(test=health, interval="15s", timeout="5s", retries=3))
     compose = dict(services={"app": service})
+    if runtime == "sqlite":
+        volume = "data_" + expected[:16]
+        compose["volumes"] = {volume: {}}
+        service["volumes"] = [volume + ":/data"]
     contents = {"project/" + name: text for name, text in files.items()}
     contents.update({"Dockerfile": runtime_dockerfile(runtime), "compose.yaml": json.dumps(compose, indent=2),
                      "release.json": json.dumps(dict(mode=mode, digest=expected, runtime=runtime))})

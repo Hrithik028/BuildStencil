@@ -1,0 +1,18 @@
+{
+  "digest": "877ab9d8912aa86b82fd819302c848d1c4f0a7af545d4e328eae677a9d0903ef",
+  "runtime": "sqlite",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "The implementation meets the brief and runtime requirements. It validates arbitrary ticket keys, uses a SQLite primary key with transactional conflict handling, reads the count within the same transaction, and commits before responding. The idempotent v1 migration preserves existing records. All supplied checks passed. Concurrent submissions and restart persistence are supported by the source but were not independently exercised in the supplied results. No external integrations are required."
+  },
+  "parent_digest": null,
+  "check_count": 5,
+  "kind": "api",
+  "commit": "bf06996d4635729cee6bb553c2496d59dcfcde60",
+  "plan_digest": "4c7d916f1d5508b334dde0b648f819dfcd2c3f00f951401558b6508b74d2bd64",
+  "generation": 1,
+  "evidence_digest": "70e12dbd4f53adaba333ac0cf064464328b1da5aae052b067548f8b585d73484",
+  "source_digest": "3e4999955ad154571b948b691d66b543a51cc662cbb1a166a0d49f0188c8d6fb"
+}

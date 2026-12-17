@@ -1,0 +1,90 @@
+{
+  "room": {
+    "releases": {
+      "aided": "room-pair/aided/release.zip",
+      "unaided": "room-pair/unaided/release.zip"
+    },
+    "checks": [
+      {
+        "id": "room-0",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"00:00-24:00\\n11:10-11:11\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"1440\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "room-1",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"12:00-12:10\\n11:55-12:03\\n12:10-12:11\\n11:55-12:03\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"16\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "room-2",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"\\n  01:59-02:00 \\r\\n03:30-04:00\\n\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"31\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "room-3",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"00:00-04:00\\n23:58-24:01\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"INVALID\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "room-4",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"9:00-10:00\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"INVALID\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "room-5",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"１２:００-13:00\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"INVALID\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "room-6",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"12:00 -13:00\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"INVALID\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "room-7",
+        "method": "POST",
+        "path": "/run",
+        "body_json": "{\"input\":\"23:00-00:01\"}",
+        "status": 200,
+        "json_equals": "{\"output\":\"INVALID\"}",
+        "json_nonempty": [],
+        "body_contains": []
+      }
+    ]
+  }
+}

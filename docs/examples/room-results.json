@@ -1,0 +1,126 @@
+{
+  "source": "synthetic",
+  "problems": {
+    "room": {
+      "releases": {
+        "aided": {
+          "release": "release.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "df73a204b05fc4f84bc9cabeb60259cf7e83025e79af27a94913997697562bef",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-1",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-2",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-3",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-4",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-5",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-6",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-7",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        },
+        "unaided": {
+          "release": "release.zip",
+          "replay": true,
+          "passed": true,
+          "digest": "59d0544803b7e82901a0a43818cb8ca9fc7349bbf3978d4318b7e22694ade0e3",
+          "results": [
+            {
+              "id": "startup",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-0",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-1",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-2",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-3",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-4",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-5",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-6",
+              "passed": true,
+              "status": 200
+            },
+            {
+              "id": "room-7",
+              "passed": true,
+              "status": 200
+            }
+          ]
+        }
+      },
+      "solved": true,
+      "contract": "7a656fc715a28e5e13bf2682583219f88ac935290b637f3a4a40f1a1e641f86c"
+    }
+  },
+  "solved": 1,
+  "passed": 2,
+  "total": 2,
+  "paired": {
+    "aided_only": 0,
+    "unaided_only": 0,
+    "both": 1,
+    "neither": 0
+  }
+}

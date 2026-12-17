@@ -1,0 +1,71 @@
+{
+  "profile": "studio",
+  "kind": "api",
+  "runtime": "sqlite",
+  "problem": "Build a persistent ticket counter API. GET /tickets returns JSON count of distinct entries. POST /tickets accepts JSON {key: string} with one to twenty lowercase ASCII letters. Insert once, returning 201 or 409 on duplicates, both with current JSON count. Invalid input returns 400. Use Python sqlite3 with STENCIL_DB, migration v1 and durable transactions. Preserve all records on restart. Include storage.txt containing stencil-sqlite-v1. Serve GET /healthz.",
+  "evidence": [
+    "Synthetic desk rehearsal. A volunteer counted the same ticket twice after an app restart.",
+    "Synthetic second shift. Lost tickets after a laptop restart. Compare using unique key inserts with a transaction checking existence."
+  ],
+  "contract": {
+    "interface": "Build a persistent ticket counter API. GET /tickets returns JSON count of distinct entries. POST /tickets accepts JSON {key: string} with one to twenty lowercase ASCII letters. Insert once, returning 201 or 409 on duplicates, both with current JSON count. Invalid input returns 400. Use Python sqlite3 with STENCIL_DB, migration v1 and durable transactions. Preserve all records on restart. Include storage.txt containing stencil-sqlite-v1. Serve GET /healthz.",
+    "checks": [
+      {
+        "id": "empty",
+        "method": "GET",
+        "path": "/tickets",
+        "body_json": "",
+        "status": 200,
+        "json_equals": "{\"count\":0}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "insert",
+        "method": "POST",
+        "path": "/tickets",
+        "body_json": "{\"key\":\"abc\"}",
+        "status": 201,
+        "json_equals": "{\"count\":1}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "repeat",
+        "method": "POST",
+        "path": "/tickets",
+        "body_json": "{\"key\":\"abc\"}",
+        "status": 409,
+        "json_equals": "{\"count\":1}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "second",
+        "method": "POST",
+        "path": "/tickets",
+        "body_json": "{\"key\":\"xyz\"}",
+        "status": 201,
+        "json_equals": "{\"count\":2}",
+        "json_nonempty": [],
+        "body_contains": []
+      },
+      {
+        "id": "final",
+        "method": "GET",
+        "path": "/tickets",
+        "body_json": "",
+        "status": 200,
+        "json_equals": "{\"count\":2}",
+        "json_nonempty": [],
+        "body_contains": []
+      }
+    ],
+    "journey": []
+  },
+  "budget": {
+    "max_candidates_per_experiment": 1,
+    "max_agent_calls": 14,
+    "max_iterations": 2
+  }
+}

@@ -49,7 +49,7 @@ def _release(row, mid, suspended):
     return {
         "version": version, "status": status,
         "kind": "api" if evidence.get("kind") == "api" else "web",
-        "runtime": evidence.get("runtime", "python") if evidence.get("runtime","python") in ("python","node","flask") else None,
+        "runtime": evidence.get("runtime", "python") if evidence.get("runtime","python") in ("python","node","flask","sqlite") else None,
         "url": f"/missions/{mid}/releases/{version}/artifact" if status == "verified" else None,
         "checks": evidence.get("check_count"), "browser_observations": len(evidence.get("observations", [])),
         "approved": evidence.get("review", {}).get("approved") is True,

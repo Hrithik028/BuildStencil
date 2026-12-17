@@ -29,7 +29,9 @@ def _runtime(brief, request):
     selected = brief.get("runtime", "auto")
     skills = " ".join(brief.get("skills", [])).casefold()
     possible = {"python", "node", "flask"}
-    for pattern, choices in ((_NODE, {"node"}), (_PYTHON, {"python", "flask"}), (_FLASK, {"flask"})):
+    if selected == "sqlite":
+        possible.add("sqlite")
+    for pattern, choices in ((_NODE, {"node"}), (_PYTHON, {"python", "flask", "sqlite"}), (_FLASK, {"flask"})):
         negative = r"\b(?:no|avoid|without|exclude|do not use)\s+" + pattern
         if re.search(negative, request):
             possible -= choices
@@ -46,7 +48,7 @@ def _runtime(brief, request):
     for name, pattern in preferences:
         if name in possible and re.search(pattern, skills):
             return name, "The runtime fits the stated constraints and available skills."
-    runtime = next(name for name in ("python", "node", "flask") if name in possible)
+    runtime = next(name for name in ("python", "node", "flask", "sqlite") if name in possible)
     return runtime, ("The runtime satisfies the requested stack and constraints." if len(possible) == 1
                      else "The standard Python runtime covers the task without additional dependencies.")
 
