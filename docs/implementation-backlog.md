@@ -24,10 +24,10 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M18 | A [live SQLite app](storage-and-recovery.md) survived container replacement and rejected duplicate submissions. Additive migration preserved two records across schema versions on separate volumes. Hosted cutover and long-running application validation remain open. |
 | M19 | Automatic interrupted-mission recovery and managed checkout reconciliation passed tests. A cross-drive database and Git recovery drill succeeded. Restore requires a trusted snapshot, digest and fresh directory. External application volumes need separate backups. |
 | M20 | Independent challenge failures now block release and trigger bounded repair. The [benchmark](benchmark.md) replayed 11 releases and 10 passed new cases, with coverage of seven problems. Larger unseen end-to-end trials remain open. |
-| M21 | The original seven-day synthetic trial missed slot 1 and cannot pass. A new suspend-aware run started December 17 and is due December 24 at 15:18 Sydney time. Check all 29 slots. Long-running live engineering remains unproven. |
-| M22 | Observed-winner selection and monitored loopback deployment work. A [temporary local canary](mobile-and-rollout.md) passed three health probes and cleanup. The optional Docker SSH route requires a named target and observed selection. Production traffic switching and rollback remain untested. |
+| M21 | Both prior runs exceeded the maximum gap. The [Windows scheduled trial](continuity.md) first ran successfully December 18. Check all 29 slots on December 25 at 01:28 Sydney time. |
+| M22 | The [local cutover drill](continuity.md) served two releases on one address and rolled back after an injected failure. Hosted production cutover, writes and rollback remain unverified. |
 | M23 | Assessment checks observed outcomes against release identity and guardrails. Complete the field protocol before claiming participant benefit. |
-| M24 | The [parcel](autonomy.md) and [room](room-trial.md) experiments both tied on held-out cases and call count. History reached the aided planners. No gain established. |
+| M24 | The parcel and room experiments tied with count-only history. Studio now includes fixed guidance from verified same-runtime repairs. Independent evidence of improvement remains outstanding. |
 
 ## Reproduce the latest work
 

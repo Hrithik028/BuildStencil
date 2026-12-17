@@ -32,6 +32,24 @@ def fixture():
     return dict(comparisons=[comparison], releases=[release], recommendation="A")
 
 
+def test_repair_lessons_require_verified_lineage_and_redact_payloads(tmp_path, monkeypatch):
+    from contextlib import closing
+    store = MissionStore(tmp_path / "test.db")
+    mid = store.create(dict(problem="test", request_id="create"))["id"]
+    report = fixture()
+    monkeypatch.setattr(operations, "mission_report", lambda *_: report)
+    build = dict(status="verified", digest="digest", previous_attempt=dict(
+        diagnosis="contract", error="private", previous_attempt=dict(diagnosis="private")))
+    with closing(store.connect()) as db, db:
+        store._append(db, "checkpoint", dict(request_id="step"),
+                      dict(id=mid, revision=2, details=dict(builds={"A": build})), 1)
+    lessons = operations.repair_lessons(store, [mid, mid], "python")
+    assert len(lessons) == 1 and lessons[0]["count"] == 1 and "private" not in str(lessons)
+    assert not operations.repair_lessons(store, [mid], "node")
+    report["releases"][0]["status"] = "suspended"
+    assert not operations.repair_lessons(store, [mid], "python")
+
+
 def test_decision_gates():
     good = fixture()
     assert operations.assess(good)["decision"] == "recommended"

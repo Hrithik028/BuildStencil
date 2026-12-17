@@ -1,5 +1,6 @@
 """Evidence-linked release assessment, opt-in technical history and staging exports."""
 import argparse
+from contextlib import closing
 import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -35,6 +36,39 @@ def assess(report):
         decision = "recommended" if any(v["recommended"] for v in versions) else "hold"
     return dict(decision=decision, versions=versions, observed=latest,
                 synthetic_excluded=len(report["comparisons"]) - len(observed))
+
+
+def repair_lessons(store, ids, runtime):
+    """Summarize same-runtime failure categories that preceded verified repairs."""
+    hints = {
+        "startup": "Check startup, binding and imports before integration.",
+        "browser": "Assign explicit ownership for browser interactions and visible feedback.",
+        "contract": "Check edge inputs and state transitions against the public interface.",
+        "review_rejected": "Review requirements and concurrency before submitting edits.",
+        "runtime": "Check runtime compatibility and entry point ownership.",
+    }
+    totals = {}
+    with closing(store.connect()) as db:
+        for mid in dict.fromkeys(ids):
+            verified = {r["version"]: r["digest"] for r in mission_report(store, mid)["releases"]
+                        if r["runtime"] == runtime and r["status"] == "verified" and r["approved"]}
+            rows = db.execute("""SELECT response FROM mission_events WHERE mission_id=?
+                                 AND operation='checkpoint' ORDER BY revision DESC LIMIT 32""", (mid,))
+            for row in rows:
+                builds = json.loads(row[0]).get("details", {}).get("builds", {})
+                for version, build in builds.items():
+                    if (version not in verified or build.get("status") != "verified"
+                            or build.get("digest") != verified[version]):
+                        continue
+                    del verified[version]
+                    prior = build.get("previous_attempt")
+                    while prior:
+                        key = prior.get("diagnosis")
+                        if key in hints:
+                            totals[key] = totals.get(key, 0) + 1
+                        prior = prior.get("previous_attempt")
+    return [dict(category=k, count=totals[k], guidance=hints[k])
+            for k in sorted(totals, key=lambda k: (-totals[k], k))]
 
 
 def experience(store, ids):

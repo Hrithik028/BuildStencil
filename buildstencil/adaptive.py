@@ -358,9 +358,12 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
                     "metric":brief["success_metric"],"constraints":brief["constraints"],
                     "change_requests":[n["text"] for n in notes[-4:]],"field_evaluation":outcome}
     if dynamic and brief.get("learn_from"):
-        from buildstencil.operations import experience
+        from buildstencil.operations import experience, repair_lessons
         history = experience(store, brief["learn_from"])
         requirements["prior_runtime_counts"] = strategy["prior_runtime_counts"] = history
+        lessons = repair_lessons(store, brief["learn_from"], runtime)
+        if lessons:
+            requirements["prior_repairs"] = strategy["prior_repairs"] = lessons
     candidates = {}
     if dynamic:
         remaining = lease.scheduler.status(mid)["remaining_calls"]
