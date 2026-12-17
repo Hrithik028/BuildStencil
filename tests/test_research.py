@@ -76,6 +76,19 @@ def researcher(role, context):
     return response
 
 
+def test_only_failed_role_retries_with_citation_validation():
+    calls = []
+    def run(role, context):
+        calls.append(role)
+        result = researcher(role, context)
+        if role == "critic" and "correction" not in context:
+            result["findings"][0]["quote"] = "fabricated quote"
+        return result
+    report = investigate(PROBLEM, EVIDENCE, agent=run, retry=True)
+    assert report["calls"] == 4 and calls.count("critic") == 2
+    assert "fabricated quote" not in json.dumps(report)
+
+
 def test_independent_sessions_critical_review_and_cache():
     barrier = Barrier(2, timeout=5)
     called = []

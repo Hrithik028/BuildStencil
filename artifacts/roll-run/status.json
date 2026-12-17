@@ -1,0 +1,27 @@
+{
+  "mission": "1b58fd4363744fd69de01be54030ae13",
+  "revision": 5,
+  "status": "waiting_for_input",
+  "decision": "await_observations",
+  "exports": [
+    {
+      "version": "A-4",
+      "digest": "06d9f8dc4022de1aa80e92a1d2002930ff9e72e9ee0a8704b3ade948cf5d2d70",
+      "archive": "06d9f8dc4022de1aa80e92a1d2002930ff9e72e9ee0a8704b3ade948cf5d2d70/release.zip"
+    },
+    {
+      "version": "B-4",
+      "digest": "129264b14ad59f4d10af4f8f237812919053bac483815c81ec49513d57594080",
+      "archive": "129264b14ad59f4d10af4f8f237812919053bac483815c81ec49513d57594080/release.zip"
+    }
+  ],
+  "next_action": "Review verified previews and freeze an authorized trial against the current method.",
+  "costs": {
+    "calls": 16,
+    "remaining_calls": 6,
+    "downloads_reserved": 0,
+    "disk_bytes_reserved": 4000000,
+    "iterations": 1,
+    "monetary_cost": null
+  }
+}

@@ -80,6 +80,7 @@ def _research(details):
         "route": details.get("strategy",{}).get("route"),
         "runtime": details.get("strategy",{}).get("runtime"),
         "benchmark_digest": _fingerprint(details.get("evaluation",{}).get("benchmark_digest")),
+        "challenge_digest": _fingerprint(details.get("challenge_digest")),
         "withheld": details.get("evaluation",{}).get("withheld"),
     }
 

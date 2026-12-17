@@ -113,7 +113,7 @@ def strategy_for(brief, report=None):
     if selected["route"] != "web":
         return selected
     count = selected["max_candidates"]
-    minimum = 3 + int(not brief["contract"]) + 3 * count
+    minimum = 3 + int(not brief["contract"]) + 3 * count + 2 * int(brief.get("auto_challenge", False))
     if brief["limits"]["max_agent_calls"] < minimum:
         return dict(selected, route="investigation", runtime=None,
                     rationale="Not enough calls for research, team planning, building and review.")

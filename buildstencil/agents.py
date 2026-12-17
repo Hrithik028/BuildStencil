@@ -93,9 +93,24 @@ SCHEMAS = {
     "project_reviewer": object_schema(approved={"type": "boolean"}, explanation=TEXT),
 }
 SCHEMAS["scoped_builder"] = SCHEMAS["project_builder"]
+SCHEMAS["challenge_writer"] = SCHEMAS["project_planner"]
+SCHEMAS["challenge_auditor"] = SCHEMAS["project_reviewer"]
 SCHEMAS["lead_builder"] = object_schema(
     specialist=TEXT, files=SCHEMAS["project_builder"]["properties"]["files"])
 INSTRUCTIONS = {
+    "challenge_writer": (
+        "Design 3 to 6 independent HTTP tests for a fresh instance using only the stated interface. "
+        "Return in_scope false for ambiguity. Use new inputs, never repeat the existing requests. "
+        "Use short lowercase alphabetic ids. Body_json and json_equals are serialized JSON object "
+        "strings or empty strings, unused arrays empty. Include a successful JSON assertion. "
+        "For cli and library send POST /run with JSON input string field and expect status 200 "
+        "and JSON output string field, preserving exact whitespace. Include boundary cases."
+    ),
+    "challenge_auditor": (
+        "Independently solve each case from the original requirements, tracking state in order "
+        "from an empty instance. Reject ambiguity, unstated expectations, incorrect answers, "
+        "wrong response formats, and trivial assertions. Explain your decision."
+    ),
     "lead_builder": (
         "Implement the assigned task, editing only owned paths. Set specialist to 'none' when "
         "returning edits. If the task requires a different specialist, return no files and "

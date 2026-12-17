@@ -1,0 +1,18 @@
+{
+  "digest": "06d9f8dc4022de1aa80e92a1d2002930ff9e72e9ee0a8704b3ade948cf5d2d70",
+  "runtime": "python",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "The source correctly validates ASCII digits, numeric bounds, leading zeros, and banner capacity. It processes banners in arrival order, counts discarded remainders and the final unused tail, and returns exact strings without newlines. Static review confirms the three required risk cases return 12, 4, and 0 respectively. The implementation generalizes beyond the probes, uses only the standard library, and requires no external integrations or writable files. All supplied verification checks passed."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "kind": "api",
+  "commit": "4ecab0f25d9172e3eb6a57d623026fc30e501038",
+  "plan_digest": "01d0fc7baec5d00b682f62923be012653ba25be8b2aceeffae57607409d1f870",
+  "generation": 1,
+  "evidence_digest": "3fb7cafcaa8db00b8463ee690cd5db2bfccec03abb2cdbfcd727e00e99b5eca1",
+  "source_digest": "cec9953cde7d57e674642c6da7c14eee3d5ab79c7f6ffdbe1d4afa00d9150921"
+}

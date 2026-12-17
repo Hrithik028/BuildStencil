@@ -32,7 +32,7 @@ def intake(body: dict) -> dict:
     if profile == "studio":
         allowed.update(("objective", "success_metric", "audience", "evidence", "budget", "skills",
                         "runtime", "kind", "contract", "seed", "repair_limit", "learn_from", "examples",
-                        "delegate", "challenge"))
+                        "delegate", "challenge", "auto_challenge"))
     if profile == "adaptive":
         allowed.update(("objective", "success_metric", "audience", "deliverable", "runtime",
                         "skills", "evidence", "budget", "benchmark"))
@@ -74,6 +74,12 @@ def intake(body: dict) -> dict:
     if profile == "studio":
         from buildstencil.studio import settings
         brief.update(settings(body))
+        if type(body.get("auto_challenge", False)) is not bool:
+            raise ValueError("auto_challenge must be boolean")
+        if body.get("auto_challenge"):
+            if "challenge" in body:
+                raise ValueError("Choose automatic or supplied challenge")
+            brief["auto_challenge"] = True
         if "challenge" in body:
             from buildstencil.agents import AgentError
             from buildstencil.projects import validate_checks

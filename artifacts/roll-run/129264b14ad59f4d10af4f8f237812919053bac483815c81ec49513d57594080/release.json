@@ -1,0 +1,18 @@
+{
+  "digest": "129264b14ad59f4d10af4f8f237812919053bac483815c81ec49513d57594080",
+  "runtime": "python",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "The implementation satisfies the brief and works offline using only the standard library. It validates ASCII digits, bounds, leading zeros, and banner sizes. The allocation logic preserves arrival order and produces 0 and 10 for the two specified risk cases. For every valid sequence, total opened capacity minus banner usage equals discarded remainders plus the final unused tail. The supplied startup and example checks all passed. Static review found no probe-specific behavior or runtime issues. No commands were executed."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "kind": "api",
+  "commit": "ecdb0ded807f34f604902ab72124a5442db4021c",
+  "plan_digest": "01d0fc7baec5d00b682f62923be012653ba25be8b2aceeffae57607409d1f870",
+  "generation": 1,
+  "evidence_digest": "3fb7cafcaa8db00b8463ee690cd5db2bfccec03abb2cdbfcd727e00e99b5eca1",
+  "source_digest": "f2d24e98af4c12b145317e0aed984995719003a2ebb9542432cf6970a37b465c"
+}

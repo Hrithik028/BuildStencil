@@ -294,6 +294,12 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
     store = owner.store
     previous_plan, outcome = experiment_context(store,mid)
     dynamic = brief["profile"] == "studio"
+    frozen = None
+    if brief.get("auto_challenge"):
+        from buildstencil import challenges
+        frozen = challenges.load(store, mid)
+        if frozen:
+            brief["challenge"] = frozen["checks"]
     selector = studio.strategy_for if dynamic else select_strategy
     strategy = selector(brief)
     available = lease.scheduler.status(mid)["remaining_calls"]
@@ -308,6 +314,7 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
         return dict(summary,next_action="Insufficient remaining calls for the next complete experiment")
     records = _sources(brief,sources,outcome)
     report = investigate(brief["problem"],records,previous=previous,now=store.clock(),cap=64,
+                         retry=brief.get("auto_recover", False) and available >= strategy["calls_required"] + 3,
                          parallel=limits["max_parallel_agents"],
                          agent=agent if strategy["route"]=="web" else None)
     strategy = selector(brief,report)
@@ -334,7 +341,9 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
     runtime = strategy["runtime"]
     runtime_text = runtime_prompt(runtime)
     ensure_runtime(runtime)
-    if previous_plan:
+    if frozen:
+        benchmark = frozen["benchmark"]
+    elif previous_plan:
         # Reuse the complete independent case bank. No redefinition after seeing results.
         old = next(iter(previous_plan["candidates"]))
         builder_input(previous_plan,old)
@@ -348,6 +357,12 @@ def iterate(owner, lease, work, agent, previous, sources, versions, notes, prior
             return dict(summary,waiting=True,next_action="The requested capabilities exceed this project runtime.")
     else:
         benchmark = shared_contract(dict(brief,runtime=runtime),agent,runtime_text)
+    if brief.get("auto_challenge"):
+        frozen = frozen or challenges.prepare(store, lease, benchmark, agent)
+        if not frozen:
+            return dict(summary, waiting=True, next_action="Resolve independent challenge ambiguity before building")
+        brief["challenge"] = frozen["checks"]
+        summary["challenge_digest"] = digest(frozen["checks"])
     generation = store.get(mid)["iterations"]+1
     arms = list(report["briefs"])[:strategy["max_candidates"]]
     targets = {arm:f"{arm}-{lease.revision}" for arm in arms}

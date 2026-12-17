@@ -128,31 +128,43 @@ def _corpus(sources, now, cap):
     return items
 
 
-def _agent_analysis(agent, problem, active, parallel=2):
+def _agent_analysis(agent, problem, active, parallel=2, retry=False):
     # Each worker sees citations as plain text, without tools or write access.
-    def run(role, extra=None):
-        context = {"task": problem, "passages": dict(active), **(extra or {})}
+    calls = []
+
+    def attempt(role, context):
+        calls.append(role)
         output = validate_response(role, agent(role, context))
         for finding in output["findings"]:
             if finding["source_id"] not in active or finding["quote"] not in active[finding["source_id"]]:
                 raise AgentError("Unretrieved source or unsupported quote")
+        if role == "researcher":
+            cited = {x["source_id"] for x in output["findings"]}
+            for proposal in output["alternatives"]:
+                if proposal["task"] != problem or proposal["source_id"] not in cited:
+                    raise AgentError("A proposal changed the task or lacks cited evidence")
         return output
+
+    def run(role, extra=None):
+        context = {"task": problem, "passages": dict(active), **(extra or {})}
+        try:
+            return attempt(role, context)
+        except AgentError:
+            if not retry:
+                raise
+            return attempt(role, dict(context, correction="Retry once. Copy the exact task and quote only exact source passages."))
 
     with ThreadPoolExecutor(max_workers=min(2, parallel)) as pool:
         analyst, researcher = pool.map(run, ["analyst", "researcher"])
-    cited = {x["source_id"] for x in researcher["findings"]}
-    for proposal in researcher["alternatives"]:
-        if proposal["task"] != problem or proposal["source_id"] not in cited:
-            raise AgentError("A proposal changed the task or lacks cited evidence")
     critic = run("critic", {"analyst": analyst, "researcher": researcher})
     findings = [dict(item, role=role, kind="interpretation")
                 for role, report in (("analyst", analyst), ("researcher", researcher), ("critic", critic))
                 for item in report["findings"]]
     return (findings, [role["gap"] for role in (analyst, researcher, critic)],
-            researcher["alternatives"], critic["proceed"])
+            researcher["alternatives"], critic["proceed"], len(calls))
 
 
-def investigate(problem, sources, *, agent=None, now=None, previous=None, cap=32, parallel=2):
+def investigate(problem, sources, *, agent=None, now=None, previous=None, cap=32, parallel=2, retry=False):
     """Inspect a full source snapshot. Unchanged inputs reuse the earlier synthesis."""
     from buildstencil.planning import select_alternatives
 
@@ -174,9 +186,8 @@ def investigate(problem, sources, *, agent=None, now=None, previous=None, cap=32
     claims = [{"source_id": k, "quote": v[:300], "kind": "observation"} for k, v in active.items()]
     gaps, proposals, proceed, calls = [], None, True, 0
     if agent and active:
-        extra, gaps, proposals, proceed = _agent_analysis(agent, problem, active, parallel)
+        extra, gaps, proposals, proceed, calls = _agent_analysis(agent, problem, active, parallel, retry)
         claims.extend(extra)
-        calls = 3
     report = select_alternatives(problem, evidence, proposals, proceed)
     old = {h["arm"]: h for h in previous.get("hypotheses", []) if h["arm"]}
     new = {h["arm"]: h for h in report["hypotheses"] if h["arm"]}

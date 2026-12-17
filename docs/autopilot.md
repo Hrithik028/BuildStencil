@@ -1,5 +1,21 @@
 # Run one mission unattended
 
+## Independent test design
+
+Set `auto_challenge` to true in a Studio brief to generate a second suite before worktree dispatch. See the [print-shop example](examples/rolls.json). Use either this option or a supplied challenge. The writer receives the public requirements and original cases so it can avoid repeated requests. A separate auditor receives the problem, interface and proposed tests. It checks the answers without the writer's rationale or any candidate code. Both calls count against the mission budget. A rejected proposal holds the build for clarification.
+
+The coordinator saves the benchmark and approved challenge together in SQLite under the active lease. It checks the checksum on reload and reuses the same cases for every candidate, repair and later iteration. Builders receive the interface and public example. Release ZIPs include the tests for replay, so use synthetic values only. The report's challenge_digest identifies the common suite.
+
+With auto_recover enabled and three spare calls available above the planned minimum, a research role that fails response validation or raises an agent error can retry once. Each retry consumes a reservation. The original citation and task requirements remain in force. Unresolved errors pause the mission.
+
+~~~powershell
+python -m buildstencil.autopilot docs/examples/rolls.json artifacts/my-rolls --watch
+~~~
+
+## Start and resume
+
+The [print-shop run](../artifacts/roll-run/report.json) paused on a research-agent error and was resumed manually. It used 16 of 22 calls. Both releases passed the same six generated cases. An independent dynamic program verified all six answers and both releases passed eight additional inputs. Run `python -m docs.examples.roll_check` to reproduce the [recorded comparison](examples/roll-results.json) from the archived releases. Research retries were added separately and exercised in regression tests. Use a new directory for live work.
+
 Start in the project environment from the [operating guide](operating-guide.md). Use one private directory per problem. The following command can use the budget in the brief and stays in the foreground.
 
 ~~~powershell

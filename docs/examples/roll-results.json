@@ -1,0 +1,18 @@
+[
+  {
+    "version": "A-4",
+    "digest": "06d9f8dc4022de1aa80e92a1d2002930ff9e72e9ee0a8704b3ade948cf5d2d70",
+    "challenge": "46e44bf36cbf148c207cd331d79c92943b2c5525d7493abb7709403f1df12217",
+    "validated_answers": 6,
+    "fresh_cases": 8,
+    "passed": true
+  },
+  {
+    "version": "B-4",
+    "digest": "129264b14ad59f4d10af4f8f237812919053bac483815c81ec49513d57594080",
+    "challenge": "46e44bf36cbf148c207cd331d79c92943b2c5525d7493abb7709403f1df12217",
+    "validated_answers": 6,
+    "fresh_cases": 8,
+    "passed": true
+  }
+]
