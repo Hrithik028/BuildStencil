@@ -1,0 +1,14 @@
+{
+  "aided": {
+    "digest": "f25f2d4635338c706f83aeb45087616e8ff9a497db589ca412378678683b9dbd",
+    "accepted": 1,
+    "duplicates": 29,
+    "passed": true
+  },
+  "unaided": {
+    "digest": "8a19c945bb9583b9cc2fcdf1b9cf7e6d36c40bd8c06a73ef9d73d3ce4c3b0ed3",
+    "accepted": 1,
+    "duplicates": 29,
+    "passed": true
+  }
+}

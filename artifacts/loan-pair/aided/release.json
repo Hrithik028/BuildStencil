@@ -1,0 +1,18 @@
+{
+  "digest": "f25f2d4635338c706f83aeb45087616e8ff9a497db589ca412378678683b9dbd",
+  "runtime": "node",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "The source satisfies the API and runtime requirements and supports arbitrary valid keys. Validation precedes mutation, and synchronous lowercase normalization, membership checking, and insertion against one shared Set prevent concurrent duplicate loans. All supplied checks passed. The concurrent Tripod scenario is supported by code inspection but was not independently exercised by the supplied checks. The application runs offline using only built-in modules."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "kind": "api",
+  "commit": "5ec6f48af5057456b1e48d36b2f61953cc6d8233",
+  "plan_digest": "df546f920fbf02d9b9c48f77fa12d736a289318f8fd682ffc3482a05c19a39a7",
+  "generation": 1,
+  "evidence_digest": "e7b1d50cad9a7c4f31c375d8eb1a8421b0bdf35c4ae71767a84d4f47208d419b",
+  "source_digest": "9d93d46274eb8b1168d7786e3905461acd0074ab7248465dc0c426c947d5c545"
+}

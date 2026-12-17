@@ -39,12 +39,14 @@ def test_repair_lessons_require_verified_lineage_and_redact_payloads(tmp_path, m
     report = fixture()
     monkeypatch.setattr(operations, "mission_report", lambda *_: report)
     build = dict(status="verified", digest="digest", previous_attempt=dict(
-        diagnosis="contract", error="private", previous_attempt=dict(diagnosis="private")))
+        diagnosis="contract", error="private", previous_attempt=dict(
+            error="ReplayError: Independent review rejected candidate", previous_attempt=dict(diagnosis="private"))))
     with closing(store.connect()) as db, db:
         store._append(db, "checkpoint", dict(request_id="step"),
                       dict(id=mid, revision=2, details=dict(builds={"A": build})), 1)
     lessons = operations.repair_lessons(store, [mid, mid], "python")
-    assert len(lessons) == 1 and lessons[0]["count"] == 1 and "private" not in str(lessons)
+    assert [x["category"] for x in lessons] == ["contract", "review_rejected"]
+    assert lessons[0]["count"] == 1 and "private" not in str(lessons)
     assert not operations.repair_lessons(store, [mid], "node")
     report["releases"][0]["status"] = "suspended"
     assert not operations.repair_lessons(store, [mid], "python")

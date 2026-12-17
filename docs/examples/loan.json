@@ -1,0 +1,61 @@
+{
+  "profile": "studio",
+  "kind": "api",
+  "runtime": "node",
+  "problem": "Build a Node.js HTTP API for a single rehearsal of loaning equipment. Keep a set of active keys in memory. GET /count returns JSON {count:number}. POST /loan or /return takes exactly one key field with 1 to 8 ASCII letters, case insensitive without trimming. Invalid JSON or shape gives 400. Loan new key returns 201, duplicate 409. Return active key returns 200, absent key 404. Every POST response includes current JSON count. Validate before mutation. Health GET /healthz returns 200. Use built-in modules only.",
+  "contract": {
+    "interface": "Build a Node.js HTTP API for a single rehearsal of loaning equipment. Keep a set of active keys in memory. GET /count returns JSON {count:number}. POST /loan or /return takes exactly one key field with 1 to 8 ASCII letters, case insensitive without trimming. Invalid JSON or shape gives 400. Loan new key returns 201, duplicate 409. Return active key returns 200, absent key 404. Every POST response includes current JSON count. Validate before mutation. Health GET /healthz returns 200. Use built-in modules only.",
+    "checks": [
+      {
+        "id": "case-0",
+        "path": "/count",
+        "method": "GET",
+        "body_json": "",
+        "status": 200,
+        "json_equals": "{\"count\":0}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-1",
+        "path": "/loan",
+        "method": "POST",
+        "body_json": "{\"key\":\"abc\"}",
+        "status": 201,
+        "json_equals": "{\"count\":1}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-2",
+        "path": "/loan",
+        "method": "POST",
+        "body_json": "{\"key\":\"ABC\"}",
+        "status": 409,
+        "json_equals": "{\"count\":1}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-3",
+        "path": "/return",
+        "method": "POST",
+        "body_json": "{\"key\":\"aBc\"}",
+        "status": 200,
+        "json_equals": "{\"count\":0}",
+        "body_contains": [],
+        "json_nonempty": []
+      }
+    ],
+    "journey": []
+  },
+  "evidence": [
+    "Synthetic rehearsal. Two staff members recorded the same tripod twice.",
+    "Synthetic rehearsal. A malformed return removed equipment. Compare atomic validation with staged changes."
+  ],
+  "budget": {
+    "max_iterations": 2,
+    "max_candidates_per_experiment": 1,
+    "max_agent_calls": 12
+  }
+}

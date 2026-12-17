@@ -1,0 +1,66 @@
+{
+  "id": "5bac24448fd5496fac213b505e56f40b",
+  "revision": 3,
+  "status": "waiting_for_input",
+  "recommendation": null,
+  "research": {
+    "decision": "build",
+    "digest": "0fd19463c572f9656ccaee93378e5e2721a6210ed7244e1560a0ceed81b22af9",
+    "references": [
+      "18eff3086ee79441bed9b9706ce3b44a7604f405e0d37bd3f38f5181268a3ac0",
+      "27ffeb666ab8d8b8179fdace6e242de46030e176784edc74ee09e8fa5d268e25"
+    ],
+    "failed_sources": 0,
+    "expired_sources": 0,
+    "contradictions": 0,
+    "deferred": 0,
+    "open_questions": 3,
+    "failed_builds": 0,
+    "task_attempts": 2,
+    "route": "web",
+    "runtime": "node",
+    "benchmark_digest": "51317c59b4940b1f3ee85341c1dbb0e39ee72f79898a9c2868bac339e7d466b7",
+    "withheld": 3
+  },
+  "releases": [
+    {
+      "version": "A-2",
+      "status": "verified",
+      "kind": "api",
+      "runtime": "node",
+      "url": "/missions/5bac24448fd5496fac213b505e56f40b/releases/A-2/artifact",
+      "checks": 4,
+      "browser_observations": 0,
+      "approved": true,
+      "digest": "8a19c945bb9583b9cc2fcdf1b9cf7e6d36c40bd8c06a73ef9d73d3ce4c3b0ed3",
+      "commit": "fea4b5758c734d41daf114866b7c8dfda6ab8552",
+      "source_digest": "6e12ea81ed8eb4a98089954b51d2329eb3a7ef4d3def539f8d3332aac9122f45",
+      "parent_digest": null,
+      "plan_digest": "cfc081fdc581fc16330475abd314d57f1cf4dc27cd18b2929dfe914dd492ab46",
+      "evidence_digest": "0fd19463c572f9656ccaee93378e5e2721a6210ed7244e1560a0ceed81b22af9"
+    }
+  ],
+  "feedback_pending": false,
+  "comparisons": [],
+  "costs": {
+    "calls": 7,
+    "remaining_calls": 5,
+    "downloads_reserved": 0,
+    "disk_bytes_reserved": 2000000,
+    "iterations": 1,
+    "monetary_cost": null
+  },
+  "next_action": "Review verified previews and freeze an authorized trial against the current method.",
+  "setup": [
+    "Fetch a verified ZIP from its URL with bearer authentication and check its SHA-256.",
+    "Prepare the listed runtime with python -m buildstencil.containers --prepare <runtime> and run python -m buildstencil.replay release.zip.",
+    "Extract the ZIP and run docker build -t stencil-preview . in the extracted folder.",
+    "Run docker run --rm -p 127.0.0.1:8080:8000 stencil-preview and open http://127.0.0.1:8080/."
+  ],
+  "examples": null,
+  "limitations": [
+    "Synthetic comparisons cannot establish real user benefit.",
+    "HTTP replay does not recheck browser behavior. Trial results apply only to the sample.",
+    "Private source text, user notes, raw responses and participant records are excluded."
+  ]
+}

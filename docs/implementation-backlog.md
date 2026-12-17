@@ -17,7 +17,7 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M11 | Implemented evidence refresh, shared benchmarks, separate verified parents, bounded repair, review and replay. The [live workshop run](adaptive-results.md) required help after an interrupted repair. |
 | M12 | Verified [local deployments](deployments.md), health history and outcome gates. Tested fallback and suspension. Public operation and a measured user benefit remain unverified. |
 | M13 | Implemented discovery. In the first independent 20-domain exercise all 20 decisions matched, 14 plans met the detailed criterion and six partially met it. Repeat with fresh problems before generalizing. |
-| M14 | Approved research supports documentation, abstracts, GitHub README follow-up and opt-in [web search](storage-and-recovery.md). Web search has fixture coverage only. Arbitrary full-text retrieval remains open. |
+| M14 | Approved research includes a live-tested [public HTML reader](storage-and-recovery.md) and one bounded same-host follow-up. The separate Brave search adapter still needs live credentials. |
 | M15 | Organizers allocate roles and paths. Studio workers can request one specialist replacement within the original ownership, call and retry limits. Handoff and reserve exhaustion passed tests. |
 | M16 | Web, API, Python CLI and library builds passed live verification. Python tools run in a desktop host and background queue. [Android WebView export](mobile-and-rollout.md) produced a signed offline APK with two mobile viewport checks. Physical device testing, iOS and custom native interfaces remain open. |
 | M17 | Studio supports Python, Node.js, Flask and a pinned Python SQLite runtime. Further infrastructure and dependency adapters remain open. |
@@ -27,7 +27,7 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M21 | Both prior runs exceeded the maximum gap. The [Windows scheduled trial](continuity.md) first ran successfully December 18. Check all 29 slots on December 25 at 01:28 Sydney time. |
 | M22 | The [local cutover drill](continuity.md) served two releases on one address and rolled back after an injected failure. Hosted production cutover, writes and rollback remain unverified. |
 | M23 | Assessment checks observed outcomes against release identity and guardrails. Complete the field protocol before claiming participant benefit. |
-| M24 | The parcel and room experiments tied with count-only history. Studio now includes fixed guidance from verified same-runtime repairs. Independent evidence of improvement remains outstanding. |
+| M24 | Parcel and room tied with count-only history. The [loan experiment](loan-trial.md) used verified repair guidance and also tied. Six releases passed 192 additional synthetic executions. No learning gain established. |
 
 ## Reproduce the latest work
 

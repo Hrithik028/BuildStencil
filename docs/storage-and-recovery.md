@@ -43,6 +43,8 @@ Enter one duration per line and use Run tool or Ctrl+Enter. The native Tk window
 
 ## Public web research
 
+For a known public HTML page, set BUILDSTENCIL_PUBLIC_PAGES to a space-separated set of exact HTTPS URLs in the service environment. In public_sources use provider `page` and query equal to the approved URL. The mission must opt into provided_and_public. The reader rejects redirects, nonpublic addresses, credentials, query strings, fragments and non-HTML responses. It accepts UTF-8 pages up to one MiB and extracts up to 4,000 characters. Deep mode extracts up to 32,000 characters per page and can follow the first distinct approved link on the same host. Each request reserves one download. A live check retrieved the Python CSV documentation. Search credentials are separate.
+
 For the optional [Brave Search API](https://api-dashboard.search.brave.com/documentation/services/web-search), provide BUILDSTENCIL_BRAVE_KEY through the service environment. Use research_mode provided_and_public and an entry such as the following in public_sources.
 
 ~~~json

@@ -1,8 +1,36 @@
 import json
+import pytest
 from unittest.mock import MagicMock
 
 from buildstencil import library
 from buildstencil.missions import intake
+
+
+def test_public_page_follows_only_one_approved_same_host_link(monkeypatch):
+    url = "https://example.org/start"
+    monkeypatch.setenv("BUILDSTENCIL_PUBLIC_PAGES",
+                       url + " https://example.org/b https://example.org/c https://elsewhere.org/a")
+    brief = intake(dict(profile="studio", problem="Private", research_mode="provided_and_public",
+                        public_sources=[dict(provider="page", query=url, deep=True)]))
+    calls = []
+    def read(host, path):
+        calls.append((host, path))
+        return ('<a href="https://elsewhere.org/a">other</a><a href="/unknown">skip</a>'
+                '<a href="/b#intro">follow</a><a href="/c">later</a>' if path == "/start" else "detail")
+    charges = []
+    records = library.collect(brief, {}, 1, lambda **kw: charges.append(kw), reader=read)
+    assert calls == [("example.org", "/start"), ("example.org", "/b")]
+    assert len(charges) == 2 and records[-1]["text"] == "detail"
+    monkeypatch.setenv("BUILDSTENCIL_PUBLIC_PAGES", url)
+    with pytest.raises(ValueError):
+        library.collect(brief, {"evidence":records}, 2, None, reader=read)
+
+
+@pytest.mark.parametrize("address", ["127.0.0.1", "192.168.0.2", "169.254.169.254", "::1", "ff02::1"])
+def test_nonpublic_peers_never_connect(monkeypatch, address):
+    monkeypatch.setattr(library.socket, "getaddrinfo", lambda *a, **kw: [(0,0,0,0,(address,443))])
+    with pytest.raises(ValueError):
+        library.read_page("example.org", "/")
 
 
 def test_search_scope_and_auth(monkeypatch):

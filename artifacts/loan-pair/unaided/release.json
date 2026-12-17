@@ -1,0 +1,18 @@
+{
+  "digest": "8a19c945bb9583b9cc2fcdf1b9cf7e6d36c40bd8c06a73ef9d73d3ce4c3b0ed3",
+  "runtime": "node",
+  "journey": [],
+  "observations": [],
+  "review": {
+    "approved": true,
+    "explanation": "All supplied verification checks passed. The source validates payloads before mutation, normalizes ASCII keys to lowercase, and checks Set membership before adding. Tripod followed by TRIPOD therefore returns 201 then 409 with count remaining one. The implementation handles arbitrary valid keys, malformed inputs, and absent returns correctly. It meets the Node.js runtime requirements and provides a self-contained offline interface. Browser behavior was reviewed from source but was not independently tested."
+  },
+  "parent_digest": null,
+  "check_count": 4,
+  "kind": "api",
+  "commit": "fea4b5758c734d41daf114866b7c8dfda6ab8552",
+  "plan_digest": "cfc081fdc581fc16330475abd314d57f1cf4dc27cd18b2929dfe914dd492ab46",
+  "generation": 1,
+  "evidence_digest": "0fd19463c572f9656ccaee93378e5e2721a6210ed7244e1560a0ceed81b22af9",
+  "source_digest": "6e12ea81ed8eb4a98089954b51d2329eb3a7ef4d3def539f8d3332aac9122f45"
+}

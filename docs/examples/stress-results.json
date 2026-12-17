@@ -1,0 +1,48 @@
+{
+  "source": "synthetic",
+  "seed": 18122026,
+  "rows": [
+    {
+      "task": "duration",
+      "release": "adaptive/136f88168051/A-2.zip",
+      "digest": "87db168cb986ee37f7a56945f4dcb10ab8477c757f54803e353f869f5f752ccb",
+      "total": 32,
+      "failed": []
+    },
+    {
+      "task": "parcel",
+      "release": "range-pair/aided/release.zip",
+      "digest": "b56d557341c28d151f17570131c01ba49dd6507e651d043a373596a0d19d5b5d",
+      "total": 32,
+      "failed": []
+    },
+    {
+      "task": "parcel",
+      "release": "range-pair/unaided/release.zip",
+      "digest": "0f5f96bf68ddae66818635ccfb1c6ad7a65d41c1316f811114987f15dc2ca6a6",
+      "total": 32,
+      "failed": []
+    },
+    {
+      "task": "room",
+      "release": "room-pair/aided/release.zip",
+      "digest": "df73a204b05fc4f84bc9cabeb60259cf7e83025e79af27a94913997697562bef",
+      "total": 32,
+      "failed": []
+    },
+    {
+      "task": "room",
+      "release": "room-pair/unaided/release.zip",
+      "digest": "59d0544803b7e82901a0a43818cb8ca9fc7349bbf3978d4318b7e22694ade0e3",
+      "total": 32,
+      "failed": []
+    },
+    {
+      "task": "lift",
+      "release": "lift-run/d5182892ab5ea08368e9b99a99b6ddd029b03fb7a1155ab60d4d356faaf12bd1/release.zip",
+      "digest": "d5182892ab5ea08368e9b99a99b6ddd029b03fb7a1155ab60d4d356faaf12bd1",
+      "total": 32,
+      "failed": []
+    }
+  ]
+}

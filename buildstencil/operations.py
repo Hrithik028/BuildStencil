@@ -64,6 +64,9 @@ def repair_lessons(store, ids, runtime):
                     prior = build.get("previous_attempt")
                     while prior:
                         key = prior.get("diagnosis")
+                        # Pre-diagnosis reports stored the review gate as a fixed error.
+                        if key is None and prior.get("error") == "ReplayError: Independent review rejected candidate":
+                            key = "review_rejected"
                         if key in hints:
                             totals[key] = totals.get(key, 0) + 1
                         prior = prior.get("previous_attempt")

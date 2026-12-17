@@ -1,0 +1,90 @@
+{
+  "loan": {
+    "releases": {
+      "aided": "loan-pair/aided/release.zip",
+      "unaided": "loan-pair/unaided/release.zip"
+    },
+    "checks": [
+      {
+        "id": "case-0",
+        "path": "/loan",
+        "method": "POST",
+        "body_json": "{\"key\":\"toString\"}",
+        "status": 201,
+        "json_equals": "{\"count\":1}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-1",
+        "path": "/loan",
+        "method": "POST",
+        "body_json": "{\"key\":\"TOSTRING\"}",
+        "status": 409,
+        "json_equals": "{\"count\":1}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-2",
+        "path": "/return",
+        "method": "POST",
+        "body_json": "{\"key\":\" toString\"}",
+        "status": 400,
+        "json_equals": "{\"count\":1}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-3",
+        "path": "/loan",
+        "method": "POST",
+        "body_json": "{\"key\":\"bc\",\"extra\":true}",
+        "status": 400,
+        "json_equals": "{\"count\":1}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-4",
+        "path": "/return",
+        "method": "POST",
+        "body_json": "{\"key\":\"x\"}",
+        "status": 404,
+        "json_equals": "{\"count\":1}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-5",
+        "path": "/loan",
+        "method": "POST",
+        "body_json": "{\"key\":\"abcdefghi\"}",
+        "status": 400,
+        "json_equals": "{\"count\":1}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-6",
+        "path": "/return",
+        "method": "POST",
+        "body_json": "{\"key\":\"tostring\"}",
+        "status": 200,
+        "json_equals": "{\"count\":0}",
+        "body_contains": [],
+        "json_nonempty": []
+      },
+      {
+        "id": "case-7",
+        "path": "/loan",
+        "method": "POST",
+        "body_json": "{\"key\":\"x\"}",
+        "status": 201,
+        "json_equals": "{\"count\":1}",
+        "body_contains": [],
+        "json_nonempty": []
+      }
+    ]
+  }
+}
