@@ -1,0 +1,4 @@
+{
+  "from_version": 1,
+  "columns": [{"table":"tickets","name":"note","type":"TEXT"}]
+}

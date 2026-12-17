@@ -1,5 +1,7 @@
 # BuildStencil
 
+Try the [Android carton calculator](artifacts/cartons.apk) or follow the [mobile and rollout guide](docs/mobile-and-rollout.md) to package an offline web release, migrate a SQLite database or rehearse a deployment.
+
 The [storage and recovery guide](docs/storage-and-recovery.md) covers SQLite apps, cross-drive restore, native desktop tools and opt-in web research. See the [second paired build](docs/room-trial.md) for results on an unseen booking problem.
 
 **BuildStencil investigates a problem, builds competing prototypes in independent Git worktrees and compares the results.** A local coordinator stores evidence and decisions in SQLite. Docker and browser checks establish which versions work. A separate trial ledger evaluates whether a version helps people.

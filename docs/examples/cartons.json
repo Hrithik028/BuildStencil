@@ -1,0 +1,83 @@
+{
+  "profile": "studio",
+  "kind": "web",
+  "runtime": "python",
+  "problem": "Build an offline phone-friendly carton packing calculator for a volunteer. Use Python standard library app.py to serve /healthz and exactly the same static index.html at / and /index.html. The entire UI, styling and calculation must be inside index.html for offline Android WebView packaging. No external assets, backend calls, local storage or dependencies. Phone width from 320 pixels. Enter total positive integer items (#items) and positive integer carton size (#size), press #pack. Show number of completely full cartons and leftover items in #result, formatted like 4 full, 2 loose. Invalid inputs including zero or decimals must show Invalid. Use large touch controls, visible labels and accessible feedback.",
+  "evidence": [
+    "Synthetic rehearsal. Volunteers round the last partial carton up and record too many full cartons.",
+    "Synthetic rehearsal. Volunteers sometimes enter zero carton size, so compare inline validation with a receipt."
+  ],
+  "contract": {
+    "interface": "Build an offline phone-friendly carton packing calculator for a volunteer. Use Python standard library app.py to serve /healthz and exactly the same static index.html at / and /index.html. The entire UI, styling and calculation must be inside index.html for offline Android WebView packaging. No external assets, backend calls, local storage or dependencies. Phone width from 320 pixels. Enter total positive integer items (#items) and positive integer carton size (#size), press #pack. Show number of completely full cartons and leftover items in #result, formatted like 4 full, 2 loose. Invalid inputs including zero or decimals must show Invalid. Use large touch controls, visible labels and accessible feedback.",
+    "checks": [
+      {
+        "id": "home",
+        "method": "GET",
+        "path": "/",
+        "status": 200,
+        "body_json": "",
+        "body_contains": [
+          "viewport",
+          "items",
+          "pack"
+        ],
+        "json_equals": "",
+        "json_nonempty": []
+      },
+      {
+        "id": "index",
+        "method": "GET",
+        "path": "/index.html",
+        "status": 200,
+        "body_json": "",
+        "body_contains": [
+          "viewport",
+          "items",
+          "pack"
+        ],
+        "json_equals": "",
+        "json_nonempty": []
+      }
+    ],
+    "journey": [
+      [
+        "fill",
+        "items",
+        "53"
+      ],
+      [
+        "fill",
+        "size",
+        "12"
+      ],
+      [
+        "click",
+        "pack"
+      ],
+      [
+        "expect",
+        "result",
+        "4 full, 5 loose"
+      ],
+      [
+        "fill",
+        "size",
+        "0"
+      ],
+      [
+        "click",
+        "pack"
+      ],
+      [
+        "expect",
+        "result",
+        "Invalid"
+      ]
+    ]
+  },
+  "budget": {
+    "max_candidates_per_experiment": 1,
+    "max_agent_calls": 13,
+    "max_iterations": 2
+  }
+}

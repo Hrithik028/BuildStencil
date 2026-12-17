@@ -1,0 +1,54 @@
+{
+  "digest": "4b9a04c2559f0726d89f4c45055c188f0479ad4b6245b846d38080d482d58f0b",
+  "runtime": "python",
+  "journey": [
+    [
+      "fill",
+      "items",
+      "53"
+    ],
+    [
+      "fill",
+      "size",
+      "12"
+    ],
+    [
+      "click",
+      "pack"
+    ],
+    [
+      "expect",
+      "result",
+      "4 full, 5 loose"
+    ],
+    [
+      "fill",
+      "size",
+      "0"
+    ],
+    [
+      "click",
+      "pack"
+    ],
+    [
+      "expect",
+      "result",
+      "Invalid"
+    ]
+  ],
+  "observations": [
+    "4 full, 5 loose",
+    "Invalid"
+  ],
+  "review": {
+    "approved": true,
+    "explanation": "The source meets the functional and runtime requirements. It serves identical static HTML at both routes, works offline, validates positive integers, and uses BigInt for accurate quotient and remainder calculations beyond the supplied probes. The responsive controls, visible labels, explanatory text and accessible live region satisfy the interface requirements. Independent checks passed. The volunteer overcounting risk remains unverified because no comparative trial results were supplied."
+  },
+  "parent_digest": null,
+  "check_count": 2,
+  "commit": "2e1a30bbacab627360dc45821ba63e9d0c37c48f",
+  "plan_digest": "7d2ba1224c9165ca1c60e05736c1d3e042e39516eb3ab408e0908b81d27b3114",
+  "generation": 1,
+  "evidence_digest": "1da3b6bca4c629c63fc06bc1914884cac0ee96917a8931107620ce716431bcf2",
+  "source_digest": "343098c483f9a2948371a30cb04971872afe23c339c6ff657b714c148e239692"
+}
