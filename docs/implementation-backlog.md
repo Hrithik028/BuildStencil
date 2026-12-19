@@ -24,10 +24,12 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M18 | A [live SQLite app](storage-and-recovery.md) survived container replacement and rejected duplicate submissions. Additive migration preserved two records across schema versions on separate volumes. Hosted cutover and long-running application validation remain open. |
 | M19 | Automatic interrupted-mission recovery and managed checkout reconciliation passed tests. A cross-drive database and Git recovery drill succeeded. Restore requires a trusted snapshot, digest and fresh directory. External application volumes need separate backups. |
 | M20 | Studio can [generate and audit new tests](autopilot.md) before team dispatch. Both print-shop builds passed all six generated checks and eight extra cases each. The [earlier benchmark](benchmark.md) covered seven problems. Wider end-to-end generalization remains unproven. |
-| M21 | Both prior runs exceeded the maximum gap. The [Windows scheduled trial](continuity.md) first ran successfully December 18. Check all 29 slots on December 25 at 01:28 Sydney time. |
+| M21 | Three trials exceeded the gap limit. A [local-copy trial](continuity.md) started December 19. Audit after December 26 at 17:15 Sydney time. |
 | M22 | The [local cutover drill](continuity.md) served two releases on one address and rolled back after an injected failure. Hosted production cutover, writes and rollback remain unverified. |
 | M23 | Assessment checks observed outcomes against release identity and guardrails. Complete the field protocol before claiming participant benefit. |
 | M24 | Parcel and room tied with count-only history. The [loan experiment](loan-trial.md) used verified repair guidance and also tied. Six releases passed 192 additional synthetic executions. No learning gain established. |
+| M25 | Implemented a read-only continuity audit and a local-copy trial launcher. Eight targeted checks passed. The real week remains open under M21. |
+| M26–M38 | Planned in the [detailed autonomy roadmap](autonomy-roadmap.md). Begin with crash recovery and capability preflight. |
 
 ## Reproduce the latest work
 

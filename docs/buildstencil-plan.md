@@ -4,7 +4,20 @@
 
 This document describes the target design. See the [operating guide](operating-guide.md), [engineering status](implementation-backlog.md) and [pilot results](pilot-results.md) for the current technical preview. Use the [pilot protocol](pilot-protocol.md) to measure real user outcomes. The [study group fixture](examples/study-group.json) is synthetic.
 
-The [adaptive implementation](strategy.md) accepts an outcome and selects investigation, a process guide or competing web prototypes. It can divide work between specialists, use separate verified ancestors, revisit evidence and serve a [monitored local release](deployments.md). The [workshop experiment](adaptive-results.md) documents where recovery required assistance. Today the runnable scope is stateless text apps on three supported runtimes. Use signed observations to judge user benefit independently of technical correctness.
+The [adaptive implementation](strategy.md) accepts an outcome and selects investigation, a process guide or competing prototypes. Studio supports web, API, CLI and library work, including [bounded SQLite persistence](storage-and-recovery.md). The [mission supervisor](autopilot.md) runs within a fixed deadline and call budget. The [workshop experiment](adaptive-results.md) documents where recovery required assistance.
+
+## Execution sequence for December 2026
+
+Use the [detailed M25–M38 work orders and outstanding acceptance tests](autonomy-roadmap.md) as part of this plan. Each order names its dependencies, responsible role, implementation boundaries, acceptance evidence and failure response.
+
+| Phase | Delivery and decision |
+| --- | --- |
+| M25–M27 | Audit continuity from saved events, recover interrupted attempts and decline infeasible plans before spending calls. M25 is implemented. M21 needs seven actual days. |
+| M28–M31 | Refresh disputed claims, compare causes against a control, iterate separate worktrees and test whether history helps on unseen problems. |
+| M32–M35 | Qualify each runtime and device independently. Rehearse stateful rollback and re-evaluate recommendations after consent changes. |
+| M36–M38 | Isolate concurrent missions, verify always-on supervision and publish a versioned support matrix with independently reproducible evidence. |
+
+For each mission, record which explanation was weakened by the last observation and what the next experiment could change. If neither explanation survives, return to research. If the alternatives tie, preserve the control. A technically successful MVP can still have an unknown outcome.
 
 ## 1. What the owner gets
 

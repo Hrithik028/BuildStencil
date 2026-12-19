@@ -21,6 +21,8 @@ The integrated run exposed a browser-origin issue in the embedded tools and a te
 
 The handoff includes `artifacts/qa/field-comparison.json` for this comparison. Two earlier practice runs, `browser-results.json` and `browser-final.json`, exercised 60 tasks and 12 withdrawals against simplified HTML versions. They are separate from the release comparison.
 
+On 19 December a [fresh synthetic comparison](../artifacts/qa/field-comparison-261219.json) with seed 261219 ran 15 sessions per layout. Desktop and emulated phone both retained the control. Neither alternative met the improvement criterion. The run added zero human observations.
+
 ### Original scheduling and cooking benchmarks
 
 | Scheduling method | Correct cases | False unanimity | Median UI latency | 95th percentile |

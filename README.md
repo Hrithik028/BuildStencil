@@ -1,5 +1,7 @@
 # BuildStencil
 
+Start with the [execution plan](docs/buildstencil-plan.md) and [detailed autonomy milestones](docs/autonomy-roadmap.md). The [engineering ledger](docs/implementation-backlog.md) separates verified capabilities from open trials.
+
 See [continuity and recovery checks](docs/continuity.md) for the Windows endurance task, live local rollback drill and opt-in repair history.
 
 Start or resume an [unattended mission](docs/autopilot.md) with `python -m buildstencil.autopilot docs/examples/lift.json artifacts/my-lift --watch --rehearse`. This live example can spend up to 12 model calls.

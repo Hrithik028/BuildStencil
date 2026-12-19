@@ -1,0 +1,126 @@
+# BuildStencil autonomy roadmap
+
+Updated 19 December 2026. This is the execution order for the [product plan](buildstencil-plan.md). The [engineering ledger](implementation-backlog.md) tracks what has run. M25 is implemented. M26–M38 are proposed work orders. Their numerical thresholds are proposed release criteria to freeze before collecting data.
+
+## Definition of done
+
+An owner supplies a problem, scope, constraints, success measure, acceptable sources and spending limit once. Stencil either returns a reproducible artifact and a decision with evidence, or stops with a specific unresolved dependency, reserved budget and a safe resume instruction. Track three different results for every attempt.
+
+* **Engineering success** requires a runnable artifact, independent checks, sealed replay and no unplanned human intervention.
+* **Decision quality** requires disconfirmation attempts for each hypothesis, a common frozen evaluation and a justified choice, tie or rejection. Correct refusal counts separately from a build.
+* **Outcome success** requires eligible observations for the exact release against a baseline. A passing benchmark, elapsed time, model preference or automated browser session cannot establish user benefit.
+
+Record each run's commit, environment, brief hash, source dates, hypothesis IDs, worktree bases, call and time limits, actual spend, intervention count, evaluation hashes, failures and rollback target. Keep raw data in private storage. Commit a redacted summary and reproduction instructions. Count every started run in its cohort, including crashes. Fixes enter a new cohort.
+
+## Current gates and execution order
+
+1. **Start now** with M25 and M21. Run the [continuity commands](continuity.md) before trusting any dashboard. In parallel do M26 and M27. Each fits a separate change with no shared database migration.
+2. **After the first verified recovery** do M28, M29 and M30 in order. Use M31 to measure the complete loop. Retain the existing supervisor as the fallback until the new route passes.
+3. **While evidence accumulates** run M32 and M33 independently. Start M34 only on an approved environment. Run M35 before collecting new participant data through any new intake path. The existing supervised field kit remains usable.
+4. **Before expanding unattended deployments** complete M36 and M37. M38 consumes frozen results from all claimed capabilities. Publish a narrower support matrix if a platform, target or study remains unverified.
+
+### Close existing work first
+
+| Gate | Next experiment and evidence needed | Stop or recovery |
+| --- | --- | --- |
+| M7, M23 · participant outcomes | Follow the [field protocol](pilot-protocol.md) with five matched sets of control, A and B. Collect 15 valid consented sessions, bind observations to digests and replay the decision after reopening. Report accuracy within 60 seconds, missing sessions, false unanimity and withdrawals by arm. | Leave the recommendation on hold for missing consent, an identity mismatch or incomplete coverage. A valid tie completes the study without proving superiority. |
+| M13, M20 · discovery and generalization | Regrade the six partial discovery plans against explicit disproof conditions. Seal a fresh cohort before dispatch under M31. Report per-task and per-candidate success separately. | Keep development examples outside the holdout. Retire leaked cases. |
+| M14 · search | With a configured search credential run two public queries from approved briefs. Save query scope, retrieval time, excerpt and URL. Repeat with denied host, timeout and quota exhaustion. | Continue with dated approved sources only. Show the search gap. |
+| M15 · delegation | Exercise one failing specialist on each of two branches. Verify one replacement within the original path grant and independent review allowance. | Reject a second replacement or expanded ownership. Preserve both parent commits. |
+| M16, M17 · platform coverage | Run M32 per runtime and M33 per device. Record exactly which packaging, install and interaction checks ran. | Keep unsupported platforms out of automatic selection. |
+| M18, M19 · persistent recovery | Snapshot both the mission store and application volume. Restore to clean locations, compare row counts and business invariants, then rerun a duplicate request. | Hold writes if restore or idempotency fails. Retain the last known good volume. |
+| M21 · continuity | Require 29 distinct six-hour slots including both endpoints, no gap above 22,200 seconds and zero model calls. Inspect the actual database with M25. | Preserve failed evidence and restart in a fresh directory. Never backfill slots. |
+| M22 · hosted rollback | Run M34 on an authorized temporary target. Record routing, write reconciliation, checksums and outage duration. | Keep public routing disabled until the target and exposure are explicitly approved. |
+| M24 · learning | Compare repair guidance on and off against the same new problems, with the same budgets, runner and judge. Alternate execution order. The three previous pairs tied. | Keep learning opt-in if results are ambiguous or costs or guardrails regress. |
+
+## Work orders
+
+Each owner below is an engineering role. Use a separate branch and worktree for each change. Land schema changes first with backward reads. Give builders only public examples. Keep holdouts, release signing and promotion permissions with independent evaluators. Estimates cover engineering days and exclude wall-clock studies.
+
+### M25 · Audit missed work from durable events
+
+**Implemented · scheduler owner · depends on M6 and M21 instrumentation.** Run the [read-only audit](continuity.md). Compare each deliverable timestamp in revision order against the mission start, wall clock and six-hour slots. Reject duplicate slots, clock regression, excess gaps and model charges. A late inspection of a completed week must still pass. The audit trusts the local database and does not authenticate the host clock.
+
+Run `python -m pytest -q tests/test_endurance_audit.py tests/test_operations.py`. Retain JSON, task result and slot count. If a report is unreadable, inspect the original database before resuming. The local-copy launcher isolates the job from removable project storage.
+
+### M26 · Automatic recovery between worker attempts
+
+**Scheduler owner · M25 · 3 days.** Add a durable attempt ID and explicit stages for reserved, dispatched, artifact written and reviewed. On startup reconcile leases with worker liveness and artifact digests. Resume a verified output at review. Retry a lost read-only operation once within its original allowance. Quarantine ambiguous external writes.
+
+Kill the process at each boundary three times with two competing supervisors. Require one accepted artifact, no duplicate external effect, no increase in budget and a terminal state for all 12 runs. Save an event timeline per run. Disable automatic retries on mismatch and expose the last safe stage.
+
+### M27 · Capability and cost preflight
+
+**Planner owner · M8, M17 · 2 days.** Build a manifest of installed runtimes, verified adapters, available storage, source permissions, review reserve and deadlines. Calculate the cheapest feasible plan including evaluation and cleanup. Return a structured reason and smaller feasible option when blocked.
+
+Test absent Docker, insufficient disk, offline research, expired deadline, missing mobile tooling and insufficient review budget. Each denied route must spend zero external calls and create no worktrees. Save the plan and actual cost delta. Reject a stale manifest at dispatch and repeat the check.
+
+### M28 · Continuous research that changes decisions
+
+**Research owner · M14, M27 · 4 days.** Store a dated claim ledger with citations, linked hypotheses, contradiction markers and a next-review date. Refresh changed sources only within scope and budget. Route material disagreements to a second reader. Version the decision and invalidate dependent assumptions before rebuilding.
+
+Replay unchanged, corrected, retracted and conflicting source snapshots. Require no new build on identical content, a traceable revision for each changed claim and a hold on unresolved critical conflicts. Save a claim diff with the next experiment. Revert to the last reviewed snapshot on parser failure and expose its age.
+
+### M29 · Competing causal hypotheses
+
+**Experiment designer · M28 · 3 days.** For each ambiguous problem write two distinct causes, a prediction, falsifier, minimum intervention, guardrail and common outcome. Include the current process as control. Lock the comparison before any builder sees its assignment. Rank the cheapest discriminating experiment first.
+
+Use six domains including a case better served by a checklist and one with insufficient evidence. A blind reviewer must distinguish the predicted observations for every pair. Reject cosmetic variants, unmeasurable goals and tests that favor one interface. Keep the rejected proposal with its reason and replan once within budget.
+
+### M30 · Independent teams and selective iteration
+
+**Coordinator owner · M15, M26, M29 · 4 days.** Give each alternative its own parent commit, path grants, worker roles and call cap. Run independent branches concurrently. Route review failures to the originating branch. Carry the winner's verified ancestor forward and retain the losing evidence for later research.
+
+Inject overlap, a stalled specialist, a dirty checkout and a rejected repair. Verify no cross-branch writes, no lost owner changes and no cleanup of unrelated worktrees. Save the dependency graph, commit map and review receipts. On conflict stop the affected branch and continue only independent tasks.
+
+### M31 · Blind end-to-end benchmark and history trial
+
+**Evaluation owner · M20, M24, M30 · 5 days plus runs.** Freeze 12 unseen problems across CLI, API, web and process tasks, three each. Seal two independent checks per task beyond the generated challenge. Randomize six pairs to start with history and six without. Cap each arm at 24 calls and two repairs. Review expected spend before committing up to 576 calls. Record intervention, elapsed time and cost even on timeouts.
+
+Require at least ten unaided successes per arm, at least two in each class and zero guardrail breaches for that arm to qualify. Publish the paired table, discordant counts and uncertainty. Treat these 12 pairs as exploratory. Before defaulting to learning, size a fresh confirmation cohort from the observed discordance and require the predeclared 95% interval for paired improvement to exclude zero with no increase in median calls. Keep history off if inconclusive.
+
+### M32 · Runtime adapters with conformance tests
+
+**Runtime owner · M27 · 4 days per adapter.** Specify manifest version, dependency lock, offline build, entrypoint, health probe, test runner, artifact export and cleanup. Port one existing Python runtime first. Add a second runtime through the same contract without changing planner code.
+
+Rebuild in two clean environments and compare normalized outputs. Test unsupported dependencies, blocked outbound access, resource exhaustion, malformed archives and cleanup after cancellation. Require identical accepted behavior, no host writes outside assigned storage and no orphan workers. Revoke the adapter version on any failure.
+
+### M33 · Device and accessibility acceptance
+
+**Client owner · M16, M32 · 3 days per platform.** Install the signed Android artifact on an emulator and a physical device. Run first launch offline, invalid input, rotation, large text, screen reader navigation, process death, relaunch and upgrade. Record device, OS, artifact digest, expected state and redacted screenshots per interaction.
+
+Require every critical journey on both devices and no unexpected network requirement. Repeat against the preceding package to establish rollback. A failed upgrade blocks distribution. Track iOS as a separate build, signing, install and restore matrix before advertising it.
+
+### M34 · Stateful hosted release rehearsal
+
+**Operations owner · M18, M19, M22, M26 · 5 days plus a 24-hour soak.** Use a disposable approved staging target and synthetic tenant. Snapshot both stores. Apply an additive migration. Route 5%, 25% then 100% of test requests after 100 healthy requests per stage. Keep the old release readable until reconciliation completes.
+
+Force a failed health check and interrupt a write at cutover. Require rollback within five minutes, zero duplicate or missing acknowledged writes and a successful clean restore. Save traffic counts, outage timeline and row comparison. Fence writes if reconciliation fails. Live exposure needs a separate target-specific decision.
+
+### M35 · Consent-aware feedback and re-evaluation
+
+**Field evaluation owner · M5, M23 · 4 days.** Import signed batches into quarantine. Verify consent scope, protocol, allocation, release identity, timestamps and uniqueness before making observations eligible. Recompute affected decisions after withdrawal and invalidate derived recommendations. Keep synthetic data in a separate cohort.
+
+Replay a batch twice, mix release versions, revoke consent, submit a stale signature and withdraw after selection. Require idempotent counts, rejected invalid entries and no withdrawn answer or duration in exported results. Preserve only permitted audit metadata. Pause promotion and revert to supervised intake on discrepancies.
+
+### M36 · Multi-mission scheduling and privacy
+
+**Platform owner · M26, M27, M35 · 5 days.** Namespace stores, evidence, worktrees and credentials per mission. Add fair scheduling, global concurrency and disk caps, per-mission reservations and cancellation propagation. Redact private content from logs and summaries. Verify history sharing requires explicit selection.
+
+Run eight synthetic missions with two worker slots. Cancel one, exhaust one budget, interrupt one worker and seed unique privacy markers. Require no leaked markers, no overspend, no starvation of eligible missions over two scheduling rounds and no work after acknowledged cancellation. Save resource traces. Fall back to one isolated mission if any invariant fails.
+
+### M37 · Always-on operation and owner controls
+
+**Reliability owner · M21, M34, M36 · 5 days plus seven real days.** Install a supervised worker on an approved always-on host. Expose a read-only timeline with heartbeat age, next action, spend, active hypothesis, source age and blocking reason. Require authenticated pause, resume and stop with revision checks. Separate a sleeping mission from a dead worker.
+
+During a real week restart the service, disconnect the research provider and inject a stale lease. Require outage detection within two heartbeat periods, bounded recovery, no duplicate work and an independent M25 continuity report. Preserve the incident timeline. Disable dispatch on an unresolved lease or broken accounting.
+
+### M38 · Release decision and repeatable support claims
+
+**Independent release reviewer · M31–M37 for claimed capabilities · 2 days.** Freeze a release candidate. From a clean checkout reproduce a fresh mission, a held decision and a rollback. Link each advertised capability to its tested environment, revision, outcome evidence and known exceptions. Publish separate technical, continuity and user-outcome verdicts.
+
+Reject missing or stale evidence, mismatched release hashes, unexplained interventions and breached guardrails. Require every advertised cell to pass. Revoke a failed cell and restore the previous verified release. Repeat after runtime, evaluator, policy or model changes. Never extrapolate a finite benchmark to every possible task.
+
+## Daily handoff
+
+At the start of each shift, audit continuity, check pending holds and compare remaining calls with review reserves. Pick the earliest unblocked work order. At the end, record the change, test command, observed result, residual risk and next eligible action in the engineering ledger. Reopen failed gates with a fresh run ID. An elapsed deadline ends spending even if a milestone remains open.
