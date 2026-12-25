@@ -1,6 +1,6 @@
 # BuildStencil
 
-Start with the [execution plan](docs/buildstencil-plan.md) and [detailed autonomy milestones](docs/autonomy-roadmap.md). The [engineering ledger](docs/implementation-backlog.md) separates verified capabilities from open trials.
+Start with the [execution plan](docs/buildstencil-plan.md) and [detailed autonomy milestones](docs/autonomy-roadmap.md). The [engineering ledger](docs/implementation-backlog.md) separates verified capabilities from open trials. Run the [staged emulation lab](docs/emulation-lab.md) to rehearse the remaining acceptance gates.
 
 See [continuity and recovery checks](docs/continuity.md) for the Windows endurance task, live local rollback drill and opt-in repair history.
 

@@ -63,6 +63,7 @@ def evaluate(manifest, root, *, now=None):
             proof = json.loads(raw)
             valid = (proof["revision"] == manifest["revision"]
                      and proof["result"] == "passed"
+                     and proof.get("evidence_class") == "real"
                      and proof["blockers"] == []
                      and type(proof["interventions"]) is int and proof["interventions"] == 0
                      and _time(proof["tested_at"]) <= now
@@ -96,7 +97,8 @@ def evaluate(manifest, root, *, now=None):
             issues.append("gate:" + gate + ":unverified")
             continue
         if gate == "continuity" and (
-                proof.get("checkpoints") != 29 or proof.get("calls") != 0
+                proof.get("source") != "elapsed_host" or proof.get("checkpoints") != 29
+                or proof.get("calls") != 0
                 or type(proof.get("max_gap_seconds")) not in (int, float)
                 or not math.isfinite(proof["max_gap_seconds"])
                 or proof["max_gap_seconds"] > 22200):

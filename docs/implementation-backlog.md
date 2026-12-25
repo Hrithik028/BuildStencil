@@ -24,7 +24,7 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M18 | A [live SQLite app](storage-and-recovery.md) survived container replacement and rejected duplicate submissions. Additive migration preserved two records across schema versions on separate volumes. Hosted cutover and long-running application validation remain open. |
 | M19 | Automatic interrupted-mission recovery and managed checkout reconciliation passed tests. A cross-drive database and Git recovery drill succeeded. Restore requires a trusted snapshot, digest and fresh directory. External application volumes need separate backups. |
 | M20 | Studio can [generate and audit new tests](autopilot.md) before team dispatch. Both print-shop builds passed all six generated checks and eight extra cases each. The [earlier benchmark](benchmark.md) covered seven problems. Wider end-to-end generalization remains unproven. |
-| M21 | Three trials exceeded the gap limit. A [local-copy trial](continuity.md) started December 19. Audit after December 26 at 17:15 Sydney time. |
+| M21 | The December 19 [local-copy trial](continuity.md) had 9 of 29 checkpoints and 17 missed slots at the 00:05 December 26 audit. Its seven-day gate cannot pass. |
 | M22 | The [local cutover drill](continuity.md) served two releases on one address and rolled back after an injected failure. Hosted production cutover, writes and rollback remain unverified. |
 | M23 | Assessment checks observed outcomes against release identity and guardrails. Complete the field protocol before claiming participant benefit. |
 | M24 | Parcel and room tied with count-only history. The [loan experiment](loan-trial.md) used verified repair guidance and also tied. Six releases passed 192 additional synthetic executions. No learning gain established. |
@@ -38,7 +38,7 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M36 | Partial. Shared SQLite scheduler enforces two global slots across supervisors. Eight missions were served over four rounds in fairness tests. Privacy-marker and tenant-isolation trials remain open. |
 | M37 | Partial. Authenticated `/scheduler` health reports heartbeat age, stale instances, active leases, capacity and next due work. The always-on host and seven-day continuity trial remain unverified. |
 | M38 | Partial. Added a fail-closed release evidence checker with receipt digest, revision and freshness checks. It holds unless continuity and participant outcome gates pass. |
-| M34, M37 | Acceptance evidence remains open. Stateful hosted rollout needs a suitable staging target. The seven-day service trial needs an awake, continuously available host. |
+| M34 | Local SQLite migration and rollback emulation passed. Stateful hosted rollout needs a suitable staging target. |
 
 ## Reproduce the latest work
 

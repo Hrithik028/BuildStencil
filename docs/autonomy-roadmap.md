@@ -93,9 +93,9 @@ Require every critical journey on both devices and no unexpected network require
 
 ### M34 · Stateful hosted release rehearsal
 
-**Operations owner · M18, M19, M22, M26 · 5 days plus a 24-hour soak.** Use a disposable approved staging target and synthetic tenant. Snapshot both stores. Apply an additive migration. Route 5%, 25% then 100% of test requests after 100 healthy requests per stage. Keep the old release readable until reconciliation completes.
+**Partial local implementation · operations owner · M18, M19, M22, M26 · 5 days plus a 24-hour soak.** The [staging rehearsal](../buildstencil/staging.py) copies an SQLite database, applies an additive migration, probes 5%, 25% and 100% traffic stages, injects a failure and reconciles acknowledged writes to the baseline. The [emulation lab](emulation-lab.md) reports seven synthetic writes restored with integrity intact.
 
-Force a failed health check and interrupt a write at cutover. Require rollback within five minutes, zero duplicate or missing acknowledged writes and a successful clean restore. Save traffic counts, outage timeline and row comparison. Fence writes if reconciliation fails. Live exposure needs a separate target-specific decision.
+The local test does not serve application traffic or touch hosted infrastructure. Complete the real gate on a disposable approved staging target with an application volume, production-shaped reads and writes, failure injection, restore drill and 24-hour soak. Measure rollback within five minutes and verify no duplicate or missing acknowledged writes. Retain the old release until reconciliation finishes.
 
 ### M35 · Consent-aware feedback and re-evaluation
 

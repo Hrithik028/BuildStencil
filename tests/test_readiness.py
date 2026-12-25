@@ -20,13 +20,16 @@ def fixture(root, participant_count=15, checkpoints=29):
     future = datetime.fromtimestamp(NOW + 3600, timezone.utc).isoformat()
     past = datetime.fromtimestamp(NOW - 120, timezone.utc).isoformat()
     capability = put(root, "agent.json", dict(capability="agent", revision=REV, result="passed",
-                        blockers=[], interventions=0, tested_at=past, expires_at=future))
+                        evidence_class="real", blockers=[], interventions=0, tested_at=past,
+                        expires_at=future))
     gates = {}
     for name in ("technical", "continuity", "participant_outcome"):
-        proof = dict(gate=name, revision=REV, result="passed", blockers=[], interventions=0,
+        proof = dict(gate=name, revision=REV, result="passed", evidence_class="real",
+                     blockers=[], interventions=0,
                      tested_at=past, expires_at=future)
         if name == "continuity":
-            proof.update(checkpoints=checkpoints, calls=0, max_gap_seconds=21600)
+            proof.update(source="elapsed_host", checkpoints=checkpoints,
+                         calls=0, max_gap_seconds=21600)
         if name == "participant_outcome":
             proof.update(source="observed", participants=participant_count)
         gates[name] = put(root, name + ".json", proof)

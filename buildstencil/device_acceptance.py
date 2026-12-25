@@ -19,13 +19,14 @@ JOURNEYS = {
 }
 
 
-def observe(serial, source, apk, read=input):
+def observe(serial, source, apk, read=input, runner=None):
+    runner = runner or subprocess.run
     package = "org.buildstencil.preview.p" + sha256(source.read_bytes()).hexdigest()[:16]
     digest = sha256(apk.read_bytes()).hexdigest()
 
     def query(*args):
-        return subprocess.run(["adb", "-s", serial, "shell", *args], timeout=12, check=True,
-                              capture_output=True, encoding="utf8").stdout.strip()
+        return runner(["adb", "-s", serial, "shell", *args], timeout=12, check=True,
+                      capture_output=True, encoding="utf8").stdout.strip()
 
     def check_device():
         path = query("pm", "path", package)
