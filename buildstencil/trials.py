@@ -63,27 +63,31 @@ class TrialStore:
     def _change(self, mid, operation, body, change):
         with closing(self.store.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            prior = self.store._retry(db, mid, operation, body)
-            if prior:
-                return prior
-            mission = self.store._mission(db, mid)
-            if type(body.get("expected_revision")) is not int:
-                raise ValueError("Supply an integer expected_revision")
-            if mission["revision"] != body["expected_revision"]:
-                raise Conflict("Mission revision changed")
-            now = self.store.clock()
-            if mission["status"] not in ("active", "waiting_for_input") or now >= mission["deadline"]:
-                raise Conflict("Inactive or expired mission")
-            if mission["lease_token"] and (mission["lease_until"] or 0) > now:
-                raise Conflict("Mission worker is active")
-            rev = mission["revision"] + 1
-            data = change(db, mission, rev, now)
-            if self.store.clock() >= mission["deadline"]:
-                raise Conflict("Mission expired")
-            response = {"id": mid, "revision": rev, **data}
-            db.execute("UPDATE missions SET revision=? WHERE id=?", (rev, mid))
-            self.store._append(db, operation, body, response, now)
-            return response
+            return self._apply(db, mid, operation, body, change)
+
+    def _apply(self, db, mid, operation, body, change):
+        """Validate and append one change inside the caller's write transaction."""
+        prior = self.store._retry(db, mid, operation, body)
+        if prior:
+            return prior
+        mission = self.store._mission(db, mid)
+        if type(body.get("expected_revision")) is not int:
+            raise ValueError("Supply an integer expected_revision")
+        if mission["revision"] != body["expected_revision"]:
+            raise Conflict("Mission revision changed")
+        now = self.store.clock()
+        if mission["status"] not in ("active", "waiting_for_input") or now >= mission["deadline"]:
+            raise Conflict("Inactive or expired mission")
+        if mission["lease_token"] and (mission["lease_until"] or 0) > now:
+            raise Conflict("Mission worker is active")
+        rev = mission["revision"] + 1
+        data = change(db, mission, rev, now)
+        if self.store.clock() >= mission["deadline"]:
+            raise Conflict("Mission expired")
+        response = {"id": mid, "revision": rev, **data}
+        db.execute("UPDATE missions SET revision=? WHERE id=?", (rev, mid))
+        self.store._append(db, operation, body, response, now)
+        return response
 
     @staticmethod
     def _load(db, mid, exp, mission=None):
@@ -223,6 +227,11 @@ class TrialStore:
         return result
 
     def record(self, mid, exp, body):
+        with closing(self.store.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            return self._record(db, mid, exp, body)
+
+    def _record(self, db, mid, exp, body):
         def save(db, mission, rev, now):
             row = self._load(db, mid, exp, mission)
             if row["locked_at"] is None or row["suspended"]:
@@ -293,7 +302,7 @@ class TrialStore:
                        (_canonical(result), rev, mid, exp))
             return {"experiment": exp, "result": result, "recommendation": recommendation}
 
-        return self._change(mid, f"trial/{exp}", body, save)
+        return self._apply(db, mid, f"trial/{exp}", body, save)
 
     def results(self, mid, exp):
         with closing(self.store.connect()) as db:

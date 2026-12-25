@@ -45,15 +45,15 @@ Run `python -m pytest -q tests/test_endurance_audit.py tests/test_operations.py`
 
 ### M26 · Automatic recovery between worker attempts
 
-**Scheduler owner · M25 · 3 days.** Add a durable attempt ID and explicit stages for reserved, dispatched, artifact written and reviewed. On startup reconcile leases with worker liveness and artifact digests. Resume a verified output at review. Retry a lost read-only operation once within its original allowance. Quarantine ambiguous external writes.
+**Partial implementation · scheduler owner · M25 · 3 days.** The scheduler now records reserved, dispatched, external-write and reviewed stages for opted-in missions. It stores reviewed output with a checksum, verifies saved release digests and finishes that output atomically after lease expiry. Expired dispatched work can use the existing bounded retry. An interrupted external-write stage pauses for inspection. It does not yet reconcile every file-producing worker boundary or provide a full crash-injection matrix.
 
-Kill the process at each boundary three times with two competing supervisors. Require one accepted artifact, no duplicate external effect, no increase in budget and a terminal state for all 12 runs. Save an event timeline per run. Disable automatic retries on mismatch and expose the last safe stage.
+Run `python -m pytest -q tests/test_scheduler_attempts.py tests/test_scheduler.py tests/test_recovery.py`. Current focused results are 14 passed. Before closing M26, kill the process at each boundary three times with two competing supervisors. Require one accepted artifact, no duplicate external effect, no increase in budget and a terminal state for all 12 runs. Save an event timeline per run. Disable automatic retries on mismatch and expose the last safe stage.
 
 ### M27 · Capability and cost preflight
 
-**Planner owner · M8, M17 · 2 days.** Build a manifest of installed runtimes, verified adapters, available storage, source permissions, review reserve and deadlines. Calculate the cheapest feasible plan including evaluation and cleanup. Return a structured reason and smaller feasible option when blocked.
+**Partial implementation · planner owner · M8, M17 · 2 days.** The [preflight command](../buildstencil/preflight.py) checks route, call and review budget, disk, Git, agent executable, runtime image, public research permission and deadline before coordinator dispatch. It returns structured blockers and an offline investigation option.
 
-Test absent Docker, insufficient disk, offline research, expired deadline, missing mobile tooling and insufficient review budget. Each denied route must spend zero external calls and create no worktrees. Save the plan and actual cost delta. Reject a stale manifest at dispatch and repeat the check.
+Run `python -m pytest -q tests/test_preflight.py`. The current tool checks available local conditions but does not yet verify runtime adapters, mobile tooling, exact evaluation and cleanup costs, or revalidate a signed capability manifest at each dispatch. Keep M27 open until those cases deny before any external call or worktree creation.
 
 ### M28 · Continuous research that changes decisions
 
@@ -63,7 +63,7 @@ Replay unchanged, corrected, retracted and conflicting source snapshots. Require
 
 ### M29 · Competing causal hypotheses
 
-**Experiment designer · M28 · 3 days.** For each ambiguous problem write two distinct causes, a prediction, falsifier, minimum intervention, guardrail and common outcome. Include the current process as control. Lock the comparison before any builder sees its assignment. Rank the cheapest discriminating experiment first.
+**Partial implementation · experiment designer · M28 · 3 days.** Research records competing causes and falsifiers. The M31 harness can freeze randomized pairs and hide allocation from a separate judge. Automatic ranking of minimum discriminating interventions remains open.
 
 Use six domains including a case better served by a checklist and one with insufficient evidence. A blind reviewer must distinguish the predicted observations for every pair. Reject cosmetic variants, unmeasurable goals and tests that favor one interface. Keep the rejected proposal with its reason and replan once within budget.
 
@@ -117,7 +117,7 @@ During a real week restart the service, disconnect the research provider and inj
 
 ### M38 · Release decision and repeatable support claims
 
-**Independent release reviewer · M31–M37 for claimed capabilities · 2 days.** Freeze a release candidate. From a clean checkout reproduce a fresh mission, a held decision and a rollback. Link each advertised capability to its tested environment, revision, outcome evidence and known exceptions. Publish separate technical, continuity and user-outcome verdicts.
+**Partial implementation · independent release reviewer · M31–M37 for claimed capabilities · 2 days.** The [cohort scorer](../buildstencil/cohort.py) issues a technical verdict for a complete frozen benchmark. It explicitly reports continuity and participant benefit as unassessed. The complete support-matrix verifier and clean-checkout release rehearsal remain open.
 
 Reject missing or stale evidence, mismatched release hashes, unexplained interventions and breached guardrails. Require every advertised cell to pass. Revoke a failed cell and restore the previous verified release. Repeat after runtime, evaluator, policy or model changes. Never extrapolate a finite benchmark to every possible task.
 

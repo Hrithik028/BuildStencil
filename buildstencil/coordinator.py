@@ -60,10 +60,25 @@ class Coordinator:
     def __call__(self, lease):
         recovery = None
         work = self.store.path.parent / "products" / lease.mid
+        capacity = None
+        if self.agent is call_codex and lease.brief["profile"] in ("studio", "adaptive"):
+            from buildstencil.preflight import inspect
+            with closing(self.store.connect()) as db:
+                row = lease.scheduler._schedule(db, lease.mid)
+            capacity = inspect(lease.brief, self.store.path.parent,
+                               remaining=lease.brief["limits"]["max_agent_calls"] - row["calls"],
+                               disk=row["max_disk_bytes"] - row["disk_bytes"], reserve=row["review_reserve"],
+                               seconds=lease.deadline - self.store.clock())
+            if not capacity["ready"]:
+                return dict(progress=False, waiting=True, preflight=capacity,
+                            next_action="Resolve preflight blockers and resume")
+            lease.check()
         if lease.brief.get("auto_recover") and (work / "stencil.json").is_file():
             from buildstencil.recovery import reconcile
             recovery = reconcile(work, lease.check)
         details = self._run(lease, work, recovery)
+        if capacity:
+            details["preflight"] = capacity
         if recovery and any(recovery.values()):
             details["recovery"] = recovery
         return details

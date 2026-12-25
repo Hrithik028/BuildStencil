@@ -6,7 +6,9 @@ The first trial missed a slot. Its replacement stopped after the first checkpoin
 
 The December 18 run also failed. On December 19 the database still contained one checkpoint. Five complete slots were missing and the gap exceeded 143,000 seconds. Windows had reported error 0x80070002. The saved progress file still said running. Retain the original evidence separately.
 
-The December 19 replacement uses a private copy of the Python package and synthetic fixture on C with the base interpreter. It can run without E. The first automatic trigger did not run while on battery. After allowing battery operation, a manual Task Scheduler invocation at 17:16 returned zero and correctly retained one checkpoint. The final trigger is due December 26 at 17:15 Sydney time. The user must be signed in and the machine awake. The limited task stores no password, sets no wake timer and expires after the week.
+The December 19 replacement uses a private copy of the Python package and synthetic fixture on C with the base interpreter. It can run without E. On December 25 the independent database audit found 9 of 29 checkpoints, 17 missed slots and a maximum gap of 167,751 seconds. The Task Scheduler action itself returned zero on its latest invocation. The machine had slept through most scheduled intervals. This trial is incomplete and cannot pass. Preserve the database as evidence. Automatic catch-up does not fill prior slots.
+
+The remaining task entries are due to expire on December 26. A new trial needs an awake, signed-in host for the full week. The task runs with a limited account and stores no password or wake timer.
 
 ~~~powershell
 $trial = Join-Path $env:LOCALAPPDATA 'BuildStencil\week-20261219-171308'
@@ -14,7 +16,7 @@ Get-ScheduledTaskInfo -TaskName BuildStencil-Endurance-20261219-171308
 python -B -m buildstencil.endurance $trial --audit
 ~~~
 
-Run the audit from the checkout. Exit 0 means passed, 1 incomplete, 2 unreadable or invalid input and 3 still running. The audit reads SQLite without advancing the mission. It measures the open gap against the current time until the final checkpoint exists. A successful repeat within a slot adds no checkpoint.
+Run the audit from the checkout. Exit 0 means passed, 1 incomplete, 2 unreadable or invalid input and 3 still running. The audit reads SQLite without advancing the mission. It measures the open gap against the current time until the final checkpoint exists. A successful repeat within a slot adds no checkpoint. The saved JSON status may be older than the live audit. Use the audit and task history as the final evidence.
 
 To start a separate trial run `& .\scripts\endurance.ps1 -LocalCopy` from the repository root. The launcher prints the trial path. Without the switch it uses the checkout and requires that drive throughout. Passing requires 29 distinct checkpoints including both endpoints, maximum gap 22,200 seconds and zero model calls. The trial measures scheduler continuity for a synthetic process mission only.
 

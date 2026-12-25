@@ -29,7 +29,12 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M23 | Assessment checks observed outcomes against release identity and guardrails. Complete the field protocol before claiming participant benefit. |
 | M24 | Parcel and room tied with count-only history. The [loan experiment](loan-trial.md) used verified repair guidance and also tied. Six releases passed 192 additional synthetic executions. No learning gain established. |
 | M25 | Implemented a read-only continuity audit and a local-copy trial launcher. Eight targeted checks passed. The real week remains open under M21. |
-| M26–M38 | Planned in the [detailed autonomy roadmap](autonomy-roadmap.md). Begin with crash recovery and capability preflight. |
+| M26 | Partial. Durable attempt stages preserve and finish reviewed results after lease expiry. Dispatched retries are bounded. Ambiguous external writes pause. Fourteen focused scheduler and recovery tests passed. |
+| M27 | Partial. Added local capability, capacity and budget preflight with three tests. Signed dispatch manifests and full adapter cost accounting remain open. |
+| M31 | Partial. Added a sealed 12-pair benchmark freeze and blind scorer. No 24-run cohort has been dispatched. |
+| M32–M33 | Partial. Added runtime conformance and operator-guided Android device checks. Physical-device acceptance has not run. |
+| M35 | Partial. Added consent-register batch intake, idempotency and withdrawal redaction. There are no participant observations. |
+| M28–M30, M34, M36–M38 | Open. See the [detailed work orders and acceptance tests](autonomy-roadmap.md). |
 
 ## Reproduce the latest work
 

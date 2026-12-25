@@ -13,6 +13,7 @@ from uuid import uuid4
 
 from buildstencil.mission_store import Conflict, MissionStore
 from buildstencil.missions import text_field
+from buildstencil.research import digest
 
 
 LOGGER = logging.getLogger(__name__)
@@ -104,6 +105,10 @@ class Scheduler:
                     max_disk_bytes INTEGER NOT NULL DEFAULT 104857600
                 );
                 CREATE INDEX IF NOT EXISTS mission_due ON mission_schedule(next_at);
+                CREATE TABLE IF NOT EXISTS mission_attempt (
+                    mid TEXT PRIMARY KEY REFERENCES missions(id), token TEXT NOT NULL,
+                    revision INTEGER NOT NULL, stage TEXT NOT NULL, result TEXT, checksum TEXT
+                );
             """)
 
     @contextmanager
@@ -216,7 +221,28 @@ class Scheduler:
             for row in rows:
                 revoked.append(row["lease_token"])
                 expired = row["deadline"] <= now
+                attempt = db.execute("SELECT * FROM mission_attempt WHERE mid=? AND token=?",
+                                     (row["id"], row["lease_token"])).fetchone()
+                if not expired and attempt and attempt["stage"] == "reviewed":
+                    if idle(self.store, row["id"]):
+                        try:
+                            details = json.loads(attempt["result"])
+                            if (attempt["revision"] != row["revision"] or
+                                    digest(details) != attempt["checksum"]):
+                                raise ValueError("Invalid attempt")
+                            from buildstencil.releases import Releases
+                            for version, build in details.get("builds", {}).items():
+                                if build.get("status") == "verified" and (
+                                        not build.get("digest") or
+                                        Releases.digest(db, row["id"], version) != build["digest"]):
+                                    raise ValueError("Invalid artifact")
+                        except (ValueError, TypeError, AttributeError, KeyError):
+                            self._checkpoint(db, row, "paused", "inspect damaged attempt", now, {})
+                        else:
+                            self._finish(db, row, details, now)
+                        continue
                 if (not expired and json.loads(row["brief"]).get("auto_recover")
+                        and (not attempt or attempt["stage"] in ("reserved", "dispatched"))
                         and self._schedule(db, row["id"])["attempts"] < self.max_attempts
                         and idle(self.store, row["id"])):
                     self._checkpoint(db, row, "active", "retry interrupted mission", now,
@@ -260,31 +286,55 @@ class Scheduler:
             db.execute("""UPDATE missions SET status='active', lease_token=?, lease_until=?
                           WHERE id=?""", (token, deadline, row["id"]))
             db.execute("UPDATE mission_schedule SET attempts=attempts+1 WHERE mid=?", (row["id"],))
+            if json.loads(row["brief"]).get("auto_recover"):
+                db.execute("INSERT OR REPLACE INTO mission_attempt VALUES (?,?,?,'reserved',NULL,NULL)",
+                           (row["id"], token, row["revision"]))
             return Lease(self, row, token, deadline)
+
+    def stage(self, lease, stage, details=None):
+        if stage not in ("dispatched", "external_write", "reviewed"):
+            raise ValueError("Unknown attempt stage")
+        if stage == "reviewed" and (not isinstance(details, dict) or not isinstance(details.get("next_action"), str)):
+            raise ValueError("Incomplete attempt")
+        with self._write() as db:
+            lease._current(db)
+            row = db.execute("SELECT stage FROM mission_attempt WHERE mid=? AND token=?",
+                             (lease.mid, lease.token)).fetchone()
+            allowed = {"reserved": {"dispatched"},
+                       "dispatched": {"external_write", "reviewed"},
+                       "external_write": {"reviewed"}}
+            if not row or stage not in allowed.get(row["stage"], set()):
+                raise Conflict("Invalid attempt transition")
+            serialized = json.dumps(details, allow_nan=False)
+            db.execute("UPDATE mission_attempt SET stage=?, result=?, checksum=? WHERE mid=? AND token=?",
+                       (stage, serialized, digest(details), lease.mid, lease.token))
 
     def finish(self, lease, details):
         if not isinstance(details, dict) or not isinstance(details.get("next_action"), str):
             raise ValueError("Scheduled result needs next_action")
         with self._write() as db:
             mission = lease._current(db)
-            row = self._schedule(db, lease.mid)
-            limits = lease.brief["limits"]
-            now = self.store.clock()
-            stagnant = 0 if details.get("progress") else row["stagnant"] + 1
-            action = text_field(details["next_action"], "next_action")
-            status = "active"
-            if details.get("completed"):
-                status = "completed"
-            elif details.get("waiting"):
-                status = "waiting_for_input"
-            elif stagnant >= 2:
-                status, action = "paused", "two iterations without benefit, review evidence"
-            elif mission["iterations"] + 1 >= limits["max_iterations"] or row["calls"] >= limits["max_agent_calls"]:
-                status, action = "stopped", "budget exhausted"
-            db.execute("UPDATE missions SET iterations=iterations+1 WHERE id=?", (lease.mid,))
-            db.execute("""UPDATE mission_schedule SET next_at=?, stagnant=?, attempts=0 WHERE mid=?""",
-                       (now + limits["cadence_hours"] * 3600, stagnant, lease.mid))
-            return self._checkpoint(db, mission, status, action, now, {"details": details})
+            return self._finish(db, mission, details, self.store.clock())
+
+    def _finish(self, db, mission, details, now):
+        row = self._schedule(db, mission["id"])
+        limits = json.loads(mission["brief"])["limits"]
+        stagnant = 0 if details.get("progress") else row["stagnant"] + 1
+        action = text_field(details["next_action"], "next_action")
+        status = "active"
+        if details.get("completed"):
+            status = "completed"
+        elif details.get("waiting"):
+            status = "waiting_for_input"
+        elif stagnant >= 2:
+            status, action = "paused", "two iterations without benefit, review evidence"
+        elif mission["iterations"] + 1 >= limits["max_iterations"] or row["calls"] >= limits["max_agent_calls"]:
+            status, action = "stopped", "budget exhausted"
+        db.execute("UPDATE missions SET iterations=iterations+1 WHERE id=?", (mission["id"],))
+        db.execute("""UPDATE mission_schedule SET next_at=?, stagnant=?, attempts=0 WHERE mid=?""",
+                   (now + limits["cadence_hours"] * 3600, stagnant, mission["id"]))
+        db.execute("DELETE FROM mission_attempt WHERE mid=?", (mission["id"],))
+        return self._checkpoint(db, mission, status, action, now, {"details": details})
 
     def tick(self, handler):
         lease = self.claim()
@@ -298,7 +348,10 @@ class Scheduler:
                 from buildstencil.recovery import exclusive
                 with exclusive(self.store, lease.mid):
                     lease.check()
-                    return self.finish(lease, handler(lease))
+                    self.stage(lease, "dispatched")
+                    details = handler(lease)
+                    self.stage(lease, "reviewed", details)
+                    return self.finish(lease, details)
             return self.finish(lease, handler(lease))
         except Exception as exc:
             lease._cancel()
