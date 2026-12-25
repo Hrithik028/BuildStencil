@@ -1,0 +1,118 @@
+[
+  {
+    "manifest": {
+      "format": 1,
+      "runtime": "python",
+      "entrypoint": "app.py",
+      "image": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "probe_image": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "dependencies": "builtins-only",
+      "fixture": "3e69714adbfd73d7ec04657a9083970f3a743852778053e99c5ecb1f218efa6d",
+      "health": "/healthz",
+      "dockerfile": "05c83a4faba1d36a08f88de6052fc76937189edbd6010e6951d107b6dda5c75a",
+      "isolation": [
+        "--rm",
+        "--pull=never",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges=true",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=128m",
+        "--pids-limit=32",
+        "--log-driver=none"
+      ],
+      "network": "none",
+      "archive": "project-v1"
+    },
+    "runs": [
+      [
+        [
+          "startup",
+          200
+        ],
+        [
+          "identity",
+          200
+        ],
+        [
+          "sandbox",
+          200
+        ]
+      ],
+      [
+        [
+          "startup",
+          200
+        ],
+        [
+          "identity",
+          200
+        ],
+        [
+          "sandbox",
+          200
+        ]
+      ]
+    ],
+    "verdict": "fixture_passed"
+  },
+  {
+    "manifest": {
+      "format": 1,
+      "runtime": "node",
+      "entrypoint": "app.js",
+      "image": "sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498",
+      "probe_image": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "dependencies": "builtins-only",
+      "fixture": "c96143bf192c45adccb13cc2f3009da27f1d57828aaa494fd06505dabff2c2ba",
+      "health": "/healthz",
+      "dockerfile": "31680d6f3307e3745f45edc59ab3248cd13b7c1065c782469a93f3c1dbce0bfe",
+      "isolation": [
+        "--rm",
+        "--pull=never",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges=true",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=128m",
+        "--pids-limit=32",
+        "--log-driver=none"
+      ],
+      "network": "none",
+      "archive": "project-v1"
+    },
+    "runs": [
+      [
+        [
+          "startup",
+          200
+        ],
+        [
+          "identity",
+          200
+        ],
+        [
+          "sandbox",
+          200
+        ]
+      ],
+      [
+        [
+          "startup",
+          200
+        ],
+        [
+          "identity",
+          200
+        ],
+        [
+          "sandbox",
+          200
+        ]
+      ]
+    ],
+    "verdict": "fixture_passed"
+  }
+]

@@ -23,6 +23,24 @@ FAULTY = {**CORRECT, "unknown": "finance"}
 PAYROLL = {**CORRECT, "payroll": "people_ops"}
 
 
+def test_scheduler_health_endpoint_requires_owner_token_and_shows_heartbeat(tmp_path: Path) -> None:
+    with BuildStencilServer(("127.0.0.1", 0), JobStore(tmp_path / "health.sqlite3"), TOKEN,
+                            agent=lambda *_: {}) as server:
+        worker = Thread(target=server.serve_forever)
+        worker.start()
+        url = f"http://127.0.0.1:{server.server_port}/scheduler"
+        with pytest.raises(HTTPError) as denied:
+            urlopen(url)
+        assert denied.value.code == 401
+        request = Request(url, headers={"Authorization": f"Bearer {TOKEN}"})
+        with urlopen(request) as response:
+            health = json.load(response)
+        assert health["state"] == "healthy"
+        assert health["running_instances"] == 1 and health["capacity"] == 2
+        server.shutdown()
+        worker.join(timeout=3)
+
+
 def test_http_job_repairs_failed_candidate_and_serves_verified_archive(tmp_path: Path) -> None:
     calls = []
 

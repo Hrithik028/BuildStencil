@@ -114,7 +114,7 @@ class BuildStencilServer(ThreadingHTTPServer):
         self.worker = Thread(target=self.process_jobs, daemon=True, name="buildstencil-worker")
         super().__init__(address, JobHandler)
         self.worker.start()
-        self.scheduler.start(self.coordinator)
+        self.scheduler.start(self.coordinator, workers=min(2, self.scheduler.capacity()))
 
     def process_jobs(self) -> None:
         while not self.stopping.is_set():
@@ -260,6 +260,9 @@ class JobHandler(BaseHTTPRequestHandler):
                 self.send_json(503, {"status": "worker_unavailable"})
             return
         if not self.authorized():
+            return
+        if self.path == "/scheduler":
+            self.send_json(200, self.server.scheduler.health())
             return
         mission = MISSION_GET.fullmatch(self.path)
         if mission:

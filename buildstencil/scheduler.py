@@ -87,10 +87,13 @@ class Scheduler:
         self.lease_seconds = lease_seconds
         self.max_attempts = max_attempts
         self._stop = Event()
+        self._workers = []
         self._worker = None
         self._watchdog = None
+        self._heartbeat_thread = None
         self._active = {}
         self._lock = Lock()
+        self.instance_id = uuid4().hex
         with closing(missions.connect()) as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS mission_schedule (
@@ -109,6 +112,15 @@ class Scheduler:
                     mid TEXT PRIMARY KEY REFERENCES missions(id), token TEXT NOT NULL,
                     revision INTEGER NOT NULL, stage TEXT NOT NULL, result TEXT, checksum TEXT
                 );
+                CREATE TABLE IF NOT EXISTS scheduler_config (
+                    id INTEGER PRIMARY KEY CHECK(id=1),
+                    max_concurrency INTEGER NOT NULL CHECK(max_concurrency BETWEEN 1 AND 32)
+                );
+                INSERT OR IGNORE INTO scheduler_config(id,max_concurrency) VALUES(1,2);
+                CREATE TABLE IF NOT EXISTS scheduler_instances (
+                    id TEXT PRIMARY KEY, state TEXT NOT NULL, started_at REAL NOT NULL,
+                    heartbeat_at REAL NOT NULL, workers INTEGER NOT NULL
+                );
             """)
 
     @contextmanager
@@ -120,6 +132,44 @@ class Scheduler:
     @staticmethod
     def _schedule(db, mid):
         return db.execute("SELECT * FROM mission_schedule WHERE mid=?", (mid,)).fetchone()
+
+    def capacity(self):
+        with closing(self.store.connect()) as db:
+            return db.execute("SELECT max_concurrency FROM scheduler_config WHERE id=1").fetchone()[0]
+
+    def set_capacity(self, limit):
+        if type(limit) is not int or not 1 <= limit <= 32:
+            raise ValueError("Scheduler capacity must be from 1 to 32")
+        with self._write() as db:
+            active = db.execute("SELECT count(*) FROM missions WHERE lease_token IS NOT NULL "
+                                "AND lease_until>?", (self.store.clock(),)).fetchone()[0]
+            if limit < active:
+                raise Conflict("Capacity cannot be lower than active leases")
+            db.execute("UPDATE scheduler_config SET max_concurrency=? WHERE id=1", (limit,))
+
+    def health(self, stale_after=30):
+        now = self.store.clock()
+        with closing(self.store.connect()) as db:
+            db.execute("BEGIN")
+            capacity = db.execute("SELECT max_concurrency FROM scheduler_config WHERE id=1").fetchone()[0]
+            rows = db.execute("SELECT state,started_at,heartbeat_at,workers FROM scheduler_instances").fetchall()
+            active = db.execute("SELECT count(*) FROM missions WHERE lease_token IS NOT NULL "
+                                "AND lease_until>?", (now,)).fetchone()[0]
+            next_due = db.execute("SELECT min(next_at) FROM mission_schedule WHERE next_at IS NOT NULL").fetchone()[0]
+        stale = sum(row["state"] == "running" and now - row["heartbeat_at"] > stale_after for row in rows)
+        running = sum(row["state"] == "running" and now - row["heartbeat_at"] <= stale_after for row in rows)
+        return dict(state="healthy" if running and not stale else "degraded" if stale else "stopped",
+                    running_instances=running, stale_instances=stale, active_leases=active,
+                    capacity=capacity, next_due=next_due,
+                    last_heartbeat=max((row["heartbeat_at"] for row in rows), default=None))
+
+    def _pulse(self, workers, state="running"):
+        now = self.store.clock()
+        with self._write() as db:
+            db.execute("""INSERT INTO scheduler_instances(id,state,started_at,heartbeat_at,workers)
+                          VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+                          state=excluded.state, heartbeat_at=excluded.heartbeat_at, workers=excluded.workers""",
+                       (self.instance_id, state, now, now, workers))
 
     def action(self, mid, body):
         kind = body.get("action")
@@ -260,6 +310,11 @@ class Scheduler:
         self.recover()
         with self._write() as db:
             now = self.store.clock()
+            capacity = db.execute("SELECT max_concurrency FROM scheduler_config WHERE id=1").fetchone()[0]
+            active = db.execute("SELECT count(*) FROM missions WHERE lease_token IS NOT NULL "
+                                "AND lease_until>?", (now,)).fetchone()[0]
+            if active >= capacity:
+                return None
             row = db.execute("""SELECT m.*, s.last_seen, s.next_at, s.calls, s.attempts,
                                 s.review_reserve FROM missions m JOIN mission_schedule s ON m.id=s.mid
                                 WHERE m.status IN ('active','waiting_for_input')
@@ -370,9 +425,11 @@ class Scheduler:
             with self._lock:
                 self._active.pop(lease.token, None)
 
-    def start(self, handler, interval=1.0):
-        if self._worker is not None:
+    def start(self, handler, interval=1.0, workers=2):
+        if self._workers:
             raise Conflict("Scheduler already started")
+        if type(workers) is not int or not 1 <= workers <= self.capacity():
+            raise ValueError("Worker count must fit scheduler capacity")
 
         def run(callback):
             while not self._stop.is_set():
@@ -382,10 +439,23 @@ class Scheduler:
                     LOGGER.exception("Scheduler step failed")
                 self._stop.wait(interval)
 
-        self._worker = Thread(target=run, args=(lambda: self.tick(handler),), daemon=True)
+        self._workers = [Thread(target=run, args=(lambda: self.tick(handler),),
+                                daemon=True, name=f"buildstencil-scheduler-{i + 1}")
+                         for i in range(workers)]
+        self._worker = self._workers[0]
         self._watchdog = Thread(target=run, args=(self.recover,), daemon=True)
-        self._worker.start()
+        def pulse():
+            period = max(0.1, min(interval, 5))
+            while not self._stop.is_set():
+                self._pulse(workers)
+                self._stop.wait(period)
+            self._pulse(0, "stopped")
+        self._pulse(workers)
+        self._heartbeat_thread = Thread(target=pulse, daemon=True, name="buildstencil-heartbeat")
+        for worker in self._workers:
+            worker.start()
         self._watchdog.start()
+        self._heartbeat_thread.start()
 
     def close(self):
         self._stop.set()
@@ -393,6 +463,6 @@ class Scheduler:
             active = list(self._active.values())
         for lease in active:
             lease._cancel()
-        for thread in (self._worker, self._watchdog):
+        for thread in (*self._workers, self._watchdog, self._heartbeat_thread):
             if thread:
                 thread.join(timeout=2)

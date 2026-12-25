@@ -31,10 +31,14 @@ Use this with the [product and workflow plan](buildstencil-plan.md). The latest 
 | M25 | Implemented a read-only continuity audit and a local-copy trial launcher. Eight targeted checks passed. The real week remains open under M21. |
 | M26 | Partial. Durable attempt stages preserve and finish reviewed results after lease expiry. Dispatched retries are bounded. Ambiguous external writes pause. Fourteen focused scheduler and recovery tests passed. |
 | M27 | Partial. Added local capability, capacity and budget preflight with three tests. Signed dispatch manifests and full adapter cost accounting remain open. |
+| M28–M30 | Partial. Research fingerprints, changed-source tracking, competing hypotheses, control comparisons and independent worktrees exist. Persistent contradiction ledger and full crash/fairness matrix remain open. |
 | M31 | Partial. Added a sealed 12-pair benchmark freeze and blind scorer. No 24-run cohort has been dispatched. |
-| M32–M33 | Partial. Added runtime conformance and operator-guided Android device checks. Physical-device acceptance has not run. |
+| M32–M33 | Partial. Real Docker conformance passed for Python and Node with repeated startup, identity, network isolation, read-only filesystem and archive checks. Physical-device acceptance has not run. See [runtime conformance receipt](runtime-conformance-2026-12-26.json). |
 | M35 | Partial. Added consent-register batch intake, idempotency and withdrawal redaction. There are no participant observations. |
-| M28–M30, M34, M36–M38 | Open. See the [detailed work orders and acceptance tests](autonomy-roadmap.md). |
+| M36 | Partial. Shared SQLite scheduler enforces two global slots across supervisors. Eight missions were served over four rounds in fairness tests. Privacy-marker and tenant-isolation trials remain open. |
+| M37 | Partial. Authenticated `/scheduler` health reports heartbeat age, stale instances, active leases, capacity and next due work. The always-on host and seven-day continuity trial remain unverified. |
+| M38 | Partial. Added a fail-closed release evidence checker with receipt digest, revision and freshness checks. It holds unless continuity and participant outcome gates pass. |
+| M34, M37 | Acceptance evidence remains open. Stateful hosted rollout needs a suitable staging target. The seven-day service trial needs an awake, continuously available host. |
 
 ## Reproduce the latest work
 

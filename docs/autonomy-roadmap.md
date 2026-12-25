@@ -57,7 +57,7 @@ Run `python -m pytest -q tests/test_preflight.py`. The current tool checks avail
 
 ### M28 · Continuous research that changes decisions
 
-**Research owner · M14, M27 · 4 days.** Store a dated claim ledger with citations, linked hypotheses, contradiction markers and a next-review date. Refresh changed sources only within scope and budget. Route material disagreements to a second reader. Version the decision and invalidate dependent assumptions before rebuilding.
+**Partial implementation · research owner · M14, M27 · 4 days.** The research loop records dated source snapshots, fingerprints, changed sources, affected hypotheses, quoted claims and reviewer findings. It refreshes approved sources on cadence and avoids rebuilding when evidence is unchanged. A persistent claim ledger with explicit contradiction links, next-review dates and parser fallback is still needed.
 
 Replay unchanged, corrected, retracted and conflicting source snapshots. Require no new build on identical content, a traceable revision for each changed claim and a hold on unresolved critical conflicts. Save a claim diff with the next experiment. Revert to the last reviewed snapshot on parser failure and expose its age.
 
@@ -69,25 +69,25 @@ Use six domains including a case better served by a checklist and one with insuf
 
 ### M30 · Independent teams and selective iteration
 
-**Coordinator owner · M15, M26, M29 · 4 days.** Give each alternative its own parent commit, path grants, worker roles and call cap. Run independent branches concurrently. Route review failures to the originating branch. Carry the winner's verified ancestor forward and retain the losing evidence for later research.
+**Partial implementation · coordinator owner · M15, M26, M29 · 4 days.** Independent worktrees, bounded path grants, distinct parents and shared benchmark checks already run. M26 now persists a reviewed scheduler result across lease expiry. The full crash-injection matrix, fairness and multi-mission privacy gates remain open.
 
 Inject overlap, a stalled specialist, a dirty checkout and a rejected repair. Verify no cross-branch writes, no lost owner changes and no cleanup of unrelated worktrees. Save the dependency graph, commit map and review receipts. On conflict stop the affected branch and continue only independent tasks.
 
 ### M31 · Blind end-to-end benchmark and history trial
 
-**Evaluation owner · M20, M24, M30 · 5 days plus runs.** Freeze 12 unseen problems across CLI, API, web and process tasks, three each. Seal two independent checks per task beyond the generated challenge. Randomize six pairs to start with history and six without. Cap each arm at 24 calls and two repairs. Review expected spend before committing up to 576 calls. Record intervention, elapsed time and cost even on timeouts.
+**Partial implementation · evaluation owner · M20, M24, M30 · 5 days plus runs.** The [freeze and blind scorer](cohort.md) is implemented and tested. No 24-run cohort has been dispatched.
 
 Require at least ten unaided successes per arm, at least two in each class and zero guardrail breaches for that arm to qualify. Publish the paired table, discordant counts and uncertainty. Treat these 12 pairs as exploratory. Before defaulting to learning, size a fresh confirmation cohort from the observed discordance and require the predeclared 95% interval for paired improvement to exclude zero with no increase in median calls. Keep history off if inconclusive.
 
 ### M32 · Runtime adapters with conformance tests
 
-**Runtime owner · M27 · 4 days per adapter.** Specify manifest version, dependency lock, offline build, entrypoint, health probe, test runner, artifact export and cleanup. Port one existing Python runtime first. Add a second runtime through the same contract without changing planner code.
+**Partial implementation · runtime owner · M27 · 4 days per adapter.** The [runtime fixture conformance command](../buildstencil/conformance.py) passed on the local Docker engine for Python and Node on 26 December. Both runtimes passed startup, identity, network isolation, read-only filesystem, archive replay and repeatability. The [saved receipt](runtime-conformance-2026-12-26.json) records the image identities. It still needs two clean-environment runs and failure-injection on Docker.
 
 Rebuild in two clean environments and compare normalized outputs. Test unsupported dependencies, blocked outbound access, resource exhaustion, malformed archives and cleanup after cancellation. Require identical accepted behavior, no host writes outside assigned storage and no orphan workers. Revoke the adapter version on any failure.
 
 ### M33 · Device and accessibility acceptance
 
-**Client owner · M16, M32 · 3 days per platform.** Install the signed Android artifact on an emulator and a physical device. Run first launch offline, invalid input, rotation, large text, screen reader navigation, process death, relaunch and upgrade. Record device, OS, artifact digest, expected state and redacted screenshots per interaction.
+**Partial implementation · client owner · M16, M32 · 3 days per platform.** The [device acceptance runner](../buildstencil/device_acceptance.py) binds operator observations to the installed APK digest, checks airplane mode and avoids exporting the serial. It has emulator fixture tests. No physical-device journey has been recorded.
 
 Require every critical journey on both devices and no unexpected network requirement. Repeat against the preceding package to establish rollback. A failed upgrade blocks distribution. Track iOS as a separate build, signing, install and restore matrix before advertising it.
 
@@ -99,25 +99,25 @@ Force a failed health check and interrupt a write at cutover. Require rollback w
 
 ### M35 · Consent-aware feedback and re-evaluation
 
-**Field evaluation owner · M5, M23 · 4 days.** Import signed batches into quarantine. Verify consent scope, protocol, allocation, release identity, timestamps and uniqueness before making observations eligible. Recompute affected decisions after withdrawal and invalidate derived recommendations. Keep synthetic data in a separate cohort.
+**Partial implementation · field evaluation owner · M5, M23 · 4 days.** The [batch intake](../fieldkit/batch.py) requires a separate consent register, locked observed release bindings and signed entries. It is idempotent and redacts withdrawn measurements. Tests use synthetic fixtures. No real participant has been recruited or measured.
 
 Replay a batch twice, mix release versions, revoke consent, submit a stale signature and withdraw after selection. Require idempotent counts, rejected invalid entries and no withdrawn answer or duration in exported results. Preserve only permitted audit metadata. Pause promotion and revert to supervised intake on discrepancies.
 
 ### M36 · Multi-mission scheduling and privacy
 
-**Platform owner · M26, M27, M35 · 5 days.** Namespace stores, evidence, worktrees and credentials per mission. Add fair scheduling, global concurrency and disk caps, per-mission reservations and cancellation propagation. Redact private content from logs and summaries. Verify history sharing requires explicit selection.
+**Partial implementation · platform owner · M26, M27, M35 · 5 days.** A database-wide concurrency setting now limits claims across concurrent supervisor processes. The service runs two scheduler workers, and per-mission call, download and disk reservations remain in place. Tests served eight missions over four two-slot rounds without starvation.
 
-Run eight synthetic missions with two worker slots. Cancel one, exhaust one budget, interrupt one worker and seed unique privacy markers. Require no leaked markers, no overspend, no starvation of eligible missions over two scheduling rounds and no work after acknowledged cancellation. Save resource traces. Fall back to one isolated mission if any invariant fails.
+Run `python -m pytest -q tests/test_scheduler_capacity.py tests/test_scheduler.py tests/test_service.py`. Add an eight-mission sustained fairness and privacy-marker trial, cancellation audit and resource trace before closing this milestone. The concurrency limit does not establish tenant isolation on a shared hosted service.
 
 ### M37 · Always-on operation and owner controls
 
-**Reliability owner · M21, M34, M36 · 5 days plus seven real days.** Install a supervised worker on an approved always-on host. Expose a read-only timeline with heartbeat age, next action, spend, active hypothesis, source age and blocking reason. Require authenticated pause, resume and stop with revision checks. Separate a sleeping mission from a dead worker.
+**Partial implementation · reliability owner · M21, M34, M36 · 5 days plus seven real days.** The local service has authenticated mission actions, revision checks, a read-only mission timeline and an authenticated `/scheduler` health endpoint. The supervisor records heartbeat age, stale instances, active leases, shared capacity and next due work. The current Windows continuity trial failed with 9 of 29 checkpoints. An always-on host and seven-day passing run remain unverified.
 
 During a real week restart the service, disconnect the research provider and inject a stale lease. Require outage detection within two heartbeat periods, bounded recovery, no duplicate work and an independent M25 continuity report. Preserve the incident timeline. Disable dispatch on an unresolved lease or broken accounting.
 
 ### M38 · Release decision and repeatable support claims
 
-**Partial implementation · independent release reviewer · M31–M37 for claimed capabilities · 2 days.** The [cohort scorer](../buildstencil/cohort.py) issues a technical verdict for a complete frozen benchmark. It explicitly reports continuity and participant benefit as unassessed. The complete support-matrix verifier and clean-checkout release rehearsal remain open.
+**Partial implementation · independent release reviewer · M31–M37 for claimed capabilities · 2 days.** The [cohort scorer](../buildstencil/cohort.py) reports technical results for a complete frozen benchmark. The [readiness verifier](../buildstencil/readiness.py) checks receipt digests, revision, freshness, the 29-checkpoint continuity gate and observed participant count. Tests cover tampering, stale evidence and incomplete gates. Receipt origin still needs an independent reviewer, and no full benchmark, passing continuity run or participant outcome currently exists. The clean-checkout release rehearsal remains open.
 
 Reject missing or stale evidence, mismatched release hashes, unexplained interventions and breached guardrails. Require every advertised cell to pass. Revoke a failed cell and restore the previous verified release. Repeat after runtime, evaluator, policy or model changes. Never extrapolate a finite benchmark to every possible task.
 
