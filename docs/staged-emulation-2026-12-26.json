@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "revision": "b05be431c9bd12be102ae2d4fe9fe902eb2bd73b",
+  "evidence_class": "synthetic_emulation",
+  "release_eligible": false,
+  "milestones": {
+    "M21": {
+      "source": "virtual_clock",
+      "simulated_hours": 168.0,
+      "status": "passed",
+      "checkpoints": 29,
+      "max_gap_seconds": 21600.0,
+      "counts_for_release": false
+    },
+    "M26": {
+      "source": "simulated_crash",
+      "iteration": 1,
+      "no_second_dispatch": true,
+      "counts_for_release": false
+    },
+    "M27": {
+      "source": "synthetic",
+      "ready": false,
+      "blocked": [
+        "deadline",
+        "call_budget",
+        "disk_budget"
+      ],
+      "no_dispatch": true,
+      "counts_for_release": false
+    },
+    "M28": {
+      "source": "synthetic",
+      "alternatives": 3,
+      "control_present": true,
+      "change_reopened": true,
+      "affected": 2,
+      "counts_for_release": false
+    },
+    "M29": {
+      "source": "synthetic",
+      "hypotheses": 2,
+      "distinct_interventions": true,
+      "counts_for_release": false
+    },
+    "M30": {
+      "source": "local_git",
+      "isolated": true,
+      "separate_commits": true,
+      "counts_for_release": false
+    },
+    "M31": {
+      "source": "synthetic",
+      "pairs": 12,
+      "allocations": 24,
+      "score": "qualified",
+      "history_default": false,
+      "participant_benefit": "unassessed",
+      "counts_for_release": false
+    },
+    "M33": {
+      "source": "simulated_adb",
+      "journeys": 7,
+      "all_passed": true,
+      "distribution": "hold",
+      "counts_for_release": false
+    },
+    "M34": {
+      "source": "synthetic_local",
+      "verdict": "simulation_passed",
+      "migration_version": 2,
+      "traffic": [
+        {
+          "percent": 5,
+          "requests": 5,
+          "healthy": true
+        },
+        {
+          "percent": 25,
+          "requests": 25,
+          "healthy": true
+        },
+        {
+          "percent": 100,
+          "requests": 100,
+          "healthy": true
+        }
+      ],
+      "failed": true,
+      "acknowledged": 7,
+      "reconciled": 7,
+      "active": "baseline",
+      "source_rows": 9,
+      "source_integrity": "ok",
+      "source_version": 1,
+      "baseline_digest": "7f56b910227efa02212cd91cadc3ff06c1e1df24d46abf084cb2846f082aad85",
+      "source_after_digest": "0ee75c3412a3a82e6262ccd91a38dc961f08c72b80581f62b04031327ff65d8b",
+      "baseline_preserved": true,
+      "writes_idempotent": true,
+      "public_routing": false,
+      "production_evidence": false
+    },
+    "M35": {
+      "source": "synthetic_fixture",
+      "initial_observations": 15,
+      "idempotent_replay": true,
+      "withdrawal_retracted": true,
+      "missing_after_withdrawal": 1,
+      "counts_for_release": false
+    },
+    "M36": {
+      "source": "synthetic",
+      "capacity": 2,
+      "missions": 8,
+      "rounds": 4,
+      "all_served": true,
+      "counts_for_release": false
+    },
+    "M37": {
+      "source": "virtual_clock",
+      "stale_detected": true,
+      "restart_visible": true,
+      "state": "degraded",
+      "counts_for_release": false
+    },
+    "M38": {
+      "source": "synthetic",
+      "verdict": "hold",
+      "issues": [
+        "capability:bounded-local-build:stale_or_failed",
+        "capability:bounded-local-build:unverified",
+        "gate:continuity:stale_or_failed",
+        "gate:continuity:unverified",
+        "gate:participant_outcome:stale_or_failed",
+        "gate:participant_outcome:unverified",
+        "gate:technical:stale_or_failed",
+        "gate:technical:unverified"
+      ],
+      "reason": "Emulated receipts must not clear real release gates",
+      "counts_for_release": false
+    },
+    "M32": {
+      "source": "real_docker_fixture",
+      "runtimes": [
+        "python",
+        "node"
+      ],
+      "all_passed": true,
+      "counts_for_release": false
+    }
+  },
+  "open_real_world_gates": [
+    "M21",
+    "M31",
+    "M33",
+    "M34",
+    "M35",
+    "M37",
+    "M38"
+  ],
+  "note": "All successful scenarios are staged software emulations. They are not participant, physical-device, hosted deployment, or elapsed-time evidence."
+}
